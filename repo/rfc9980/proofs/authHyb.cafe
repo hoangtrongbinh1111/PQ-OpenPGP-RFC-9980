@@ -1,0 +1,16 @@
+-- authHyb: hybrid robustness of the composite signature (AND-verification).
+-- Not inductive: it follows at every reachable state s from auth2 (ML-DSA
+-- component, instantiated with D1 = esig(a,b,m)) and authE (EdDSA component,
+-- instantiated with D2 = msig(a,b,m)), both proved by IPSG.
+open INV .
+  op s : -> Sys .
+  ops a2 a b : -> Prin .
+  op m : -> RawMsg .
+  op k : -> SessionKey .
+  op ec : -> ECDHK-Cipher .
+  op mc : -> MLK-Cipher .
+  op kc : -> Data .
+  op n : -> Nat .
+  red (auth2(s,a2,a,b,m,k,ec,mc,kc,esig(a,b,m),n) and authE(s,a2,a,b,m,k,ec,mc,kc,msig(a,b,m),n))
+      implies authHyb(s,a2,a,b,m,k,ec,mc,kc,n) .
+close

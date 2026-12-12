@@ -1,0 +1,11 @@
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/pq.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/invariants.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/annotated/authE.cafe .
+
+set-cores 1 .
+
+:proven(authCE(S:Sys,A:Prin,B:Prin,M:RawMsg,KD:KeyData,DL:DataL))
+:infer-proof authE .
+
+set-output /home/fitmta/binhht/PQOpenPGP/cimpa-check/generated/authE.cafe .
+:save-proof .

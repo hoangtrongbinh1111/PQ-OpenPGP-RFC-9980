@@ -1,0 +1,12 @@
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/pq.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/invariants.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/annotated/pinR4-send4.cafe .
+
+set-cores 1 .
+
+:proven(pinL(S:Sys,A:Prin,B:Prin,PKM:MLK-PublicK,PKE:ECDHK-PublicK))
+:proven(storeG(S:Sys,A:Prin,B:Prin,PKM:MLK-PublicK,PKE:ECDHK-PublicK))
+:infer-proof pinR4 .
+
+set-output /home/fitmta/binhht/PQOpenPGP/cimpa-check/generated/pinR4-send4.cafe .
+:save-proof .

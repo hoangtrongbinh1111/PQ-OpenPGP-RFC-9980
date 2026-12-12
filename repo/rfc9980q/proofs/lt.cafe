@@ -1,0 +1,2237 @@
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op s : -> Sys .
+  red lt(init,lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  red lt(s,lt) implies lt(cutoff(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = true .
+  eq (r6 \in knl(s)) = true .
+  red lt(s,lt) implies lt(fkMsg(s,r1,r2,r3,r4,r5,r6),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = true .
+  eq (r6 \in knl(s)) = false .
+  red lt(s,lt) implies lt(fkMsg(s,r1,r2,r3,r4,r5,r6),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = false .
+  red lt(s,lt) implies lt(fkMsg(s,r1,r2,r3,r4,r5,r6),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = false .
+  red lt(s,lt) implies lt(fkMsg(s,r1,r2,r3,r4,r5,r6),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = false .
+  red lt(s,lt) implies lt(fkMsg(s,r1,r2,r3,r4,r5,r6),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq qday(s) = true .
+  eq (ecdhk-keygen(ECDHK-PriK(r1)) \in knl(s)) = true .
+  red lt(s,lt) implies lt(intruBreakECDH(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq qday(s) = true .
+  eq (ecdhk-keygen(ECDHK-PriK(r1)) \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruBreakECDH(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq qday(s) = false .
+  red lt(s,lt) implies lt(intruBreakECDH(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq qday(s) = true .
+  eq (r1 \in knl(s)) = true .
+  red lt(s,lt) implies lt(intruBreakECDHEph(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq qday(s) = true .
+  eq (r1 \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruBreakECDHEph(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq qday(s) = false .
+  red lt(s,lt) implies lt(intruBreakECDHEph(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq qday(s) = true .
+  eq (eddsa-public(EdDSA-PriK(r1)) \in knl(s)) = true .
+  red lt(s,lt) implies lt(intruBreakEdDSA(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq qday(s) = true .
+  eq (eddsa-public(EdDSA-PriK(r1)) \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruBreakEdDSA(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq qday(s) = false .
+  red lt(s,lt) implies lt(intruBreakEdDSA(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (mldsa-public(MLDSA-PriK(r1)) \in knl(s)) = true .
+  red lt(s,lt) implies lt(intruBreakMLDSA(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (mldsa-public(MLDSA-PriK(r1)) \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruBreakMLDSA(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (mlk-keygen(MLK-PriK(r1)) \in knl(s)) = true .
+  red lt(s,lt) implies lt(intruBreakMLKEM(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (mlk-keygen(MLK-PriK(r1)) \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruBreakMLKEM(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  red lt(s,lt) implies lt(intruBreakMLKEMEph(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruBreakMLKEMEph(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red lt(s,lt) implies lt(intruCalcECDHKEMInfo(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruCalcECDHKEMInfo(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruCalcECDHKEMInfo(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red lt(s,lt) implies lt(intruCalcMLKEMInfo(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruCalcMLKEMInfo(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruCalcMLKEMInfo(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (mlk-decaps(r2,r1) \in leakscr(s)) = true .
+  red lt(s,lt) implies lt(intruComMLKDecaps(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (mlk-decaps(r2,r1) \in leakscr(s)) = false .
+  red lt(s,lt) implies lt(intruComMLKDecaps(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (MLK-PriK(r1) \in' leakscr(s)) = true .
+  red lt(s,lt) implies lt(intruComMLKKeyLt(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (MLK-PriK(r1) \in' leakscr(s)) = false .
+  eq lt = pkNPair(MLK-PriK(r1),time(s)) .
+  red lt(s,lt) implies lt(intruComMLKKeyLt(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (MLK-PriK(r1) \in' leakscr(s)) = false .
+  eq (lt = pkNPair(MLK-PriK(r1),time(s))) = false .
+  red lt(s,lt) implies lt(intruComMLKKeyLt(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> SessionKey .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(intruComSessionKey(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> SessionKey .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = false .
+  red lt(s,lt) implies lt(intruComSessionKey(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (lt \in r2) = true .
+  eq (lt \in knl(s)) = true .
+  red lt(s,lt) implies lt(intruDecryptCrypto(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (lt \in r2) = true .
+  eq (lt \in knl(s)) = false .
+  eq (MLK-PriK(lt) \in r2) = true .
+  eq (MLK-PriK(lt) \in leakscr(s)) = true .
+  red lt(s,lt) implies lt(intruDecryptCrypto(s,r1,r2),lt) .
+close
+
+--> true, use cLT as a lemma
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (lt \in r2) = true .
+  eq (lt \in knl(s)) = false .
+  eq (MLK-PriK(lt) \in r2) = true .
+  eq (MLK-PriK(lt) \in leakscr(s)) = false .
+  red cLT(s,r1,r2,lt) implies (lt(s,lt) implies lt(intruDecryptCrypto(s,r1,r2),lt)) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (lt \in r2) = true .
+  eq (lt \in knl(s)) = false .
+  eq (MLK-PriK(lt) \in r2) = false .
+  eq (MLK-PriK(lt) \in knl(s)) = true .
+  eq (MLK-PriK(lt) \in leakscr(s)) = true .
+  red lt(s,lt) implies lt(intruDecryptCrypto(s,r1,r2),lt) .
+close
+
+--> true, use cLT as a lemma
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (lt \in r2) = true .
+  eq (lt \in knl(s)) = false .
+  eq (MLK-PriK(lt) \in r2) = false .
+  eq (MLK-PriK(lt) \in knl(s)) = true .
+  eq (MLK-PriK(lt) \in leakscr(s)) = false .
+  red cLT(s,r1,r2,lt) implies (lt(s,lt) implies lt(intruDecryptCrypto(s,r1,r2),lt)) .
+close
+
+--> true, use cLT as a lemma
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (lt \in r2) = true .
+  eq (lt \in knl(s)) = false .
+  eq (MLK-PriK(lt) \in r2) = false .
+  eq (MLK-PriK(lt) \in knl(s)) = false .
+  red cLT(s,r1,r2,lt) implies (lt(s,lt) implies lt(intruDecryptCrypto(s,r1,r2),lt)) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (lt \in r2) = false .
+  red lt(s,lt) implies lt(intruDecryptCrypto(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruDecryptCrypto(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruDecryptCrypto(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red lt(s,lt) implies lt(intruECDHKDecaps(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruECDHKDecaps(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruECDHKDecaps(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  red lt(s,lt) implies lt(intruGetPubInfo(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(intruLeakECDHEph(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = false .
+  red lt(s,lt) implies lt(intruLeakECDHEph(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq (r2 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(intruLeakECDHSS(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq (r2 \in usecret(s)) = false .
+  red lt(s,lt) implies lt(intruLeakECDHSS(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(intruLeakMLKEph(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = false .
+  red lt(s,lt) implies lt(intruLeakMLKEph(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq (r2 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(intruLeakMLKSS(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq (r2 \in usecret(s)) = false .
+  red lt(s,lt) implies lt(intruLeakMLKSS(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red lt(s,lt) implies lt(intruMLKDecaps(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruMLKDecaps(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruMLKDecaps(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red lt(s,lt) implies lt(intruMLKDecaps2(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruMLKDecaps2(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruMLKDecaps2(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  red lt(s,lt) implies lt(intruMLKDecaps3(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruMLKDecaps3(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruMLKDecaps3(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  red lt(s,lt) implies lt(intruPrimCrypto1(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruPrimCrypto1(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  red lt(s,lt) implies lt(intruPrimCrypto2(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruPrimCrypto2(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = true .
+  red lt(s,lt) implies lt(intruRandECDHKEMSecret(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = false .
+  eq (r1 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(intruRandECDHKEMSecret(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = false .
+  eq (r1 \in usecret(s)) = false .
+  red lt(s,lt) implies lt(intruRandECDHKEMSecret(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = true .
+  red lt(s,lt) implies lt(intruRandMLKEMSecret(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = false .
+  eq (r1 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(intruRandMLKEMSecret(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = false .
+  eq (r1 \in usecret(s)) = false .
+  red lt(s,lt) implies lt(intruRandMLKEMSecret(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> RawMsg .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  red lt(s,lt) implies lt(intruRandMessage(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> RawMsg .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruRandMessage(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> SessionKey .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(intruRandSessionKey(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> SessionKey .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = false .
+  red lt(s,lt) implies lt(intruRandSessionKey(s,r1),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> EdDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red lt(s,lt) implies lt(intruSign1(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> EdDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruSign1(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> EdDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruSign1(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red lt(s,lt) implies lt(intruSign2(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruSign2(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruSign2(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red lt(s,lt) implies lt(intruSymCrypto1(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruSymCrypto1(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red lt(s,lt) implies lt(intruSymCrypto1(s,r1,r2),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op s : -> Sys .
+  red lt(s,lt) implies lt(qdayArrive(s),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = true .
+  red lt(s,lt) implies lt(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = true .
+  red lt(s,lt) implies lt(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq pin4(r1) = true .
+  eq cut(s,r1) = true .
+  eq (r4 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq pin4(r1) = true .
+  eq cut(s,r1) = true .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = true .
+  red lt(s,lt) implies lt(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq pin4(r1) = true .
+  eq cut(s,r1) = true .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq pin4(r1) = true .
+  eq cut(s,r1) = true .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = true .
+  red lt(s,lt) implies lt(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq pin4(r1) = true .
+  eq cut(s,r1) = true .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq pin4(r1) = true .
+  eq cut(s,r1) = true .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (stored(r1,r2,r7,r8,false) \in sent(s)) = true .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  red lt(s,lt) implies lt(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq pin4(r1) = true .
+  eq cut(s,r1) = true .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (stored(r1,r2,r7,r8,false) \in sent(s)) = true .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = false .
+  red lt(s,lt) implies lt(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq pin4(r1) = true .
+  eq cut(s,r1) = true .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (stored(r1,r2,r7,r8,false) \in sent(s)) = false .
+  red lt(s,lt) implies lt(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq pin4(r1) = true .
+  eq cut(s,r1) = false .
+  eq (r4 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq pin4(r1) = true .
+  eq cut(s,r1) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = true .
+  red lt(s,lt) implies lt(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq pin4(r1) = true .
+  eq cut(s,r1) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq pin4(r1) = true .
+  eq cut(s,r1) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = true .
+  red lt(s,lt) implies lt(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq pin4(r1) = true .
+  eq cut(s,r1) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq pin4(r1) = true .
+  eq cut(s,r1) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  red lt(s,lt) implies lt(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq pin4(r1) = true .
+  eq cut(s,r1) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = false .
+  red lt(s,lt) implies lt(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq pin4(r1) = false .
+  eq (r4 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq pin4(r1) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = true .
+  red lt(s,lt) implies lt(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq pin4(r1) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq pin4(r1) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = true .
+  red lt(s,lt) implies lt(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq pin4(r1) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq pin4(r1) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  red lt(s,lt) implies lt(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq pin4(r1) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = false .
+  red lt(s,lt) implies lt(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = true .
+  red lt(s,lt) implies lt(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = true .
+  red lt(s,lt) implies lt(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = true .
+  red lt(s,lt) implies lt(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = true .
+  red lt(s,lt) implies lt(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  red lt(s,lt) implies lt(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = false .
+  red lt(s,lt) implies lt(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = false .
+  red lt(s,lt) implies lt(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = true .
+  red lt(s,lt) implies lt(sendC(s,r1,r2,r3,r4,r5,r6),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq pqOnly(r1) = true .
+  red lt(s,lt) implies lt(sendC(s,r1,r2,r3,r4,r5,r6),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq pqOnly(r1) = false .
+  eq (r4 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(sendC(s,r1,r2,r3,r4,r5,r6),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq pqOnly(r1) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = true .
+  red lt(s,lt) implies lt(sendC(s,r1,r2,r3,r4,r5,r6),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq pqOnly(r1) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(sendC(s,r1,r2,r3,r4,r5,r6),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq pqOnly(r1) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r6))) \in knl(s)) = true .
+  red lt(s,lt) implies lt(sendC(s,r1,r2,r3,r4,r5,r6),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq pqOnly(r1) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r6))) \in knl(s)) = false .
+  red lt(s,lt) implies lt(sendC(s,r1,r2,r3,r4,r5,r6),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r10 : -> ECDHK-SecretK .
+  op r11 : -> ECDHK-PublicK .
+  op r2 : -> Prin .
+  op r3 : -> Prin .
+  op r4 : -> RawMsg .
+  op r5 : -> SessionKey .
+  op r6 : -> ECDHK-SecretK .
+  op r7 : -> MLK-SecretK .
+  op r8 : -> MLK-PublicK .
+  op r9 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq r10 = r6 .
+  red lt(s,lt) implies lt(sendMix(s,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r10 : -> ECDHK-SecretK .
+  op r11 : -> ECDHK-PublicK .
+  op r2 : -> Prin .
+  op r3 : -> Prin .
+  op r4 : -> RawMsg .
+  op r5 : -> SessionKey .
+  op r6 : -> ECDHK-SecretK .
+  op r7 : -> MLK-SecretK .
+  op r8 : -> MLK-PublicK .
+  op r9 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r10 = r6) = false .
+  eq isLongTerm(r10) = true .
+  red lt(s,lt) implies lt(sendMix(s,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r10 : -> ECDHK-SecretK .
+  op r11 : -> ECDHK-PublicK .
+  op r2 : -> Prin .
+  op r3 : -> Prin .
+  op r4 : -> RawMsg .
+  op r5 : -> SessionKey .
+  op r6 : -> ECDHK-SecretK .
+  op r7 : -> MLK-SecretK .
+  op r8 : -> MLK-PublicK .
+  op r9 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r10 = r6) = false .
+  eq isLongTerm(r10) = false .
+  eq isLongTerm(r6) = true .
+  red lt(s,lt) implies lt(sendMix(s,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r10 : -> ECDHK-SecretK .
+  op r11 : -> ECDHK-PublicK .
+  op r2 : -> Prin .
+  op r3 : -> Prin .
+  op r4 : -> RawMsg .
+  op r5 : -> SessionKey .
+  op r6 : -> ECDHK-SecretK .
+  op r7 : -> MLK-SecretK .
+  op r8 : -> MLK-PublicK .
+  op r9 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r10 = r6) = false .
+  eq isLongTerm(r10) = false .
+  eq isLongTerm(r6) = false .
+  eq isLongTerm(r7) = true .
+  red lt(s,lt) implies lt(sendMix(s,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r10 : -> ECDHK-SecretK .
+  op r11 : -> ECDHK-PublicK .
+  op r2 : -> Prin .
+  op r3 : -> Prin .
+  op r4 : -> RawMsg .
+  op r5 : -> SessionKey .
+  op r6 : -> ECDHK-SecretK .
+  op r7 : -> MLK-SecretK .
+  op r8 : -> MLK-PublicK .
+  op r9 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r10 = r6) = false .
+  eq isLongTerm(r10) = false .
+  eq isLongTerm(r6) = false .
+  eq isLongTerm(r7) = false .
+  eq pqOnly(r1) = true .
+  red lt(s,lt) implies lt(sendMix(s,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r10 : -> ECDHK-SecretK .
+  op r11 : -> ECDHK-PublicK .
+  op r2 : -> Prin .
+  op r3 : -> Prin .
+  op r4 : -> RawMsg .
+  op r5 : -> SessionKey .
+  op r6 : -> ECDHK-SecretK .
+  op r7 : -> MLK-SecretK .
+  op r8 : -> MLK-PublicK .
+  op r9 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r10 = r6) = false .
+  eq isLongTerm(r10) = false .
+  eq isLongTerm(r6) = false .
+  eq isLongTerm(r7) = false .
+  eq pqOnly(r1) = false .
+  eq (r10 \in knl(s)) = true .
+  red lt(s,lt) implies lt(sendMix(s,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r10 : -> ECDHK-SecretK .
+  op r11 : -> ECDHK-PublicK .
+  op r2 : -> Prin .
+  op r3 : -> Prin .
+  op r4 : -> RawMsg .
+  op r5 : -> SessionKey .
+  op r6 : -> ECDHK-SecretK .
+  op r7 : -> MLK-SecretK .
+  op r8 : -> MLK-PublicK .
+  op r9 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r10 = r6) = false .
+  eq isLongTerm(r10) = false .
+  eq isLongTerm(r6) = false .
+  eq isLongTerm(r7) = false .
+  eq pqOnly(r1) = false .
+  eq (r10 \in knl(s)) = false .
+  eq (r10 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(sendMix(s,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r10 : -> ECDHK-SecretK .
+  op r11 : -> ECDHK-PublicK .
+  op r2 : -> Prin .
+  op r3 : -> Prin .
+  op r4 : -> RawMsg .
+  op r5 : -> SessionKey .
+  op r6 : -> ECDHK-SecretK .
+  op r7 : -> MLK-SecretK .
+  op r8 : -> MLK-PublicK .
+  op r9 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r10 = r6) = false .
+  eq isLongTerm(r10) = false .
+  eq isLongTerm(r6) = false .
+  eq isLongTerm(r7) = false .
+  eq pqOnly(r1) = false .
+  eq (r10 \in knl(s)) = false .
+  eq (r10 \in usecret(s)) = false .
+  eq (r5 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(sendMix(s,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r10 : -> ECDHK-SecretK .
+  op r11 : -> ECDHK-PublicK .
+  op r2 : -> Prin .
+  op r3 : -> Prin .
+  op r4 : -> RawMsg .
+  op r5 : -> SessionKey .
+  op r6 : -> ECDHK-SecretK .
+  op r7 : -> MLK-SecretK .
+  op r8 : -> MLK-PublicK .
+  op r9 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r10 = r6) = false .
+  eq isLongTerm(r10) = false .
+  eq isLongTerm(r6) = false .
+  eq isLongTerm(r7) = false .
+  eq pqOnly(r1) = false .
+  eq (r10 \in knl(s)) = false .
+  eq (r10 \in usecret(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = true .
+  red lt(s,lt) implies lt(sendMix(s,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r10 : -> ECDHK-SecretK .
+  op r11 : -> ECDHK-PublicK .
+  op r2 : -> Prin .
+  op r3 : -> Prin .
+  op r4 : -> RawMsg .
+  op r5 : -> SessionKey .
+  op r6 : -> ECDHK-SecretK .
+  op r7 : -> MLK-SecretK .
+  op r8 : -> MLK-PublicK .
+  op r9 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r10 = r6) = false .
+  eq isLongTerm(r10) = false .
+  eq isLongTerm(r6) = false .
+  eq isLongTerm(r7) = false .
+  eq pqOnly(r1) = false .
+  eq (r10 \in knl(s)) = false .
+  eq (r10 \in usecret(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(sendMix(s,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r10 : -> ECDHK-SecretK .
+  op r11 : -> ECDHK-PublicK .
+  op r2 : -> Prin .
+  op r3 : -> Prin .
+  op r4 : -> RawMsg .
+  op r5 : -> SessionKey .
+  op r6 : -> ECDHK-SecretK .
+  op r7 : -> MLK-SecretK .
+  op r8 : -> MLK-PublicK .
+  op r9 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r10 = r6) = false .
+  eq isLongTerm(r10) = false .
+  eq isLongTerm(r6) = false .
+  eq isLongTerm(r7) = false .
+  eq pqOnly(r1) = false .
+  eq (r10 \in knl(s)) = false .
+  eq (r10 \in usecret(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (r7 \in knl(s)) = true .
+  red lt(s,lt) implies lt(sendMix(s,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r10 : -> ECDHK-SecretK .
+  op r11 : -> ECDHK-PublicK .
+  op r2 : -> Prin .
+  op r3 : -> Prin .
+  op r4 : -> RawMsg .
+  op r5 : -> SessionKey .
+  op r6 : -> ECDHK-SecretK .
+  op r7 : -> MLK-SecretK .
+  op r8 : -> MLK-PublicK .
+  op r9 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r10 = r6) = false .
+  eq isLongTerm(r10) = false .
+  eq isLongTerm(r6) = false .
+  eq isLongTerm(r7) = false .
+  eq pqOnly(r1) = false .
+  eq (r10 \in knl(s)) = false .
+  eq (r10 \in usecret(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (r7 \in knl(s)) = false .
+  eq (r7 \in usecret(s)) = true .
+  red lt(s,lt) implies lt(sendMix(s,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r10 : -> ECDHK-SecretK .
+  op r11 : -> ECDHK-PublicK .
+  op r2 : -> Prin .
+  op r3 : -> Prin .
+  op r4 : -> RawMsg .
+  op r5 : -> SessionKey .
+  op r6 : -> ECDHK-SecretK .
+  op r7 : -> MLK-SecretK .
+  op r8 : -> MLK-PublicK .
+  op r9 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r10 = r6) = false .
+  eq isLongTerm(r10) = false .
+  eq isLongTerm(r6) = false .
+  eq isLongTerm(r7) = false .
+  eq pqOnly(r1) = false .
+  eq (r10 \in knl(s)) = false .
+  eq (r10 \in usecret(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (r7 \in knl(s)) = false .
+  eq (r7 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r8 || r9))) \in knl(s)) = true .
+  eq (EdDSA-Sign(EdDSA-PriK(r3),h((r3 || r11))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r8 || r9))) \in knl(s)) = true .
+  red lt(s,lt) implies lt(sendMix(s,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r10 : -> ECDHK-SecretK .
+  op r11 : -> ECDHK-PublicK .
+  op r2 : -> Prin .
+  op r3 : -> Prin .
+  op r4 : -> RawMsg .
+  op r5 : -> SessionKey .
+  op r6 : -> ECDHK-SecretK .
+  op r7 : -> MLK-SecretK .
+  op r8 : -> MLK-PublicK .
+  op r9 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r10 = r6) = false .
+  eq isLongTerm(r10) = false .
+  eq isLongTerm(r6) = false .
+  eq isLongTerm(r7) = false .
+  eq pqOnly(r1) = false .
+  eq (r10 \in knl(s)) = false .
+  eq (r10 \in usecret(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (r7 \in knl(s)) = false .
+  eq (r7 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r8 || r9))) \in knl(s)) = true .
+  eq (EdDSA-Sign(EdDSA-PriK(r3),h((r3 || r11))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r8 || r9))) \in knl(s)) = false .
+  red lt(s,lt) implies lt(sendMix(s,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r10 : -> ECDHK-SecretK .
+  op r11 : -> ECDHK-PublicK .
+  op r2 : -> Prin .
+  op r3 : -> Prin .
+  op r4 : -> RawMsg .
+  op r5 : -> SessionKey .
+  op r6 : -> ECDHK-SecretK .
+  op r7 : -> MLK-SecretK .
+  op r8 : -> MLK-PublicK .
+  op r9 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r10 = r6) = false .
+  eq isLongTerm(r10) = false .
+  eq isLongTerm(r6) = false .
+  eq isLongTerm(r7) = false .
+  eq pqOnly(r1) = false .
+  eq (r10 \in knl(s)) = false .
+  eq (r10 \in usecret(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (r7 \in knl(s)) = false .
+  eq (r7 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r8 || r9))) \in knl(s)) = true .
+  eq (EdDSA-Sign(EdDSA-PriK(r3),h((r3 || r11))) \in knl(s)) = false .
+  red lt(s,lt) implies lt(sendMix(s,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r10 : -> ECDHK-SecretK .
+  op r11 : -> ECDHK-PublicK .
+  op r2 : -> Prin .
+  op r3 : -> Prin .
+  op r4 : -> RawMsg .
+  op r5 : -> SessionKey .
+  op r6 : -> ECDHK-SecretK .
+  op r7 : -> MLK-SecretK .
+  op r8 : -> MLK-PublicK .
+  op r9 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r10 = r6) = false .
+  eq isLongTerm(r10) = false .
+  eq isLongTerm(r6) = false .
+  eq isLongTerm(r7) = false .
+  eq pqOnly(r1) = false .
+  eq (r10 \in knl(s)) = false .
+  eq (r10 \in usecret(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (r7 \in knl(s)) = false .
+  eq (r7 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r8 || r9))) \in knl(s)) = false .
+  red lt(s,lt) implies lt(sendMix(s,r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> MLK-PublicK .
+  op r4 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r3 || r4))) \in knl(s)) = true .
+  red lt(s,lt) implies lt(store4(s,r1,r2,r3,r4),lt) .
+close
+
+--> true
+open INV .
+  op lt : -> MLK-PriKeyTime .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> MLK-PublicK .
+  op r4 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r3 || r4))) \in knl(s)) = false .
+  red lt(s,lt) implies lt(store4(s,r1,r2,r3,r4),lt) .
+close
+
+--> Time taken is 26005ms

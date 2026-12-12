@@ -1,0 +1,9 @@
+ipsgopen INV .
+  inv locSL(S:Sys,A:Prin,B:Prin,M:RawMsg,K:SessionKey,E:ECDHK-SecretK,N:Nat,KD:KeyData,DL:DataL) .
+  inv inv1(S:Sys,K:SessionKey) .
+  inv usL(S:Sys,A:Prin,B:Prin,M:RawMsg,K:SessionKey,E:ECDHK-SecretK,N:Nat) .
+  generate keyCQ(S:Sys,A:Prin,B:Prin,M:RawMsg,K:SessionKey,E:ECDHK-SecretK,N:Nat)
+  induction on S:Sys .
+close
+set-output /home/fitmta/binhht/PQOpenPGP/repo/rfc9980q/proofs/keyCQ.cafe .
+:save-proof .

@@ -1,0 +1,12 @@
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/pq.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/invariants.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/annotated/eeL.cafe .
+
+set-cores 1 .
+
+:proven(cE(S:Sys,KD:KeyData,DL:DataL,E:ECDHK-SecretK))
+:proven(usL(S:Sys,A:Prin,B:Prin,M:RawMsg,K:SessionKey,E:ECDHK-SecretK,N:Nat))
+:infer-proof eeL .
+
+set-output /home/fitmta/binhht/PQOpenPGP/cimpa-check/generated/eeL.cafe .
+:save-proof .

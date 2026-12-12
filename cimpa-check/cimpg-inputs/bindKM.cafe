@@ -1,0 +1,12 @@
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/pq.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/invariants.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/annotated/bindKM.cafe .
+
+set-cores 1 .
+
+:proven(bindCM(S:Sys,B:Prin,PKM:MLK-PublicK,PKE:ECDHK-PublicK,KD:KeyData,DL:DataL))
+:proven(mkM(S:Sys,A:Prin))
+:infer-proof bindKM .
+
+set-output /home/fitmta/binhht/PQOpenPGP/cimpa-check/generated/bindKM.cafe .
+:save-proof .

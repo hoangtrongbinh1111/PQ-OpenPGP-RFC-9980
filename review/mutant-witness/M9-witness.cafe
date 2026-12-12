@@ -1,0 +1,51 @@
+-- Witness trace for mutant M9-noQdayGuardX (X25519 breakable before Q-day).
+-- Run:  review/run-ipsg.sh repo/mutants/M9-noQdayGuardX review/mutant-witness/M9-witness.cafe
+-- Targeted main property: keyCpre (P13, a classical PKESK is secure until Q-day).
+-- a sends m to b with a classical-only PKESK; WITHOUT Q-day the intruder breaks b's
+-- X25519 key, decapsulates and decrypts.
+open INV .
+  ops a b : -> Prin .
+  ops m m2 : -> RawMsg .
+  ops k k2 : -> SessionKey .
+  ops e e2 : -> ECDHK-SecretK .
+  ops ml ml2 : -> MLK-SecretK .
+  eq (a = intru) = false .  eq (b = intru) = false .  eq (a = b) = false .
+  eq (k = k2) = false .  eq (e = e2) = false .  eq (ml = ml2) = false .  eq (m = m2) = false .
+  eq isLongTerm(e) = false .  eq isLongTerm(ml) = false .
+  eq isLongTerm(e2) = false .  eq isLongTerm(ml2) = false .
+  eq pqOnly(a) = false .
+  eq (ml = MLK-PriK(b)) = false .  eq (ml = MLK-PriK(intru)) = false .
+  eq (e = ECDHK-PriK(b)) = false .  eq (e = ECDHK-PriK(intru)) = false .
+  eq (ml2 = MLK-PriK(b)) = false .  eq (ml2 = MLK-PriK(intru)) = false .
+  eq (e2 = ECDHK-PriK(b)) = false .  eq (e2 = ECDHK-PriK(intru)) = false .
+  op ect : -> ECDHK-Cipher .  eq ect = ecdhk-encapsC(ECDHK-PubK(b), e) .
+  op mct : -> MLK-Cipher .    eq mct = mlk-encapsC(MLK-PubK(b), ml) .
+  -- b publishes its certificate; a accepts the v6 certificate and sends m to b
+  ops c0 s1 : -> Sys .
+  eq c0 = intruGetPubInfo(intruGetPubInfo(init, b), a) .
+  eq s1 = send6(c0, a, b, m, k, e, ml, MLK-PubK(b), ECDHK-PubK(b)) .
+  red c-send6(c0, b, e, ml, k, MLK-PubK(b), ECDHK-PubK(b)) .               -- true : guard of the honest send
+  red hmsg(s1,a,b,m,k,ml,e,0) .                                             -- true : honest hybrid message on the network
+  ops m3 : -> RawMsg .  op k3 : -> SessionKey .  op e3 : -> ECDHK-SecretK .
+  eq isLongTerm(e3) = false .  eq (e3 = e) = false .  eq (e3 = e2) = false .
+  eq (k3 = k) = false .  eq (k3 = k2) = false .
+  eq (e3 = ECDHK-PriK(b)) = false .  eq (e3 = ECDHK-PriK(intru)) = false .
+  op dlc : -> DataL .
+  eq dlc = (ECDHK-PriK(b) & e3) || ecdhk-encapsC(ECDHK-PubK(b), e3) || ECDHK-PubK(b) .
+  ops z1 z2 z3a z3b z3 : -> Sys .
+  eq z1 = sendC(c0, a, b, m3, k3, e3, ECDHK-PubK(b)) .
+  eq z2 = intruBreakECDH(z1, b) .
+  eq z3a = intruECDHKDecaps(z2, ECDHK-PriK(b), ecdhk-encapsC(ECDHK-PubK(b), e3)) .
+  eq z3b = intruPrimCrypto1(z3a, dlc) .
+  eq z3 = intruDecryptCrypto(z3b, kcombine(dlc), k3) .
+  red c-sendC(c0, a, b, e3, k3, ECDHK-PubK(b)) .                            -- true : guard
+  red c-intruBreakECDH(z1, b) .                                             -- true : guard (no Q-day needed in M9)
+  red c-intruECDHKDecaps(z2, ECDHK-PriK(b), ecdhk-encapsC(ECDHK-PubK(b), e3)) .  -- true : guard
+  red c-intruPrimCrypto1(z3a, dlc) .                                        -- true : guard
+  red c-intruDecryptCrypto(z3b, kcombine(dlc), k3) .                        -- true : guard
+  red not qday(z3) and hmsgL(z3,a,b,m3,k3,e3,0) and not k3 \in leakscr(z3) and not e3 \in leakscr(z3) and not (ECDHK-PriK(b) & e3) \in leakscr(z3) .  -- true : keyCpre premises
+  red k3 \in knl(z3) .                                                      -- true : session key recovered before Q-day
+  red keyCpre(z3,a,b,m3,k3,e3,0) .                                          -- false: TARGETED MAIN PROPERTY VIOLATED
+  red qX(z2,b) .                                                            -- false: X25519 lost before Q-day
+  red keyC(z3,a,b,m3,k3,e3,0) .                                             -- true : keyC is unaffected (its premise excludes the break)
+close

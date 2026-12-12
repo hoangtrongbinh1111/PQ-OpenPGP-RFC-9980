@@ -1,0 +1,9 @@
+ipsgopen INV .
+  inv locSE(S:Sys,A:Prin,B:Prin,M:RawMsg,K:SessionKey,ML:MLK-SecretK,E:ECDHK-SecretK,N:Nat,KD:KeyData,DL:DataL) .
+  inv inv1(S:Sys,K:SessionKey) .
+  inv us(S:Sys,A:Prin,B:Prin,M:RawMsg,K:SessionKey,ML:MLK-SecretK,E:ECDHK-SecretK,N:Nat) .
+  generate keySeE(S:Sys,A:Prin,B:Prin,M:RawMsg,K:SessionKey,ML:MLK-SecretK,E:ECDHK-SecretK,N:Nat)
+  induction on S:Sys .
+close
+set-output /home/fitmta/binhht/PQOpenPGP/repo/rfc9980/proofs/keySeE.cafe .
+:save-proof .

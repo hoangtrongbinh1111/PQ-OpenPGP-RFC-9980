@@ -1,0 +1,6 @@
+ipsgopen INV .
+  generate pol(S:Sys,A:Prin,B:Prin,PKE:ECDHK-PublicK)
+  induction on S:Sys .
+close
+set-output /home/fitmta/binhht/PQOpenPGP/repo/rfc9980q/proofs/pol.cafe .
+:save-proof .

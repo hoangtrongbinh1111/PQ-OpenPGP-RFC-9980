@@ -1,0 +1,77 @@
+proof	kind	fragments	largest_case	case_name	cimpg_s	cimpg_cimpa_s	cimpg_status	cimpg_goals	direct_cimpa_s	direct_status	direct_goals
+qbc	IPSG	141	24	send4	2823	2962(load~70; 362 s idle rerun)	PROVED	141	981	PROVED	141
+qE	IPSG	141	24	send4	1023	323	PROVED	141	383	PROVED	141
+us	IPSG	141	24	send4	906	320	PROVED	141	3009	PROVED	141
+usL	IPSG	141	24	send4	1739	365	PROVED	141	2876	PROVED	141
+pol	IPSG	143	24	send4	1933	371	PROVED	143	2593	PROVED	143
+inv1	IPSG	145	24	send4	1698	383	PROVED	145	2603	PROVED	145
+mkE	IPSG	145	24	send4	912	361	PROVED	145	2616	PROVED	145
+mkM	IPSG	145	24	send4	951	342	PROVED	145	440	PROVED	145
+qX	IPSG	145	24	send4	1686	364	PROVED	145	439	PROVED	145
+lp	IPSG	147	24	send4	1726	376	PROVED	147	450	PROVED	147
+lpE	IPSG	147	24	send4	1726	382	PROVED	147	447	PROVED	147
+lt	IPSG	148	24	send4	1746	359	PROVED	148	446	PROVED	148
+storeG	IPSG	153	24	send4	1055	378	PROVED	153	459	PROVED	153
+auth2	IPSG	154	24	send4	3464	387	PROVED	154	456	PROVED	154
+authE	IPSG	154	24	send4	3455	386	PROVED	154	455	PROVED	154
+authK	IPSG	154	24	send4	2028	366	PROVED	154	461	PROVED	154
+authKE	IPSG	154	24	send4	921	357	PROVED	154	465	PROVED	154
+eeL	IPSG	154	24	send4	2050	385	PROVED	154	462	PROVED	154
+kekC	IPSG	157	24	send4	958	379	PROVED	157	472	PROVED	157
+kek	IPSG	158	24	send4	2103	391	PROVED	158	474	PROVED	158
+kekE	IPSG	158	24	send4	1090	367	PROVED	158	473	PROVED	158
+sssE	IPSG	158	24	send4	2099	381	PROVED	158	481	PROVED	158
+bindKE	IPSG	160	24	send4	2772	388	PROVED	160	492	PROVED	160
+bindKM	IPSG	160	24	send4	2529	398	PROVED	160	491	PROVED	160
+kekL	IPSG	176	24	send4	4594	433	PROVED	176	527	PROVED	176
+keyC	IPSG	176	24	send4	5400	-	CIMPG-TIMEOUT(5400 s, set-cores 1)	-	533	PROVED	176
+sss	IPSG	179	24	send4	3225	466	PROVED	179	579	PROVED	179
+sssL	IPSG	185	24	send4	-	-	not run	-	590	PROVED	185
+ul	IPSG	149	27	send4	-	-	not run	-	426	PROVED	149
+ee	IPSG	163	33	send4	-	-	not run	-	483	PROVED	163
+cE	IPSG	169	33	send4	-	-	not run	-	522	PROVED	169
+cED	IPSG	169	33	send4	-	-	not run	-	523	PROVED	169
+cKEK	IPSG	169	33	send4	-	-	not run	-	521	PROVED	169
+cLT	IPSG	169	33	send4	-	-	not run	-	522	PROVED	169
+cMD	IPSG	169	33	send4	-	-	not run	-	521	PROVED	169
+cML	IPSG	169	33	send4	-	-	not run	-	520	PROVED	169
+cSS	IPSG	169	33	send4	-	-	not run	-	521	PROVED	169
+cSSE	IPSG	169	33	send4	-	-	not run	-	523	PROVED	169
+G6	IPSG	175	33	sendMix	-	-	not run	-	576	PROVED	175
+cK	IPSG	177	36	send4	-	-	not run	-	566	PROVED	177
+bindCE	IPSG	182	36	send4	-	-	not run	-	585	PROVED	182
+bindCM	IPSG	182	36	send4	-	-	not run	-	584	PROVED	182
+eml	IPSG	175	42	send4	-	-	not run	-	535	PROVED	175
+inv9	IPSG	198	45	send4	-	-	not run	-	669	PROVED	198
+pinR4	IPSG	167	50	send4	-	-	not run	-	1878	PROVED	167
+G4	IPSG	175	58	send4	-	-	not run	-	579	PROVED	175
+G4pre	IPSG	175	58	send4	-	-	not run	-	588	PROVED	175
+authC	IPSG	224	63	send4	-	-	not run	-	814	PROVED	224
+authCE	IPSG	224	63	send4	-	-	not run	-	812	PROVED	224
+kekEH	IPSG	240	85	send4	-	-	not run	-	859	PROVED	240
+kekH	IPSG	240	85	send4	-	-	not run	-	844	PROVED	240
+sssEH	IPSG	248	85	send4	-	-	not run	-	890	PROVED	248
+sssH	IPSG	273	85	send4	-	-	not run	-	1036	PROVED	273
+keySe2	IPSG	242	88	send4	-	-	not run	-	6333	PROVED	242
+keySeE	IPSG	242	88	send4	-	-	not run	-	2958	PROVED	242
+locL	IPSG	304	88	sendC	-	-	not run	-	3662	PROVED	304
+loc	IPSG	677	390	send4	-	-	not run	-	5797	PROVED	677
+authHyb	hand				-	-	-	-	150	PROVED	1
+authKEL	hand				-	-	-	-	151	PROVED	1
+authKL	hand				-	-	-	-	150	PROVED	1
+bind6	hand				-	-	-	-	151	PROVED	1
+bindKEL	hand				-	-	-	-	109	PROVED	1
+bindKEq	hand				-	-	-	-	109	PROVED	1
+bindKML	hand				-	-	-	-	121	PROVED	1
+dataL	hand				-	-	-	-	-	not checked (list induction; CiMPA si not exhaustive for the loose element sorts, see README)	-
+hybSe	hand				-	-	-	-	125	PROVED	1
+inv10	hand				-	-	-	-	-	not checked (list induction; CiMPA si not exhaustive for the loose element sorts, see README)	-
+keyCpre	hand				-	-	-	-	384	PROVED	1
+keySe4	hand				-	-	-	-	106	PROVED	3
+keySe4pin	hand				-	-	-	-	106	PROVED	3
+keySe4pre	hand				-	-	-	-	106	PROVED	3
+keySe6	hand				-	-	-	-	106	PROVED	3
+locS	hand				-	-	-	-	372	PROVED	2
+locSE	hand				-	-	-	-	373	PROVED	2
+locSL	hand				-	-	-	-	98	PROVED	2
+pinL	hand				-	-	-	-	384	PROVED	1

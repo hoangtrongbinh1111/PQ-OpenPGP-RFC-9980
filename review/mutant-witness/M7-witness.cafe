@@ -1,0 +1,45 @@
+-- Witness trace for mutant M7-noQdayGuard (Ed25519 breakable before Q-day).
+-- Run:  review/run-ipsg.sh repo/mutants/M7-noQdayGuard review/mutant-witness/M7-witness.cafe
+-- Targeted main property: G4pre (a v4 subkey accepted before Q-day is genuine).
+-- Attack A2 without qdayArrive: the intruder breaks b's Ed25519 key, signs a binding of
+-- ITS OWN subkey for b, and a accepts it (send4) while qday is still false.
+open INV .
+  ops a b : -> Prin .
+  ops m m2 : -> RawMsg .
+  ops k k2 : -> SessionKey .
+  ops e e2 : -> ECDHK-SecretK .
+  ops ml ml2 : -> MLK-SecretK .
+  eq (a = intru) = false .  eq (b = intru) = false .  eq (a = b) = false .
+  eq (k = k2) = false .  eq (e = e2) = false .  eq (ml = ml2) = false .  eq (m = m2) = false .
+  eq isLongTerm(e) = false .  eq isLongTerm(ml) = false .
+  eq isLongTerm(e2) = false .  eq isLongTerm(ml2) = false .
+  eq pqOnly(a) = false .
+  eq (ml = MLK-PriK(b)) = false .  eq (ml = MLK-PriK(intru)) = false .
+  eq (e = ECDHK-PriK(b)) = false .  eq (e = ECDHK-PriK(intru)) = false .
+  eq (ml2 = MLK-PriK(b)) = false .  eq (ml2 = MLK-PriK(intru)) = false .
+  eq (e2 = ECDHK-PriK(b)) = false .  eq (e2 = ECDHK-PriK(intru)) = false .
+  op ect : -> ECDHK-Cipher .  eq ect = ecdhk-encapsC(ECDHK-PubK(b), e) .
+  op mct : -> MLK-Cipher .    eq mct = mlk-encapsC(MLK-PubK(b), ml) .
+  -- b publishes its certificate; a accepts the v6 certificate and sends m to b
+  ops c0 s1 : -> Sys .
+  eq c0 = intruGetPubInfo(intruGetPubInfo(init, b), a) .
+  eq s1 = send6(c0, a, b, m, k, e, ml, MLK-PubK(b), ECDHK-PubK(b)) .
+  red c-send6(c0, b, e, ml, k, MLK-PubK(b), ECDHK-PubK(b)) .               -- true : guard of the honest send
+  red hmsg(s1,a,b,m,k,ml,e,0) .                                             -- true : honest hybrid message on the network
+  op dlb : -> DataL .  eq dlb = b || MLK-PubK(intru) || ECDHK-PubK(intru) .
+  ops y1a y1b y1 y2 : -> Sys .
+  eq y1a = intruBreakEdDSA(c0, b) .
+  eq y1b = intruPrimCrypto2(y1a, dlb) .
+  eq y1 = intruSign1(y1b, EdDSA-PriK(b), h(dlb)) .
+  eq y2 = send4(y1, a, b, m2, k2, e2, ml2, MLK-PubK(intru), ECDHK-PubK(intru)) .
+  red c-intruBreakEdDSA(c0, b) .                                            -- true : guard (no Q-day needed in M7)
+  red c-intruPrimCrypto2(y1a, dlb) .                                        -- true : guard
+  red c-intruSign1(y1b, EdDSA-PriK(b), h(dlb)) .                            -- true : guard
+  red c-send4(y1, b, e2, ml2, k2, MLK-PubK(intru), ECDHK-PubK(intru)) .    -- true : guard (forged v4 binding accepted)
+  red qday(y2) .                                                            -- false: before Q-day
+  red accAt(a,b,MLK-PubK(intru),ECDHK-PubK(intru),false) \in sent(y2) .     -- true : accepted before Q-day
+  red genuine(b,MLK-PubK(intru),ECDHK-PubK(intru)) .                        -- false: not b's subkey
+  red G4pre(y2,a,b,MLK-PubK(intru),ECDHK-PubK(intru)) .                     -- false: TARGETED MAIN PROPERTY VIOLATED
+  red bindKEq(y1,b,MLK-PubK(intru),ECDHK-PubK(intru)) .                     -- false: the lemma assumed in G4pre's proof fails too
+  red qE(y1,b) .                                                            -- false: Ed25519 lost before Q-day
+close

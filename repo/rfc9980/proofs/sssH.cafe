@@ -1,0 +1,4382 @@
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op s : -> Sys .
+  red sssH(init,a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = true .
+  eq (r6 \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(fkMsg(s,r1,r2,r3,r4,r5,r6),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = true .
+  eq (r6 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(fkMsg(s,r1,r2,r3,r4,r5,r6),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(fkMsg(s,r1,r2,r3,r4,r5,r6),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(fkMsg(s,r1,r2,r3,r4,r5,r6),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(fkMsg(s,r1,r2,r3,r4,r5,r6),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (ecdhk-keygen(ECDHK-PriK(r1)) \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruBreakECDH(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (ecdhk-keygen(ECDHK-PriK(r1)) \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruBreakECDH(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruBreakECDHEph(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruBreakECDHEph(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (eddsa-public(EdDSA-PriK(r1)) \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruBreakEdDSA(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (eddsa-public(EdDSA-PriK(r1)) \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruBreakEdDSA(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (mldsa-public(MLDSA-PriK(r1)) \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruBreakMLDSA(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (mldsa-public(MLDSA-PriK(r1)) \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruBreakMLDSA(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (mlk-keygen(MLK-PriK(r1)) \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruBreakMLKEM(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (mlk-keygen(MLK-PriK(r1)) \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruBreakMLKEM(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruBreakMLKEMEph(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruBreakMLKEMEph(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruCalcECDHKEMInfo(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruCalcECDHKEMInfo(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruCalcECDHKEMInfo(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq ml = r1 .
+  eq a = intru .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruCalcMLKEMInfo(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq ml = r1 .
+  eq (a = intru) = false .
+  eq b = intru .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruCalcMLKEMInfo(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq ml = r1 .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (r1 \in leakscr(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruCalcMLKEMInfo(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq ml = r1 .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (r1 \in leakscr(s)) = false .
+  eq mlk-getSecret(r2) = MLK-PriK(b) .
+  eq (MLK-PriK(b) \in leakscr(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruCalcMLKEMInfo(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq ml = r1 .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (r1 \in leakscr(s)) = false .
+  eq mlk-getSecret(r2) = MLK-PriK(b) .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & r1) \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruCalcMLKEMInfo(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq ml = r1 .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (r1 \in leakscr(s)) = false .
+  eq mlk-getSecret(r2) = MLK-PriK(b) .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & r1) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & r1) \in leakscr(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruCalcMLKEMInfo(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true, use eml as a lemma
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq ml = r1 .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (r1 \in leakscr(s)) = false .
+  eq mlk-getSecret(r2) = MLK-PriK(b) .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & r1) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & r1) \in leakscr(s)) = false .
+  eq (msg(a,a,b,(ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(b)),e) || mlk-encapsC(mlk-keygen(MLK-PriK(b)),r1) || senc(kcombine(((MLK-PriK(b) & r1) || (ECDHK-PriK(b) & e) || ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(b)),e) || ecdhk-keygen(ECDHK-PriK(b)))),k) || senc(k,(EdDSA-Sign(EdDSA-PriK(a),h((b || m))) || MLDSA-Sign(MLDSA-PriK(a),h((b || m))) || m))),n) \in nw(s)) = true .
+  red eml(s,a,b,m,k,r1,e,n) implies (sssH(s,a,b,m,k,ml,e,n) implies sssH(intruCalcMLKEMInfo(s,r1,r2),a,b,m,k,ml,e,n)) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq ml = r1 .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (r1 \in leakscr(s)) = false .
+  eq mlk-getSecret(r2) = MLK-PriK(b) .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & r1) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & r1) \in leakscr(s)) = false .
+  eq (msg(a,a,b,(ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(b)),e) || mlk-encapsC(mlk-keygen(MLK-PriK(b)),r1) || senc(kcombine(((MLK-PriK(b) & r1) || (ECDHK-PriK(b) & e) || ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(b)),e) || ecdhk-keygen(ECDHK-PriK(b)))),k) || senc(k,(EdDSA-Sign(EdDSA-PriK(a),h((b || m))) || MLDSA-Sign(MLDSA-PriK(a),h((b || m))) || m))),n) \in nw(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruCalcMLKEMInfo(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq ml = r1 .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (r1 \in leakscr(s)) = false .
+  eq (mlk-getSecret(r2) = MLK-PriK(b)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruCalcMLKEMInfo(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (ml = r1) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruCalcMLKEMInfo(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruCalcMLKEMInfo(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruCalcMLKEMInfo(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (mlk-decaps(r2,r1) \in leakscr(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruComMLKDecaps(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (mlk-decaps(r2,r1) \in leakscr(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruComMLKDecaps(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (MLK-PriK(r1) \in' leakscr(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruComMLKKeyLt(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (MLK-PriK(r1) \in' leakscr(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruComMLKKeyLt(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> SessionKey .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruComSessionKey(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> SessionKey .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruComSessionKey(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq a = intru .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruDecryptCrypto(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq b = intru .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruDecryptCrypto(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruDecryptCrypto(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in r2) = true .
+  eq (MLK-PriK(b) \in leakscr(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruDecryptCrypto(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in r2) = true .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruDecryptCrypto(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in r2) = true .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruDecryptCrypto(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true, use cSS as a lemma
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in r2) = true .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq (msg(a,a,b,(ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(b)),e) || mlk-encapsC(mlk-keygen(MLK-PriK(b)),ml) || senc(kcombine(((MLK-PriK(b) & ml) || (ECDHK-PriK(b) & e) || ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(b)),e) || ecdhk-keygen(ECDHK-PriK(b)))),k) || senc(k,(EdDSA-Sign(EdDSA-PriK(a),h((b || m))) || MLDSA-Sign(MLDSA-PriK(a),h((b || m))) || m))),n) \in nw(s)) = true .
+  red cSS(s,r1,r2,(MLK-PriK(b) & ml)) implies (sssH(s,a,b,m,k,ml,e,n) implies sssH(intruDecryptCrypto(s,r1,r2),a,b,m,k,ml,e,n)) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in r2) = true .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq (msg(a,a,b,(ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(b)),e) || mlk-encapsC(mlk-keygen(MLK-PriK(b)),ml) || senc(kcombine(((MLK-PriK(b) & ml) || (ECDHK-PriK(b) & e) || ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(b)),e) || ecdhk-keygen(ECDHK-PriK(b)))),k) || senc(k,(EdDSA-Sign(EdDSA-PriK(a),h((b || m))) || MLDSA-Sign(MLDSA-PriK(a),h((b || m))) || m))),n) \in nw(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruDecryptCrypto(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in r2) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruDecryptCrypto(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruDecryptCrypto(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruDecryptCrypto(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruECDHKDecaps(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruECDHKDecaps(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruECDHKDecaps(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruGetPubInfo(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruLeakECDHEph(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruLeakECDHEph(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq (r2 \in usecret(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruLeakECDHSS(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq (r2 \in usecret(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruLeakECDHSS(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruLeakMLKEph(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruLeakMLKEph(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq (r2 \in usecret(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruLeakMLKSS(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq (r2 \in usecret(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruLeakMLKSS(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq a = intru .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq b = intru .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq r1 = MLK-PriK(b) .
+  eq (MLK-PriK(b) \in knl(s)) = true .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq r1 = MLK-PriK(b) .
+  eq (MLK-PriK(b) \in knl(s)) = true .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true, use lp as a lemma
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq r1 = MLK-PriK(b) .
+  eq (MLK-PriK(b) \in knl(s)) = true .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq mlk-getSecret(r2) = ml .
+  eq mlk-decaps(r2,MLK-PriK(b)) = (MLK-PriK(b) & ml) .
+  eq (msg(a,a,b,(ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(b)),e) || mlk-encapsC(mlk-keygen(MLK-PriK(b)),ml) || senc(kcombine(((MLK-PriK(b) & ml) || (ECDHK-PriK(b) & e) || ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(b)),e) || ecdhk-keygen(ECDHK-PriK(b)))),k) || senc(k,(EdDSA-Sign(EdDSA-PriK(a),h((b || m))) || MLDSA-Sign(MLDSA-PriK(a),h((b || m))) || m))),n) \in nw(s)) = true .
+  red lp(s,b) implies (sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps(s,r1,r2),a,b,m,k,ml,e,n)) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq r1 = MLK-PriK(b) .
+  eq (MLK-PriK(b) \in knl(s)) = true .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq mlk-getSecret(r2) = ml .
+  eq mlk-decaps(r2,MLK-PriK(b)) = (MLK-PriK(b) & ml) .
+  eq (msg(a,a,b,(ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(b)),e) || mlk-encapsC(mlk-keygen(MLK-PriK(b)),ml) || senc(kcombine(((MLK-PriK(b) & ml) || (ECDHK-PriK(b) & e) || ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(b)),e) || ecdhk-keygen(ECDHK-PriK(b)))),k) || senc(k,(EdDSA-Sign(EdDSA-PriK(a),h((b || m))) || MLDSA-Sign(MLDSA-PriK(a),h((b || m))) || m))),n) \in nw(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq r1 = MLK-PriK(b) .
+  eq (MLK-PriK(b) \in knl(s)) = true .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq mlk-getSecret(r2) = ml .
+  eq (mlk-decaps(r2,MLK-PriK(b)) = (MLK-PriK(b) & ml)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq r1 = MLK-PriK(b) .
+  eq (MLK-PriK(b) \in knl(s)) = true .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq (mlk-getSecret(r2) = ml) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq r1 = MLK-PriK(b) .
+  eq (MLK-PriK(b) \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq (r1 = MLK-PriK(b)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq a = intru .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps2(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq b = intru .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps2(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps2(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps2(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps2(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps2(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true, use lt as a lemma
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq MLK-PriK(r1) = MLK-PriK(b) .
+  eq mlk-getSecret(r2) = ml .
+  eq mlk-decaps(r2,MLK-PriK(b)) = (MLK-PriK(b) & ml) .
+  eq (msg(a,a,b,(ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(b)),e) || mlk-encapsC(mlk-keygen(MLK-PriK(b)),ml) || senc(kcombine(((MLK-PriK(b) & ml) || (ECDHK-PriK(b) & e) || ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(b)),e) || ecdhk-keygen(ECDHK-PriK(b)))),k) || senc(k,(EdDSA-Sign(EdDSA-PriK(a),h((b || m))) || MLDSA-Sign(MLDSA-PriK(a),h((b || m))) || m))),n) \in nw(s)) = true .
+  red lt(s,r1) implies (sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps2(s,r1,r2),a,b,m,k,ml,e,n)) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq MLK-PriK(r1) = MLK-PriK(b) .
+  eq mlk-getSecret(r2) = ml .
+  eq mlk-decaps(r2,MLK-PriK(b)) = (MLK-PriK(b) & ml) .
+  eq (msg(a,a,b,(ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(b)),e) || mlk-encapsC(mlk-keygen(MLK-PriK(b)),ml) || senc(kcombine(((MLK-PriK(b) & ml) || (ECDHK-PriK(b) & e) || ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(b)),e) || ecdhk-keygen(ECDHK-PriK(b)))),k) || senc(k,(EdDSA-Sign(EdDSA-PriK(a),h((b || m))) || MLDSA-Sign(MLDSA-PriK(a),h((b || m))) || m))),n) \in nw(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps2(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq MLK-PriK(r1) = MLK-PriK(b) .
+  eq mlk-getSecret(r2) = ml .
+  eq (mlk-decaps(r2,MLK-PriK(b)) = (MLK-PriK(b) & ml)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps2(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq MLK-PriK(r1) = MLK-PriK(b) .
+  eq (mlk-getSecret(r2) = ml) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps2(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq (MLK-PriK(r1) = MLK-PriK(b)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps2(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps2(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps2(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq a = intru .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps3(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq b = intru .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps3(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps3(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps3(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps3(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps3(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq b = r1 .
+  eq r1 = intru .
+  eq (MLK-PriK(intru) \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps3(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq b = r1 .
+  eq r1 = intru .
+  eq (MLK-PriK(intru) \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps3(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq b = r1 .
+  eq (r1 = intru) = false .
+  eq (MLK-PriK(r1) \in leakscr(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps3(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq b = r1 .
+  eq (r1 = intru) = false .
+  eq (MLK-PriK(r1) \in leakscr(s)) = false .
+  eq ((MLK-PriK(r1) & ml) \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps3(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq b = r1 .
+  eq (r1 = intru) = false .
+  eq (MLK-PriK(r1) \in leakscr(s)) = false .
+  eq ((MLK-PriK(r1) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(r1) & ml) \in leakscr(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps3(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true, use lp as a lemma
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq b = r1 .
+  eq (r1 = intru) = false .
+  eq (MLK-PriK(r1) \in leakscr(s)) = false .
+  eq ((MLK-PriK(r1) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(r1) & ml) \in leakscr(s)) = false .
+  eq mlk-getSecret(r2) = ml .
+  eq mlk-decaps(r2,MLK-PriK(r1)) = (MLK-PriK(r1) & ml) .
+  eq (msg(a,a,r1,(ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(r1)),e) || mlk-encapsC(mlk-keygen(MLK-PriK(r1)),ml) || senc(kcombine(((MLK-PriK(r1) & ml) || (ECDHK-PriK(r1) & e) || ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(r1)),e) || ecdhk-keygen(ECDHK-PriK(r1)))),k) || senc(k,(EdDSA-Sign(EdDSA-PriK(a),h((r1 || m))) || MLDSA-Sign(MLDSA-PriK(a),h((r1 || m))) || m))),n) \in nw(s)) = true .
+  red lp(s,r1) implies (sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps3(s,r1,r2),a,b,m,k,ml,e,n)) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq b = r1 .
+  eq (r1 = intru) = false .
+  eq (MLK-PriK(r1) \in leakscr(s)) = false .
+  eq ((MLK-PriK(r1) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(r1) & ml) \in leakscr(s)) = false .
+  eq mlk-getSecret(r2) = ml .
+  eq mlk-decaps(r2,MLK-PriK(r1)) = (MLK-PriK(r1) & ml) .
+  eq (msg(a,a,r1,(ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(r1)),e) || mlk-encapsC(mlk-keygen(MLK-PriK(r1)),ml) || senc(kcombine(((MLK-PriK(r1) & ml) || (ECDHK-PriK(r1) & e) || ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(r1)),e) || ecdhk-keygen(ECDHK-PriK(r1)))),k) || senc(k,(EdDSA-Sign(EdDSA-PriK(a),h((r1 || m))) || MLDSA-Sign(MLDSA-PriK(a),h((r1 || m))) || m))),n) \in nw(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps3(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq b = r1 .
+  eq (r1 = intru) = false .
+  eq (MLK-PriK(r1) \in leakscr(s)) = false .
+  eq ((MLK-PriK(r1) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(r1) & ml) \in leakscr(s)) = false .
+  eq mlk-getSecret(r2) = ml .
+  eq (mlk-decaps(r2,MLK-PriK(r1)) = (MLK-PriK(r1) & ml)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps3(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq b = r1 .
+  eq (r1 = intru) = false .
+  eq (MLK-PriK(r1) \in leakscr(s)) = false .
+  eq ((MLK-PriK(r1) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(r1) & ml) \in leakscr(s)) = false .
+  eq (mlk-getSecret(r2) = ml) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps3(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (ml \in leakscr(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq (b = r1) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps3(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps3(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruMLKDecaps3(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruPrimCrypto1(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruPrimCrypto1(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruPrimCrypto2(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruPrimCrypto2(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruRandECDHKEMSecret(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = false .
+  eq (r1 \in usecret(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruRandECDHKEMSecret(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = false .
+  eq (r1 \in usecret(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruRandECDHKEMSecret(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruRandMLKEMSecret(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = false .
+  eq (r1 \in usecret(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruRandMLKEMSecret(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = false .
+  eq (r1 \in usecret(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruRandMLKEMSecret(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> RawMsg .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruRandMessage(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> RawMsg .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruRandMessage(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> SessionKey .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruRandSessionKey(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> SessionKey .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruRandSessionKey(s,r1),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> EdDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruSign1(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> EdDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruSign1(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> EdDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruSign1(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruSign2(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruSign2(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruSign2(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruSymCrypto1(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruSymCrypto1(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(intruSymCrypto1(s,r1,r2),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq ml = r6 .
+  eq r1 = intru .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq ml = r6 .
+  eq (r1 = intru) = false .
+  eq r2 = intru .
+  eq (EdDSA-Sign(EdDSA-PriK(intru),h((intru || r7 || r8))) \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq ml = r6 .
+  eq (r1 = intru) = false .
+  eq r2 = intru .
+  eq (EdDSA-Sign(EdDSA-PriK(intru),h((intru || r7 || r8))) \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq ml = r6 .
+  eq (r1 = intru) = false .
+  eq (r2 = intru) = false .
+  eq time(s) = n .
+  eq (r6 \in leakscr(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq ml = r6 .
+  eq (r1 = intru) = false .
+  eq (r2 = intru) = false .
+  eq time(s) = n .
+  eq (r6 \in leakscr(s)) = false .
+  eq ecdhk-getSecret(r8) = ECDHK-PriK(r2) .
+  eq mlk-getSecret(r7) = MLK-PriK(r2) .
+  eq (MLK-PriK(r2) \in leakscr(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq ml = r6 .
+  eq (r1 = intru) = false .
+  eq (r2 = intru) = false .
+  eq time(s) = n .
+  eq (r6 \in leakscr(s)) = false .
+  eq ecdhk-getSecret(r8) = ECDHK-PriK(r2) .
+  eq mlk-getSecret(r7) = MLK-PriK(r2) .
+  eq (MLK-PriK(r2) \in leakscr(s)) = false .
+  eq ((MLK-PriK(r2) & r6) \in knl(s)) = true .
+  eq ((MLK-PriK(r2) & r6) \in leakscr(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq ml = r6 .
+  eq (r1 = intru) = false .
+  eq (r2 = intru) = false .
+  eq time(s) = n .
+  eq (r6 \in leakscr(s)) = false .
+  eq ecdhk-getSecret(r8) = ECDHK-PriK(r2) .
+  eq mlk-getSecret(r7) = MLK-PriK(r2) .
+  eq (MLK-PriK(r2) \in leakscr(s)) = false .
+  eq ((MLK-PriK(r2) & r6) \in knl(s)) = true .
+  eq ((MLK-PriK(r2) & r6) \in leakscr(s)) = false .
+  eq (msg(r1,r1,r2,(ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(r2)),r5) || mlk-encapsC(mlk-keygen(MLK-PriK(r2)),r6) || senc(kcombine(((MLK-PriK(r2) & r6) || (ECDHK-PriK(r2) & r5) || ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(r2)),r5) || ecdhk-keygen(ECDHK-PriK(r2)))),r4) || senc(r4,(EdDSA-Sign(EdDSA-PriK(r1),h((r2 || r3))) || MLDSA-Sign(MLDSA-PriK(r1),h((r2 || r3))) || r3))),n) \in nw(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true, use sss as a lemma
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq ml = r6 .
+  eq (r1 = intru) = false .
+  eq (r2 = intru) = false .
+  eq time(s) = n .
+  eq (r6 \in leakscr(s)) = false .
+  eq ecdhk-getSecret(r8) = ECDHK-PriK(r2) .
+  eq mlk-getSecret(r7) = MLK-PriK(r2) .
+  eq (MLK-PriK(r2) \in leakscr(s)) = false .
+  eq ((MLK-PriK(r2) & r6) \in knl(s)) = true .
+  eq ((MLK-PriK(r2) & r6) \in leakscr(s)) = false .
+  eq (msg(r1,r1,r2,(ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(r2)),r5) || mlk-encapsC(mlk-keygen(MLK-PriK(r2)),r6) || senc(kcombine(((MLK-PriK(r2) & r6) || (ECDHK-PriK(r2) & r5) || ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(r2)),r5) || ecdhk-keygen(ECDHK-PriK(r2)))),r4) || senc(r4,(EdDSA-Sign(EdDSA-PriK(r1),h((r2 || r3))) || MLDSA-Sign(MLDSA-PriK(r1),h((r2 || r3))) || r3))),n) \in nw(s)) = false .
+  red sss(s,r2,r6) implies (sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n)) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq ml = r6 .
+  eq (r1 = intru) = false .
+  eq (r2 = intru) = false .
+  eq time(s) = n .
+  eq (r6 \in leakscr(s)) = false .
+  eq ecdhk-getSecret(r8) = ECDHK-PriK(r2) .
+  eq mlk-getSecret(r7) = MLK-PriK(r2) .
+  eq (MLK-PriK(r2) \in leakscr(s)) = false .
+  eq ((MLK-PriK(r2) & r6) \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq ml = r6 .
+  eq (r1 = intru) = false .
+  eq (r2 = intru) = false .
+  eq time(s) = n .
+  eq (r6 \in leakscr(s)) = false .
+  eq ecdhk-getSecret(r8) = ECDHK-PriK(r2) .
+  eq (mlk-getSecret(r7) = MLK-PriK(r2)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq ml = r6 .
+  eq (r1 = intru) = false .
+  eq (r2 = intru) = false .
+  eq time(s) = n .
+  eq (r6 \in leakscr(s)) = false .
+  eq (ecdhk-getSecret(r8) = ECDHK-PriK(r2)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq ml = r6 .
+  eq (r1 = intru) = false .
+  eq (r2 = intru) = false .
+  eq (time(s) = n) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq (ml = r6) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq (m = r3) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq (k = r4) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq (e = r5) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq (b = r2) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (a = r1) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq ml = r6 .
+  eq r1 = intru .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq ml = r6 .
+  eq (r1 = intru) = false .
+  eq r2 = intru .
+  eq (EdDSA-Sign(EdDSA-PriK(intru),h((intru || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(intru),h((intru || r7 || r8))) \in knl(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq ml = r6 .
+  eq (r1 = intru) = false .
+  eq r2 = intru .
+  eq (EdDSA-Sign(EdDSA-PriK(intru),h((intru || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(intru),h((intru || r7 || r8))) \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq ml = r6 .
+  eq (r1 = intru) = false .
+  eq r2 = intru .
+  eq (EdDSA-Sign(EdDSA-PriK(intru),h((intru || r7 || r8))) \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq ml = r6 .
+  eq (r1 = intru) = false .
+  eq (r2 = intru) = false .
+  eq time(s) = n .
+  eq (r6 \in leakscr(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq ml = r6 .
+  eq (r1 = intru) = false .
+  eq (r2 = intru) = false .
+  eq time(s) = n .
+  eq (r6 \in leakscr(s)) = false .
+  eq ecdhk-getSecret(r8) = ECDHK-PriK(r2) .
+  eq mlk-getSecret(r7) = MLK-PriK(r2) .
+  eq (MLK-PriK(r2) \in leakscr(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq ml = r6 .
+  eq (r1 = intru) = false .
+  eq (r2 = intru) = false .
+  eq time(s) = n .
+  eq (r6 \in leakscr(s)) = false .
+  eq ecdhk-getSecret(r8) = ECDHK-PriK(r2) .
+  eq mlk-getSecret(r7) = MLK-PriK(r2) .
+  eq (MLK-PriK(r2) \in leakscr(s)) = false .
+  eq ((MLK-PriK(r2) & r6) \in knl(s)) = true .
+  eq ((MLK-PriK(r2) & r6) \in leakscr(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq ml = r6 .
+  eq (r1 = intru) = false .
+  eq (r2 = intru) = false .
+  eq time(s) = n .
+  eq (r6 \in leakscr(s)) = false .
+  eq ecdhk-getSecret(r8) = ECDHK-PriK(r2) .
+  eq mlk-getSecret(r7) = MLK-PriK(r2) .
+  eq (MLK-PriK(r2) \in leakscr(s)) = false .
+  eq ((MLK-PriK(r2) & r6) \in knl(s)) = true .
+  eq ((MLK-PriK(r2) & r6) \in leakscr(s)) = false .
+  eq (msg(r1,r1,r2,(ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(r2)),r5) || mlk-encapsC(mlk-keygen(MLK-PriK(r2)),r6) || senc(kcombine(((MLK-PriK(r2) & r6) || (ECDHK-PriK(r2) & r5) || ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(r2)),r5) || ecdhk-keygen(ECDHK-PriK(r2)))),r4) || senc(r4,(EdDSA-Sign(EdDSA-PriK(r1),h((r2 || r3))) || MLDSA-Sign(MLDSA-PriK(r1),h((r2 || r3))) || r3))),n) \in nw(s)) = true .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true, use sss as a lemma
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq ml = r6 .
+  eq (r1 = intru) = false .
+  eq (r2 = intru) = false .
+  eq time(s) = n .
+  eq (r6 \in leakscr(s)) = false .
+  eq ecdhk-getSecret(r8) = ECDHK-PriK(r2) .
+  eq mlk-getSecret(r7) = MLK-PriK(r2) .
+  eq (MLK-PriK(r2) \in leakscr(s)) = false .
+  eq ((MLK-PriK(r2) & r6) \in knl(s)) = true .
+  eq ((MLK-PriK(r2) & r6) \in leakscr(s)) = false .
+  eq (msg(r1,r1,r2,(ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(r2)),r5) || mlk-encapsC(mlk-keygen(MLK-PriK(r2)),r6) || senc(kcombine(((MLK-PriK(r2) & r6) || (ECDHK-PriK(r2) & r5) || ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(r2)),r5) || ecdhk-keygen(ECDHK-PriK(r2)))),r4) || senc(r4,(EdDSA-Sign(EdDSA-PriK(r1),h((r2 || r3))) || MLDSA-Sign(MLDSA-PriK(r1),h((r2 || r3))) || r3))),n) \in nw(s)) = false .
+  red sss(s,r2,r6) implies (sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n)) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq ml = r6 .
+  eq (r1 = intru) = false .
+  eq (r2 = intru) = false .
+  eq time(s) = n .
+  eq (r6 \in leakscr(s)) = false .
+  eq ecdhk-getSecret(r8) = ECDHK-PriK(r2) .
+  eq mlk-getSecret(r7) = MLK-PriK(r2) .
+  eq (MLK-PriK(r2) \in leakscr(s)) = false .
+  eq ((MLK-PriK(r2) & r6) \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq ml = r6 .
+  eq (r1 = intru) = false .
+  eq (r2 = intru) = false .
+  eq time(s) = n .
+  eq (r6 \in leakscr(s)) = false .
+  eq ecdhk-getSecret(r8) = ECDHK-PriK(r2) .
+  eq (mlk-getSecret(r7) = MLK-PriK(r2)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq ml = r6 .
+  eq (r1 = intru) = false .
+  eq (r2 = intru) = false .
+  eq time(s) = n .
+  eq (r6 \in leakscr(s)) = false .
+  eq (ecdhk-getSecret(r8) = ECDHK-PriK(r2)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq ml = r6 .
+  eq (r1 = intru) = false .
+  eq (r2 = intru) = false .
+  eq (time(s) = n) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq m = r3 .
+  eq (ml = r6) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq k = r4 .
+  eq (m = r3) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq e = r5 .
+  eq (k = r4) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq b = r2 .
+  eq (e = r5) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq a = r1 .
+  eq (b = r2) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (a = r1) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op b : -> Prin .
+  op e : -> ECDHK-SecretK .
+  op k : -> SessionKey .
+  op m : -> RawMsg .
+  op ml : -> MLK-SecretK .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = false .
+  red sssH(s,a,b,m,k,ml,e,n) implies sssH(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a,b,m,k,ml,e,n) .
+close
+
+--> Time taken is 6785ms

@@ -1,0 +1,7 @@
+ipsgopen INV .
+  inv cED(S:Sys,KD:KeyData,DL:DataL,ESK:EdDSA-PrivateK) .
+  generate mkE(S:Sys,A:Prin)
+  induction on S:Sys .
+close
+set-output /home/fitmta/binhht/PQOpenPGP/repo/rfc9980/proofs/mkE.cafe .
+:save-proof .

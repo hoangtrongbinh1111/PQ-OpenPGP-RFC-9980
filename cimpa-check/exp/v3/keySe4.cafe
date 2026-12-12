@@ -1,0 +1,40 @@
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/pq.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/invariants.cafe .
+
+-- lemmas, proved in their own files, trusted here as non-executable axioms
+mod LEM-keySe4 {
+  pr(INV)
+  eq [G4 :nonexec] : G4(S1:Sys,P1:Prin,P2:Prin,MLKPK1:MLK-PublicK,ECDHKPK1:ECDHK-PublicK) = true .
+  eq [hybSe :nonexec] : hybSe(S1:Sys,P1:Prin,P2:Prin,RM1:RawMsg,SK1:SessionKey,MLKSK1:MLK-SecretK,ECDHKSK1:ECDHK-SecretK,N1:Nat) = true .
+}
+
+:goal{
+  eq [keySe4 :nonexec] : keySe4(S:Sys,A:Prin,B:Prin,M:RawMsg,K:SessionKey,ML:MLK-SecretK,E:ECDHK-SecretK,N:Nat,PKM:MLK-PublicK,PKE:ECDHK-PublicK) = true .
+}
+:ind on (PKM:MLK-PublicK)
+:apply(si)
+:ind on (PKE:ECDHK-PublicK)
+:apply(si)
+:apply(tc)
+
+	:def csb1 = :ctf {eq M#MLK-SecretK = MLK-PriK(B@Prin) .}
+	:apply(csb1)
+
+	:def csb2 = :ctf {eq E#ECDHK-SecretK = ECDHK-PriK(B@Prin) .}
+	:apply(csb2)
+
+	-- pkm = mlk-keygen(MLK-PriK(b)), pke = ecdhk-keygen(ECDHK-PriK(b)): genuine subkey
+	:imp [G4] by {S1:Sys <- S@Sys ; P1:Prin <- A@Prin ; P2:Prin <- B@Prin ; MLKPK1:MLK-PublicK <- mlk-keygen(M#MLK-SecretK) ; ECDHKPK1:ECDHK-PublicK <- ecdhk-keygen(E#ECDHK-SecretK) ;}
+	:imp [hybSe] by {S1:Sys <- S@Sys ; P1:Prin <- A@Prin ; P2:Prin <- B@Prin ; RM1:RawMsg <- M@RawMsg ; SK1:SessionKey <- K@SessionKey ; MLKSK1:MLK-SecretK <- ML@MLK-SecretK ; ECDHKSK1:ECDHK-SecretK <- E@ECDHK-SecretK ; N1:Nat <- N@Nat ;}
+	:apply(rd)
+
+	-- pkm genuine, ecdhk-getSecret(pke) = E# /= ECDHK-PriK(b)
+	:imp [G4] by {S1:Sys <- S@Sys ; P1:Prin <- A@Prin ; P2:Prin <- B@Prin ; MLKPK1:MLK-PublicK <- mlk-keygen(M#MLK-SecretK) ; ECDHKPK1:ECDHK-PublicK <- ecdhk-keygen(E#ECDHK-SecretK) ;}
+	:imp [hybSe] by {S1:Sys <- S@Sys ; P1:Prin <- A@Prin ; P2:Prin <- B@Prin ; RM1:RawMsg <- M@RawMsg ; SK1:SessionKey <- K@SessionKey ; MLKSK1:MLK-SecretK <- ML@MLK-SecretK ; ECDHKSK1:ECDHK-SecretK <- E@ECDHK-SecretK ; N1:Nat <- N@Nat ;}
+	:apply(rd)
+
+	-- mlk-getSecret(pkm) = M# /= MLK-PriK(b)
+	:imp [G4] by {S1:Sys <- S@Sys ; P1:Prin <- A@Prin ; P2:Prin <- B@Prin ; MLKPK1:MLK-PublicK <- mlk-keygen(M#MLK-SecretK) ; ECDHKPK1:ECDHK-PublicK <- ecdhk-keygen(E#ECDHK-SecretK) ;}
+	:imp [hybSe] by {S1:Sys <- S@Sys ; P1:Prin <- A@Prin ; P2:Prin <- B@Prin ; RM1:RawMsg <- M@RawMsg ; SK1:SessionKey <- K@SessionKey ; MLKSK1:MLK-SecretK <- ML@MLK-SecretK ; ECDHKSK1:ECDHK-SecretK <- E@ECDHK-SecretK ; N1:Nat <- N@Nat ;}
+	:apply(rd)
+

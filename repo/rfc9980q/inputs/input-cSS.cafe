@@ -1,0 +1,8 @@
+ipsgopen INV .
+  inv inv9(S:Sys,KD:KeyData,KD2:KeyData,D:DataL,D2:DataL) .
+  inv inv10(D:Data,DL:DataL,DL2:DataL) .
+  generate cSS(S:Sys,KD:KeyData,DL:DataL,SS:MLK-ShareS)
+  induction on S:Sys .
+close
+set-output /home/fitmta/binhht/PQOpenPGP/repo/rfc9980q/proofs/cSS.cafe .
+:save-proof .

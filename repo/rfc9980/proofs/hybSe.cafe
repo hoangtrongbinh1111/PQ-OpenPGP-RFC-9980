@@ -1,0 +1,13 @@
+-- hybSe: hybrid robustness of the KEM combiner.
+-- Not inductive: it follows at every reachable state s from the two invariants
+-- keySe2 (ML-KEM side) and keySeE (ECDH side), both proved by IPSG.
+open INV .
+  op s : -> Sys .
+  ops a b : -> Prin .
+  op m : -> RawMsg .
+  op k : -> SessionKey .
+  op ml : -> MLK-SecretK .
+  op e : -> ECDHK-SecretK .
+  op n : -> Nat .
+  red (keySe2(s,a,b,m,k,ml,e,n) and keySeE(s,a,b,m,k,ml,e,n)) implies hybSe(s,a,b,m,k,ml,e,n) .
+close

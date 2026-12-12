@@ -1,0 +1,20 @@
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/pq.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/invariants.cafe .
+
+-- lemmas, proved in their own files, trusted here as non-executable axioms
+mod LEM-bind6 {
+  pr(INV)
+  eq [bindKE :nonexec] : bindKE(S1:Sys,P1:Prin,MLKPK1:MLK-PublicK,ECDHKPK1:ECDHK-PublicK) = true .
+  eq [bindKM :nonexec] : bindKM(S1:Sys,P1:Prin,MLKPK1:MLK-PublicK,ECDHKPK1:ECDHK-PublicK) = true .
+}
+
+:goal{
+  eq [bind6 :nonexec] : bind6(S:Sys,B:Prin,PKM:MLK-PublicK,PKE:ECDHK-PublicK) = true .
+}
+:ind on (S:Sys)
+:apply(tc)
+
+	:imp [bindKE] by {S1:Sys <- S@Sys ; P1:Prin <- B@Prin ; MLKPK1:MLK-PublicK <- PKM@MLK-PublicK ; ECDHKPK1:ECDHK-PublicK <- PKE@ECDHK-PublicK ;}
+	:imp [bindKM] by {S1:Sys <- S@Sys ; P1:Prin <- B@Prin ; MLKPK1:MLK-PublicK <- PKM@MLK-PublicK ; ECDHKPK1:ECDHK-PublicK <- PKE@ECDHK-PublicK ;}
+	:apply(rd)
+

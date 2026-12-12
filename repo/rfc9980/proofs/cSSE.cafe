@@ -1,0 +1,1701 @@
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  red cSSE(init,kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = true .
+  eq (r6 \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(fkMsg(s,r1,r2,r3,r4,r5,r6),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = true .
+  eq (r6 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(fkMsg(s,r1,r2,r3,r4,r5,r6),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(fkMsg(s,r1,r2,r3,r4,r5,r6),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(fkMsg(s,r1,r2,r3,r4,r5,r6),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r3 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(fkMsg(s,r1,r2,r3,r4,r5,r6),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (ecdhk-keygen(ECDHK-PriK(r1)) \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruBreakECDH(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (ecdhk-keygen(ECDHK-PriK(r1)) \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruBreakECDH(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruBreakECDHEph(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruBreakECDHEph(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (eddsa-public(EdDSA-PriK(r1)) \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruBreakEdDSA(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (eddsa-public(EdDSA-PriK(r1)) \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruBreakEdDSA(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (mldsa-public(MLDSA-PriK(r1)) \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruBreakMLDSA(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (mldsa-public(MLDSA-PriK(r1)) \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruBreakMLDSA(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (mlk-keygen(MLK-PriK(r1)) \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruBreakMLKEM(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (mlk-keygen(MLK-PriK(r1)) \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruBreakMLKEM(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> MLK-Cipher .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruBreakMLKEMEph(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> MLK-Cipher .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruBreakMLKEMEph(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruCalcECDHKEMInfo(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruCalcECDHKEMInfo(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruCalcECDHKEMInfo(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruCalcMLKEMInfo(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruCalcMLKEMInfo(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruCalcMLKEMInfo(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (mlk-decaps(r2,r1) \in leakscr(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruComMLKDecaps(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (mlk-decaps(r2,r1) \in leakscr(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruComMLKDecaps(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (MLK-PriK(r1) \in' leakscr(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruComMLKKeyLt(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (MLK-PriK(r1) \in' leakscr(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruComMLKKeyLt(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> SessionKey .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in usecret(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruComSessionKey(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> SessionKey .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in usecret(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruComSessionKey(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (sse \in dl) = true .
+  eq (sse \in r2) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruDecryptCrypto(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (sse \in dl) = true .
+  eq (sse \in r2) = false .
+  eq (senc(kd,dl) \in r2) = true .
+  eq (sse \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruDecryptCrypto(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (sse \in dl) = true .
+  eq (sse \in r2) = false .
+  eq (senc(kd,dl) \in r2) = true .
+  eq (sse \in knl(s)) = false .
+  eq (senc(kd,dl) \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruDecryptCrypto(s,r1,r2),kd,dl,sse) .
+close
+
+--> true, use inv9 as a lemma
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (sse \in dl) = true .
+  eq (sse \in r2) = false .
+  eq (senc(kd,dl) \in r2) = true .
+  eq (sse \in knl(s)) = false .
+  eq (senc(kd,dl) \in knl(s)) = false .
+  red inv9(s,r1,kd,r2,dl) implies (cSSE(s,kd,dl,sse) implies cSSE(intruDecryptCrypto(s,r1,r2),kd,dl,sse)) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (sse \in dl) = true .
+  eq (sse \in r2) = false .
+  eq (senc(kd,dl) \in r2) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruDecryptCrypto(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (sse \in dl) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruDecryptCrypto(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruDecryptCrypto(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruDecryptCrypto(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruECDHKDecaps(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruECDHKDecaps(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruECDHKDecaps(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruGetPubInfo(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in usecret(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruLeakECDHEph(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in usecret(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruLeakECDHEph(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r2 \in usecret(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruLeakECDHSS(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r2 \in usecret(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruLeakECDHSS(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in usecret(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruLeakMLKEph(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in usecret(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruLeakMLKEph(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> MLK-SecretK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r2 \in usecret(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruLeakMLKSS(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> MLK-SecretK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r2 \in usecret(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruLeakMLKSS(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruMLKDecaps(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruMLKDecaps(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruMLKDecaps(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruMLKDecaps2(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruMLKDecaps2(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruMLKDecaps2(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruMLKDecaps3(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruMLKDecaps3(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r2 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruMLKDecaps3(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> DataL .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruPrimCrypto1(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> DataL .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruPrimCrypto1(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> DataL .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruPrimCrypto2(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> DataL .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruPrimCrypto2(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r1) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruRandECDHKEMSecret(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r1) = false .
+  eq (r1 \in usecret(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruRandECDHKEMSecret(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r1) = false .
+  eq (r1 \in usecret(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruRandECDHKEMSecret(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r1) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruRandMLKEMSecret(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r1) = false .
+  eq (r1 \in usecret(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruRandMLKEMSecret(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r1) = false .
+  eq (r1 \in usecret(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruRandMLKEMSecret(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> RawMsg .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruRandMessage(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> RawMsg .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruRandMessage(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> SessionKey .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in usecret(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruRandSessionKey(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> SessionKey .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in usecret(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruRandSessionKey(s,r1),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> EdDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruSign1(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> EdDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruSign1(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> EdDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruSign1(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruSign2(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruSign2(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruSign2(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq dl = r2 .
+  eq kd = r1 .
+  eq (sse \in r2) = true .
+  eq (sse \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruSymCrypto1(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq dl = r2 .
+  eq kd = r1 .
+  eq (sse \in r2) = true .
+  eq (sse \in knl(s)) = false .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruSymCrypto1(s,r1,r2),kd,dl,sse) .
+close
+
+--> true, use inv10 as a lemma
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq dl = r2 .
+  eq kd = r1 .
+  eq (sse \in r2) = true .
+  eq (sse \in knl(s)) = false .
+  eq (senc(r1,r2) \in knl(s)) = false .
+  red inv10(sse,r2,knl(s)) implies (cSSE(s,kd,dl,sse) implies cSSE(intruSymCrypto1(s,r1,r2),kd,dl,sse)) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq dl = r2 .
+  eq kd = r1 .
+  eq (sse \in r2) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruSymCrypto1(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq dl = r2 .
+  eq (kd = r1) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruSymCrypto1(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (dl = r2) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruSymCrypto1(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruSymCrypto1(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq (r1 \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(intruSymCrypto1(s,r1,r2),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r5) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq dl = r4 .
+  red cSSE(s,kd,dl,sse) implies cSSE(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (dl = r4) = false .
+  eq kd = r4 .
+  eq dl = (EdDSA-Sign(EdDSA-PriK(r1),h((r2 || r3))) || MLDSA-Sign(MLDSA-PriK(r1),h((r2 || r3))) || r3) .
+  red cSSE(s,kd,dl,sse) implies cSSE(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (dl = r4) = false .
+  eq kd = r4 .
+  eq (dl = (EdDSA-Sign(EdDSA-PriK(r1),h((r2 || r3))) || MLDSA-Sign(MLDSA-PriK(r1),h((r2 || r3))) || r3)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (dl = r4) = false .
+  eq (kd = r4) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r5) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = true .
+  red cSSE(s,kd,dl,sse) implies cSSE(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq dl = r4 .
+  red cSSE(s,kd,dl,sse) implies cSSE(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (dl = r4) = false .
+  eq kd = r4 .
+  eq dl = (EdDSA-Sign(EdDSA-PriK(r1),h((r2 || r3))) || MLDSA-Sign(MLDSA-PriK(r1),h((r2 || r3))) || r3) .
+  red cSSE(s,kd,dl,sse) implies cSSE(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (dl = r4) = false .
+  eq kd = r4 .
+  eq (dl = (EdDSA-Sign(EdDSA-PriK(r1),h((r2 || r3))) || MLDSA-Sign(MLDSA-PriK(r1),h((r2 || r3))) || r3)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (dl = r4) = false .
+  eq (kd = r4) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),kd,dl,sse) .
+close
+
+--> true
+open INV .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  op sse : -> ECDHK-ShareS .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = false .
+  red cSSE(s,kd,dl,sse) implies cSSE(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),kd,dl,sse) .
+close
+
+--> Time taken is 5450ms

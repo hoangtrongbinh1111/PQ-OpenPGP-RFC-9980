@@ -1,0 +1,87 @@
+-- Scenarios on the corrected model (v2 = original protocol; v2-irf = with
+-- Intended Recipient Fingerprint). Run with:  review/run-ipsg.sh repo/v2 review/scenarios-v2.cafe
+open INV .
+  ops a b : -> Prin .
+  op m : -> RawMsg .
+  ops k k2 : -> SessionKey .
+  ops e e2 : -> ECDHK-SecretK .
+  ops ml ml2 : -> MLK-SecretK .
+  eq (a = intru) = false .  eq (b = intru) = false .  eq (a = b) = false .
+  eq (k = k2) = false .  eq (e = e2) = false .  eq (ml = ml2) = false .
+  eq (ml = MLK-PriK(b)) = false .  eq (ml2 = MLK-PriK(b)) = false .
+  eq (ml = MLK-PriK(intru)) = false .  eq (ml2 = MLK-PriK(intru)) = false .
+  eq (e = ECDHK-PriK(b)) = false .  eq (e2 = ECDHK-PriK(b)) = false .
+  eq (e = ECDHK-PriK(intru)) = false .
+  eq isLongTerm(ml2) = false .  eq isLongTerm(e2) = false .
+
+  -- (1) HNDL / quantum adversary: honest a -> b, the intruder records the
+  --     message, then breaks ECDH and EdDSA of everybody.  keySe2's premises
+  --     hold (non-vacuous) and k stays secret.
+  ops s1 s2 s3 s4 s5 s6 : -> Sys .
+  eq s1 = send(init, a, b, m, k, e, ml) .
+  eq s2 = intruGetPubInfo(intruGetPubInfo(s1, b), a) .
+  eq s3 = intruBreakECDH(s2, b) .
+  eq s4 = intruBreakEdDSA(s3, a) .
+  eq s5 = intruECDHKDecaps(s4, ECDHK-PriK(b), ecdhk-encapsC(ECDHK-PubK(b), e)) .
+  eq s6 = s5 .
+  red msg(a,a,b, C1(b,ml,e,k) || C2(a,b,m,k), 0) \in nw(s6) .   -- expect true
+  red ECDHK-PriK(b) \in knl(s6) .                              -- expect true (ECDH broken)
+  red (ECDHK-PriK(b) & e) \in knl(s6) .                        -- expect true (ECDH secret known)
+  red EdDSA-PriK(a) \in knl(s6) .                              -- expect true (EdDSA broken)
+  red k \in knl(s6) .                                          -- expect false
+  red keySe2(s6,a,b,m,k,ml,e,0) .                              -- expect true
+
+  -- (2) no forward secrecy: b's ML-KEM key leaks AFTER the message was sent.
+  ops t1 t2 t3 t4 : -> Sys .
+  op dl : -> DataL .
+  eq dl = mlk-decaps(mlk-encapsC(MLK-PubK(b), ml), MLK-PriK(b)) || ecdhk-decaps(ecdhk-encapsC(ECDHK-PubK(b), e), ECDHK-PriK(b))
+          || ecdhk-encapsC(ECDHK-PubK(b), e) || ECDHK-PubK(b) || mlk-encapsC(MLK-PubK(b), ml) || MLK-PubK(b) .
+  eq t1 = intruComMLKKeyLt(s6, b) .
+  eq t2 = intruMLKDecaps(t1, MLK-PriK(b), mlk-encapsC(MLK-PubK(b), ml)) .
+  eq t3 = intruPrimCrypto1(t2, dl) .
+  eq t4 = intruDecryptCrypto(t3, kcombine(dl), k) .
+  red timeLeak(MLK-PriK(b), leakscr(t4)) .                     -- expect 1 (> 0 = sending time)
+  red k \in knl(t4) .                                          -- expect true: the old session key is recovered
+  red keySe2(t4,a,b,m,k,ml,e,0) .                              -- expect true (premise excludes the leak)
+close
+-- (3) surreptitious forwarding against the IRF variant (attack is blocked):
+--     a sends m to the intruder; the intruder re-wraps a's signed payload for b.
+open INV .
+  ops a b : -> Prin .
+  op m : -> RawMsg .
+  ops k k2 : -> SessionKey .
+  ops e e2 : -> ECDHK-SecretK .
+  ops ml ml2 : -> MLK-SecretK .
+  eq (a = intru) = false .  eq (b = intru) = false .  eq (a = b) = false .
+  eq (k = k2) = false .  eq (e = e2) = false .  eq (ml = ml2) = false .
+  eq (ml = MLK-PriK(intru)) = false .  eq (ml2 = MLK-PriK(b)) = false .
+  eq (e = ECDHK-PriK(intru)) = false .  eq (e2 = ECDHK-PriK(b)) = false .
+  eq isLongTerm(ml2) = false .  eq isLongTerm(e2) = false .
+  op dlI : -> DataL .
+  eq dlI = mlk-decaps(mlk-encapsC(MLK-PubK(intru), ml), MLK-PriK(intru)) || ecdhk-decaps(ecdhk-encapsC(ECDHK-PubK(intru), e), ECDHK-PriK(intru))
+           || ecdhk-encapsC(ECDHK-PubK(intru), e) || ECDHK-PubK(intru) || mlk-encapsC(MLK-PubK(intru), ml) || MLK-PubK(intru) .
+  op dl2 : -> DataL .
+  eq dl2 = mlk-encapsK(MLK-PubK(b), ml2) || ecdhk-encapsK(ECDHK-PubK(b), e2) || ecdhk-encapsC(ECDHK-PubK(b), e2) || ECDHK-PubK(b)
+           || mlk-encapsC(MLK-PubK(b), ml2) || MLK-PubK(b) .
+  op sg : -> DataL .
+  eq sg = SIGN(a, intru, m) .
+  ops u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 : -> Sys .
+  eq u1  = send(init, a, intru, m, k, e, ml) .
+  eq u2  = intruMLKDecaps(u1, MLK-PriK(intru), mlk-encapsC(MLK-PubK(intru), ml)) .
+  eq u3  = intruECDHKDecaps(u2, ECDHK-PriK(intru), ecdhk-encapsC(ECDHK-PubK(intru), e)) .
+  eq u4  = intruPrimCrypto1(u3, dlI) .
+  eq u5  = intruDecryptCrypto(u4, kcombine(dlI), k) .
+  eq u6  = intruDecryptCrypto(u5, k, sg) .
+  eq u7  = intruGetPubInfo(u6, b) .
+  eq u8  = intruRandSessionKey(u7, k2) .
+  eq u9  = intruRandMLKEMSecret(intruRandECDHKEMSecret(u8, e2), ml2) .
+  eq u10 = intruCalcMLKEMInfo(u9, ml2, MLK-PubK(b)) .
+  eq u11 = intruCalcECDHKEMInfo(u10, e2, ECDHK-PubK(b)) .
+  eq u12 = intruSymCrypto1(intruPrimCrypto1(u11, dl2), kcombine(dl2), k2) .
+  eq u13 = intruSymCrypto1(u12, k2, sg) .
+  eq u14 = fkMsg(u13, a, b, ecdhk-encapsC(ECDHK-PubK(b), e2), mlk-encapsC(MLK-PubK(b), ml2), senc(kcombine(dl2), k2), senc(k2, sg)) .
+  red sent(u14) .                                              -- expect ev(a,intru,m) ; enil  (a never sent to b)
+  red msg(intru, a, b, ecdhk-encapsC(ECDHK-PubK(b), e2) || mlk-encapsC(MLK-PubK(b), ml2) || senc(kcombine(dl2), k2) || senc(k2, sg), time(u13)) \in nw(u14) .  -- expect true
+  red auth2(u14, intru, a, b, m, k2, ecdhk-encapsC(ECDHK-PubK(b), e2), mlk-encapsC(MLK-PubK(b), ml2),
+            senc(kcombine(dl2), k2), EdDSA-Sign(EdDSA-PriK(a), h(intru || m)), time(u13)) .   -- expect true: b rejects (signature names the intruder, not b)
+close

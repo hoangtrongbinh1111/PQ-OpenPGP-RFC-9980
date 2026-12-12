@@ -1,0 +1,28 @@
+-- locSL: corollary of locL and kekL at an arbitrary state s (no induction needed).
+-- Exhaustive split on whether kd is the KEK of the honest classical PKESK.
+open INV .
+  op s : -> Sys .
+  ops a b : -> Prin .
+  op m : -> RawMsg .
+  op k : -> SessionKey .
+  op e : -> ECDHK-SecretK .
+  op n : -> Nat .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  -- case 1: kd is the KEK of the honest classical PKESK
+  eq kd = kcombine((ECDHK-PriK(b) & e) || ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(b)),e) || ecdhk-keygen(ECDHK-PriK(b))) .
+  red (locL(s,a,b,m,k,e,n,kd,dl) and kekL(s,a,b,m,k,e,n)) implies locSL(s,a,b,m,k,e,n,kd,dl) .
+close
+open INV .
+  op s : -> Sys .
+  ops a b : -> Prin .
+  op m : -> RawMsg .
+  op k : -> SessionKey .
+  op e : -> ECDHK-SecretK .
+  op n : -> Nat .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  -- case 2: kd is not the KEK of the honest classical PKESK
+  eq (kd = kcombine((ECDHK-PriK(b) & e) || ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(b)),e) || ecdhk-keygen(ECDHK-PriK(b)))) = false .
+  red (locL(s,a,b,m,k,e,n,kd,dl) and kekL(s,a,b,m,k,e,n)) implies locSL(s,a,b,m,k,e,n,kd,dl) .
+close

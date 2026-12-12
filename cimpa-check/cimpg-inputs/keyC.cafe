@@ -1,0 +1,13 @@
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/pq.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/invariants.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/annotated/keyC.cafe .
+
+set-cores 1 .
+
+:proven(inv1(S:Sys,K:SessionKey))
+:proven(locSL(S:Sys,A:Prin,B:Prin,M:RawMsg,K:SessionKey,E:ECDHK-SecretK,N:Nat,KD:KeyData,DL:DataL))
+:proven(usL(S:Sys,A:Prin,B:Prin,M:RawMsg,K:SessionKey,E:ECDHK-SecretK,N:Nat))
+:infer-proof keyC .
+
+set-output /home/fitmta/binhht/PQOpenPGP/cimpa-check/generated/keyC.cafe .
+:save-proof .

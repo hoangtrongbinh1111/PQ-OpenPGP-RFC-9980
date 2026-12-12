@@ -1,0 +1,7 @@
+ipsgopen INV .
+  inv cLT(S:Sys,KD:KeyData,DL:DataL,LT:MLK-PriKeyTime) .
+  generate lt(S:Sys,LT:MLK-PriKeyTime)
+  induction on S:Sys .
+close
+set-output /home/fitmta/binhht/PQOpenPGP/repo/rfc9980q/proofs/lt.cafe .
+:save-proof .

@@ -1,0 +1,11 @@
+ipsgopen INV .
+  inv sss(S:Sys,B:Prin,ML:MLK-SecretK) .
+  inv eml(S:Sys,A:Prin,B:Prin,M:RawMsg,K:SessionKey,ML:MLK-SecretK,E:ECDHK-SecretK,N:Nat) .
+  inv lp(S:Sys,B:Prin) .
+  inv lt(S:Sys,LT:MLK-PriKeyTime) .
+  inv cSS(S:Sys,KD:KeyData,DL:DataL,SS:MLK-ShareS) .
+  generate sssH(S:Sys,A:Prin,B:Prin,M:RawMsg,K:SessionKey,ML:MLK-SecretK,E:ECDHK-SecretK,N:Nat)
+  induction on S:Sys .
+close
+set-output /home/fitmta/binhht/PQOpenPGP/repo/rfc9980/proofs/sssH.cafe .
+:save-proof .

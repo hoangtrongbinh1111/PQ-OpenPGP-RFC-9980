@@ -1,0 +1,2474 @@
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op s : -> Sys .
+  red authE(init,a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = true .
+  eq (r6 \in knl(s)) = true .
+  eq a = r1 .
+  eq a2 = intru .
+  eq b = r2 .
+  eq ec = r3 .
+  eq kc = r5 .
+  eq mc = r4 .
+  eq r1 = intru .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(fkMsg(s,r1,r2,r3,r4,r5,r6),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = true .
+  eq (r6 \in knl(s)) = true .
+  eq a = r1 .
+  eq a2 = intru .
+  eq b = r2 .
+  eq ec = r3 .
+  eq kc = r5 .
+  eq mc = r4 .
+  eq (r1 = intru) = false .
+  eq r6 = senc(k,(EdDSA-Sign(EdDSA-PriK(r1),h((r2 || m))) || d2 || m)) .
+  eq (senc(k,(EdDSA-Sign(EdDSA-PriK(r1),h((r2 || m))) || d2 || m)) \in knl(s)) = true .
+  eq time(s) = n .
+  eq (EdDSA-PriK(r1) \in leakscr(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(fkMsg(s,r1,r2,r3,r4,r5,r6),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = true .
+  eq (r6 \in knl(s)) = true .
+  eq a = r1 .
+  eq a2 = intru .
+  eq b = r2 .
+  eq ec = r3 .
+  eq kc = r5 .
+  eq mc = r4 .
+  eq (r1 = intru) = false .
+  eq r6 = senc(k,(EdDSA-Sign(EdDSA-PriK(r1),h((r2 || m))) || d2 || m)) .
+  eq (senc(k,(EdDSA-Sign(EdDSA-PriK(r1),h((r2 || m))) || d2 || m)) \in knl(s)) = true .
+  eq time(s) = n .
+  eq (EdDSA-PriK(r1) \in leakscr(s)) = false .
+  eq (ev(r1,r2,m) \in sent(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(fkMsg(s,r1,r2,r3,r4,r5,r6),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = true .
+  eq (r6 \in knl(s)) = true .
+  eq a = r1 .
+  eq a2 = intru .
+  eq b = r2 .
+  eq ec = r3 .
+  eq kc = r5 .
+  eq mc = r4 .
+  eq (r1 = intru) = false .
+  eq r6 = senc(k,(EdDSA-Sign(EdDSA-PriK(r1),h((r2 || m))) || d2 || m)) .
+  eq (senc(k,(EdDSA-Sign(EdDSA-PriK(r1),h((r2 || m))) || d2 || m)) \in knl(s)) = true .
+  eq time(s) = n .
+  eq (EdDSA-PriK(r1) \in leakscr(s)) = false .
+  eq (ev(r1,r2,m) \in sent(s)) = false .
+  eq (msg(intru,r1,r2,(r3 || r4 || r5 || senc(k,(EdDSA-Sign(EdDSA-PriK(r1),h((r2 || m))) || d2 || m))),n) \in nw(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(fkMsg(s,r1,r2,r3,r4,r5,r6),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true, use authCE as a lemma
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = true .
+  eq (r6 \in knl(s)) = true .
+  eq a = r1 .
+  eq a2 = intru .
+  eq b = r2 .
+  eq ec = r3 .
+  eq kc = r5 .
+  eq mc = r4 .
+  eq (r1 = intru) = false .
+  eq r6 = senc(k,(EdDSA-Sign(EdDSA-PriK(r1),h((r2 || m))) || d2 || m)) .
+  eq (senc(k,(EdDSA-Sign(EdDSA-PriK(r1),h((r2 || m))) || d2 || m)) \in knl(s)) = true .
+  eq time(s) = n .
+  eq (EdDSA-PriK(r1) \in leakscr(s)) = false .
+  eq (ev(r1,r2,m) \in sent(s)) = false .
+  eq (msg(intru,r1,r2,(r3 || r4 || r5 || senc(k,(EdDSA-Sign(EdDSA-PriK(r1),h((r2 || m))) || d2 || m))),n) \in nw(s)) = false .
+  red authCE(s,r1,r2,m,k,(EdDSA-Sign(EdDSA-PriK(r1),h((r2 || m))) || d2 || m)) implies (authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(fkMsg(s,r1,r2,r3,r4,r5,r6),a2,a,b,m,k,ec,mc,kc,d2,n)) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = true .
+  eq (r6 \in knl(s)) = true .
+  eq a = r1 .
+  eq a2 = intru .
+  eq b = r2 .
+  eq ec = r3 .
+  eq kc = r5 .
+  eq mc = r4 .
+  eq (r1 = intru) = false .
+  eq r6 = senc(k,(EdDSA-Sign(EdDSA-PriK(r1),h((r2 || m))) || d2 || m)) .
+  eq (senc(k,(EdDSA-Sign(EdDSA-PriK(r1),h((r2 || m))) || d2 || m)) \in knl(s)) = true .
+  eq (time(s) = n) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(fkMsg(s,r1,r2,r3,r4,r5,r6),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = true .
+  eq (r6 \in knl(s)) = true .
+  eq a = r1 .
+  eq a2 = intru .
+  eq b = r2 .
+  eq ec = r3 .
+  eq kc = r5 .
+  eq mc = r4 .
+  eq (r1 = intru) = false .
+  eq r6 = senc(k,(EdDSA-Sign(EdDSA-PriK(r1),h((r2 || m))) || d2 || m)) .
+  eq (senc(k,(EdDSA-Sign(EdDSA-PriK(r1),h((r2 || m))) || d2 || m)) \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(fkMsg(s,r1,r2,r3,r4,r5,r6),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = true .
+  eq (r6 \in knl(s)) = true .
+  eq a = r1 .
+  eq a2 = intru .
+  eq b = r2 .
+  eq ec = r3 .
+  eq kc = r5 .
+  eq mc = r4 .
+  eq (r1 = intru) = false .
+  eq (r6 = senc(k,(EdDSA-Sign(EdDSA-PriK(r1),h((r2 || m))) || d2 || m))) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(fkMsg(s,r1,r2,r3,r4,r5,r6),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = true .
+  eq (r6 \in knl(s)) = true .
+  eq a = r1 .
+  eq a2 = intru .
+  eq b = r2 .
+  eq ec = r3 .
+  eq kc = r5 .
+  eq (mc = r4) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(fkMsg(s,r1,r2,r3,r4,r5,r6),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = true .
+  eq (r6 \in knl(s)) = true .
+  eq a = r1 .
+  eq a2 = intru .
+  eq b = r2 .
+  eq ec = r3 .
+  eq (kc = r5) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(fkMsg(s,r1,r2,r3,r4,r5,r6),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = true .
+  eq (r6 \in knl(s)) = true .
+  eq a = r1 .
+  eq a2 = intru .
+  eq b = r2 .
+  eq (ec = r3) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(fkMsg(s,r1,r2,r3,r4,r5,r6),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = true .
+  eq (r6 \in knl(s)) = true .
+  eq a = r1 .
+  eq a2 = intru .
+  eq (b = r2) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(fkMsg(s,r1,r2,r3,r4,r5,r6),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = true .
+  eq (r6 \in knl(s)) = true .
+  eq a = r1 .
+  eq (a2 = intru) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(fkMsg(s,r1,r2,r3,r4,r5,r6),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = true .
+  eq (r6 \in knl(s)) = true .
+  eq (a = r1) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(fkMsg(s,r1,r2,r3,r4,r5,r6),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = true .
+  eq (r6 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(fkMsg(s,r1,r2,r3,r4,r5,r6),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(fkMsg(s,r1,r2,r3,r4,r5,r6),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(fkMsg(s,r1,r2,r3,r4,r5,r6),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(fkMsg(s,r1,r2,r3,r4,r5,r6),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (ecdhk-keygen(ECDHK-PriK(r1)) \in knl(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruBreakECDH(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (ecdhk-keygen(ECDHK-PriK(r1)) \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruBreakECDH(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruBreakECDHEph(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruBreakECDHEph(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (eddsa-public(EdDSA-PriK(r1)) \in knl(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruBreakEdDSA(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (eddsa-public(EdDSA-PriK(r1)) \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruBreakEdDSA(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (mldsa-public(MLDSA-PriK(r1)) \in knl(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruBreakMLDSA(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (mldsa-public(MLDSA-PriK(r1)) \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruBreakMLDSA(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (mlk-keygen(MLK-PriK(r1)) \in knl(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruBreakMLKEM(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (mlk-keygen(MLK-PriK(r1)) \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruBreakMLKEM(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruBreakMLKEMEph(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruBreakMLKEMEph(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruCalcECDHKEMInfo(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruCalcECDHKEMInfo(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruCalcECDHKEMInfo(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruCalcMLKEMInfo(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruCalcMLKEMInfo(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruCalcMLKEMInfo(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (mlk-decaps(r2,r1) \in leakscr(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruComMLKDecaps(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (mlk-decaps(r2,r1) \in leakscr(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruComMLKDecaps(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (MLK-PriK(r1) \in' leakscr(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruComMLKKeyLt(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (MLK-PriK(r1) \in' leakscr(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruComMLKKeyLt(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> SessionKey .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruComSessionKey(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> SessionKey .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruComSessionKey(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruDecryptCrypto(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruDecryptCrypto(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruDecryptCrypto(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruECDHKDecaps(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruECDHKDecaps(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruECDHKDecaps(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruGetPubInfo(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruLeakECDHEph(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruLeakECDHEph(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq (r2 \in usecret(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruLeakECDHSS(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq (r2 \in usecret(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruLeakECDHSS(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruLeakMLKEph(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruLeakMLKEph(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq (r2 \in usecret(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruLeakMLKSS(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq (r2 \in usecret(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruLeakMLKSS(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruMLKDecaps(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruMLKDecaps(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruMLKDecaps(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruMLKDecaps2(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruMLKDecaps2(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruMLKDecaps2(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruMLKDecaps3(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruMLKDecaps3(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruMLKDecaps3(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruPrimCrypto1(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruPrimCrypto1(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruPrimCrypto2(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruPrimCrypto2(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruRandECDHKEMSecret(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = false .
+  eq (r1 \in usecret(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruRandECDHKEMSecret(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = false .
+  eq (r1 \in usecret(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruRandECDHKEMSecret(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruRandMLKEMSecret(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = false .
+  eq (r1 \in usecret(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruRandMLKEMSecret(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = false .
+  eq (r1 \in usecret(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruRandMLKEMSecret(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> RawMsg .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruRandMessage(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> RawMsg .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruRandMessage(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> SessionKey .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruRandSessionKey(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> SessionKey .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruRandSessionKey(s,r1),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> EdDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruSign1(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> EdDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruSign1(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> EdDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruSign1(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruSign2(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruSign2(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruSign2(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruSymCrypto1(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruSymCrypto1(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(intruSymCrypto1(s,r1,r2),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> true
+open INV .
+  op a : -> Prin .
+  op a2 : -> Prin .
+  op b : -> Prin .
+  op d2 : -> Data .
+  op ec : -> ECDHK-Cipher .
+  op k : -> SessionKey .
+  op kc : -> Data .
+  op m : -> RawMsg .
+  op mc : -> MLK-Cipher .
+  op n : -> Nat .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = false .
+  red authE(s,a2,a,b,m,k,ec,mc,kc,d2,n) implies authE(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),a2,a,b,m,k,ec,mc,kc,d2,n) .
+close
+
+--> Time taken is 3130ms

@@ -1,0 +1,80 @@
+-- dataL: proofs of the two membership "lemmas" of module DATA (pq.cafe, `-- lemmas`):
+--   (L1) eq  DE \in (DL2 || DL3) = DE \in DL2 or DE \in DL3 .
+--   (L2) ceq DL \in (DL2 || DL3) = true if DL \in DL3 .
+-- They are not axioms about the protocol: both are inductive consequences of the four
+-- defining equations of _\in_ on lists. Since DATA itself contains L1 and L2 (which would
+-- make a proof inside INV circular), the proof is done in DATA-MEM below, which copies
+-- the sorts, the list constructor _||_ (assoc) and exactly the defining equations of _\in_
+-- from DATA, WITHOUT L1 and L2. Equality of elements (DE = DE2) is left abstract.
+-- Induction is structural on lists: every DataL is DE or DE || DL'.
+mod! DATA-MEM {
+  [Data ErrData < Data&Err]
+  [Data&Err < DataL]
+  op _||_ : DataL DataL -> DataL {assoc r-assoc constr}
+  op errData : -> ErrData {constr}
+  op _\in_ : DataL DataL -> Bool
+  vars D1 : Data
+  vars DE DE2 : Data&Err
+  vars DL DL2 : DataL
+  -- the defining equations of _\in_ in DATA (pq.cafe l. 257-259 and 265), verbatim.
+  -- (Round 10 cleanup, 2026-11-02: the equation  eq (DE || DL) \in DE2 = false .
+  --  was deleted from pq.cafe in round 6 because it is not confluent with the next
+  --  equation; it is now deleted here as well. The proof below never used it.)
+  eq (DE || DL) \in DL2 = (DE \in DL2 and DL \in DL2) .
+  eq DE \in DE2 = (DE = DE2) .
+  eq DE \in (DE2 || DL2) = (DE = DE2 or DE \in DL2) .
+  eq D1 \in errData = false .
+}
+
+-- ===== L1, induction on DL2 (DE and DL3 fixed) =====
+-- base: DL2 = de2
+open DATA-MEM .
+  ops de de2 : -> Data&Err .
+  op dl3 : -> DataL .
+  red (de \in (de2 || dl3)) == (de \in de2 or de \in dl3) .
+close
+-- step: DL2 = de2 || dl2', IH for dl2'
+open DATA-MEM .
+  ops de de2 : -> Data&Err .
+  ops dl2' dl3 : -> DataL .
+  eq de \in (dl2' || dl3) = de \in dl2' or de \in dl3 .
+  red (de \in ((de2 || dl2') || dl3)) == (de \in (de2 || dl2') or de \in dl3) .
+close
+
+-- ===== L2, induction on DL (DL2 and DL3 fixed), using L1 (proved above) =====
+-- base: DL = de
+open DATA-MEM .
+  op de : -> Data&Err .
+  ops dl2 dl3 : -> DataL .
+  eq DE:Data&Err \in (DL2:DataL || DL3:DataL) = DE:Data&Err \in DL2:DataL or DE:Data&Err \in DL3:DataL .
+  red (de \in dl3) implies (de \in (dl2 || dl3)) .
+close
+-- step: DL = de || dl', IH for dl'; case 1: de \in dl3 and dl' \in dl3
+open DATA-MEM .
+  op de : -> Data&Err .
+  ops dl' dl2 dl3 : -> DataL .
+  eq DE:Data&Err \in (DL2:DataL || DL3:DataL) = DE:Data&Err \in DL2:DataL or DE:Data&Err \in DL3:DataL .
+  ceq dl' \in (dl2 || dl3) = true if dl' \in dl3 .
+  eq de \in dl3 = true .
+  eq dl' \in dl3 = true .
+  red ((de || dl') \in dl3) implies ((de || dl') \in (dl2 || dl3)) .
+close
+-- case 2: de not in dl3 (premise false)
+open DATA-MEM .
+  op de : -> Data&Err .
+  ops dl' dl2 dl3 : -> DataL .
+  eq DE:Data&Err \in (DL2:DataL || DL3:DataL) = DE:Data&Err \in DL2:DataL or DE:Data&Err \in DL3:DataL .
+  ceq dl' \in (dl2 || dl3) = true if dl' \in dl3 .
+  eq de \in dl3 = false .
+  red ((de || dl') \in dl3) implies ((de || dl') \in (dl2 || dl3)) .
+close
+-- case 3: de in dl3, dl' not in dl3 (premise false)
+open DATA-MEM .
+  op de : -> Data&Err .
+  ops dl' dl2 dl3 : -> DataL .
+  eq DE:Data&Err \in (DL2:DataL || DL3:DataL) = DE:Data&Err \in DL2:DataL or DE:Data&Err \in DL3:DataL .
+  ceq dl' \in (dl2 || dl3) = true if dl' \in dl3 .
+  eq de \in dl3 = true .
+  eq dl' \in dl3 = false .
+  red ((de || dl') \in dl3) implies ((de || dl') \in (dl2 || dl3)) .
+close

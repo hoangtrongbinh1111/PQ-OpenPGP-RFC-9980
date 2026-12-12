@@ -1,0 +1,6 @@
+ipsgopen INV .
+  generate us(S:Sys,A:Prin,B:Prin,M:RawMsg,K:SessionKey,ML:MLK-SecretK,E:ECDHK-SecretK,N:Nat)
+  induction on S:Sys .
+close
+set-output /home/fitmta/binhht/PQOpenPGP/repo/rfc9980q/proofs/us.cafe .
+:save-proof .

@@ -1,0 +1,676 @@
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/pq.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/invariants.cafe .
+
+:goal{
+  eq [qbc :nonexec] : qbc(S:Sys,A:Prin) = true .
+}
+:ind on (S:Sys)
+:apply(si)
+
+-- case cutoff (1 fragments)
+:apply(tc)
+	:apply(rd)
+
+-- case fkMsg (5 fragments)
+:apply(tc)
+	:def csb1 = :ctf [E#ECDHK-Cipher \in knl(S#Sys) .]
+	:apply(csb1)
+
+	:def csb2 = :ctf [M#MLK-Cipher \in knl(S#Sys) .]
+	:apply(csb2)
+
+	:def csb3 = :ctf [D#Data \in knl(S#Sys) .]
+	:apply(csb3)
+
+	:def csb4 = :ctf [D0#Data \in knl(S#Sys) .]
+	:apply(csb4)
+
+	:apply(rd)
+
+	:apply(rd)
+
+	:apply(rd)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case init (1 fragments)
+:apply(tc)
+	:apply(rd)
+
+-- case intruBreakECDH (3 fragments)
+:apply(tc)
+	:def csb5 = :ctf [qday(S#Sys) .]
+	:apply(csb5)
+
+	:def csb6 = :ctf [ecdhk-keygen(ECDHK-PriK(P#Prin)) \in knl(S#Sys) .]
+	:apply(csb6)
+
+	:apply(rd)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruBreakECDHEph (3 fragments)
+:apply(tc)
+	:def csb7 = :ctf [qday(S#Sys) .]
+	:apply(csb7)
+
+	:def csb8 = :ctf [E#ECDHK-Cipher \in knl(S#Sys) .]
+	:apply(csb8)
+
+	:apply(rd)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruBreakEdDSA (3 fragments)
+:apply(tc)
+	:def csb9 = :ctf [qday(S#Sys) .]
+	:apply(csb9)
+
+	:def csb10 = :ctf [eddsa-public(EdDSA-PriK(P#Prin)) \in knl(S#Sys) .]
+	:apply(csb10)
+
+	:apply(rd)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruBreakMLDSA (2 fragments)
+:apply(tc)
+	:def csb11 = :ctf [mldsa-public(MLDSA-PriK(P#Prin)) \in knl(S#Sys) .]
+	:apply(csb11)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruBreakMLKEM (2 fragments)
+:apply(tc)
+	:def csb12 = :ctf [mlk-keygen(MLK-PriK(P#Prin)) \in knl(S#Sys) .]
+	:apply(csb12)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruBreakMLKEMEph (2 fragments)
+:apply(tc)
+	:def csb13 = :ctf [M#MLK-Cipher \in knl(S#Sys) .]
+	:apply(csb13)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruCalcECDHKEMInfo (3 fragments)
+:apply(tc)
+	:def csb14 = :ctf [E#ECDHK-SecretK \in knl(S#Sys) .]
+	:apply(csb14)
+
+	:def csb15 = :ctf [E#ECDHK-PublicK \in knl(S#Sys) .]
+	:apply(csb15)
+
+	:apply(rd)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruCalcMLKEMInfo (3 fragments)
+:apply(tc)
+	:def csb16 = :ctf [M#MLK-SecretK \in knl(S#Sys) .]
+	:apply(csb16)
+
+	:def csb17 = :ctf [M#MLK-PublicK \in knl(S#Sys) .]
+	:apply(csb17)
+
+	:apply(rd)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruComMLKDecaps (2 fragments)
+:apply(tc)
+	:def csb18 = :ctf [mlk-decaps(M#MLK-Cipher,M#MLK-SecretK) \in leakscr(S#Sys) .]
+	:apply(csb18)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruComMLKKeyLt (2 fragments)
+:apply(tc)
+	:def csb19 = :ctf [MLK-PriK(P#Prin) \in' leakscr(S#Sys) .]
+	:apply(csb19)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruComSessionKey (2 fragments)
+:apply(tc)
+	:def csb20 = :ctf [S#SessionKey \in usecret(S#Sys) .]
+	:apply(csb20)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruDecryptCrypto (3 fragments)
+:apply(tc)
+	:def csb21 = :ctf [K#KeyData \in knl(S#Sys) .]
+	:apply(csb21)
+
+	:def csb22 = :ctf [senc(K#KeyData,D#DataL) \in knl(S#Sys) .]
+	:apply(csb22)
+
+	:apply(rd)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruECDHKDecaps (3 fragments)
+:apply(tc)
+	:def csb23 = :ctf [E#ECDHK-SecretK \in knl(S#Sys) .]
+	:apply(csb23)
+
+	:def csb24 = :ctf [E#ECDHK-Cipher \in knl(S#Sys) .]
+	:apply(csb24)
+
+	:apply(rd)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruGetPubInfo (1 fragments)
+:apply(tc)
+	:apply(rd)
+
+-- case intruLeakECDHEph (2 fragments)
+:apply(tc)
+	:def csb25 = :ctf [E#ECDHK-SecretK \in usecret(S#Sys) .]
+	:apply(csb25)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruLeakECDHSS (2 fragments)
+:apply(tc)
+	:def csb26 = :ctf [E#ECDHK-SecretK \in usecret(S#Sys) .]
+	:apply(csb26)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruLeakMLKEph (2 fragments)
+:apply(tc)
+	:def csb27 = :ctf [M#MLK-SecretK \in usecret(S#Sys) .]
+	:apply(csb27)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruLeakMLKSS (2 fragments)
+:apply(tc)
+	:def csb28 = :ctf [M#MLK-SecretK \in usecret(S#Sys) .]
+	:apply(csb28)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruMLKDecaps (3 fragments)
+:apply(tc)
+	:def csb29 = :ctf [M#MLK-SecretK \in knl(S#Sys) .]
+	:apply(csb29)
+
+	:def csb30 = :ctf [M#MLK-Cipher \in knl(S#Sys) .]
+	:apply(csb30)
+
+	:apply(rd)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruMLKDecaps2 (3 fragments)
+:apply(tc)
+	:def csb31 = :ctf [M#MLK-PriKeyTime \in knl(S#Sys) .]
+	:apply(csb31)
+
+	:def csb32 = :ctf [M#MLK-Cipher \in knl(S#Sys) .]
+	:apply(csb32)
+
+	:apply(rd)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruMLKDecaps3 (3 fragments)
+:apply(tc)
+	:def csb33 = :ctf [M#MLK-Cipher \in knl(S#Sys) .]
+	:apply(csb33)
+
+	:def csb34 = :ctf [MLK-PriK(P#Prin) \in knl(S#Sys) .]
+	:apply(csb34)
+
+	:apply(rd)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruPrimCrypto1 (2 fragments)
+:apply(tc)
+	:def csb35 = :ctf [D#DataL \in knl(S#Sys) .]
+	:apply(csb35)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruPrimCrypto2 (2 fragments)
+:apply(tc)
+	:def csb36 = :ctf [D#DataL \in knl(S#Sys) .]
+	:apply(csb36)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruRandECDHKEMSecret (3 fragments)
+:apply(tc)
+	:def csb37 = :ctf [isLongTerm(E#ECDHK-SecretK) .]
+	:apply(csb37)
+
+	:apply(rd)
+
+	:def csb38 = :ctf [E#ECDHK-SecretK \in usecret(S#Sys) .]
+	:apply(csb38)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruRandMLKEMSecret (3 fragments)
+:apply(tc)
+	:def csb39 = :ctf [isLongTerm(M#MLK-SecretK) .]
+	:apply(csb39)
+
+	:apply(rd)
+
+	:def csb40 = :ctf [M#MLK-SecretK \in usecret(S#Sys) .]
+	:apply(csb40)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruRandMessage (2 fragments)
+:apply(tc)
+	:def csb41 = :ctf [R#RawMsg \in knl(S#Sys) .]
+	:apply(csb41)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruRandSessionKey (2 fragments)
+:apply(tc)
+	:def csb42 = :ctf [S#SessionKey \in usecret(S#Sys) .]
+	:apply(csb42)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruSign1 (3 fragments)
+:apply(tc)
+	:def csb43 = :ctf [E#EdDSA-PrivateK \in knl(S#Sys) .]
+	:apply(csb43)
+
+	:def csb44 = :ctf [D#Data \in knl(S#Sys) .]
+	:apply(csb44)
+
+	:apply(rd)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruSign2 (3 fragments)
+:apply(tc)
+	:def csb45 = :ctf [M#MLDSA-PrivateK \in knl(S#Sys) .]
+	:apply(csb45)
+
+	:def csb46 = :ctf [D#Data \in knl(S#Sys) .]
+	:apply(csb46)
+
+	:apply(rd)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case intruSymCrypto1 (3 fragments)
+:apply(tc)
+	:def csb47 = :ctf [K#KeyData \in knl(S#Sys) .]
+	:apply(csb47)
+
+	:def csb48 = :ctf [D#DataL \in knl(S#Sys) .]
+	:apply(csb48)
+
+	:apply(rd)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case qdayArrive (1 fragments)
+:apply(tc)
+	:apply(rd)
+
+-- case send4 (24 fragments)
+:apply(tc)
+	:def csb49 = :ctf [isLongTerm(E#ECDHK-SecretK) .]
+	:apply(csb49)
+
+	:apply(rd)
+
+	:def csb50 = :ctf [isLongTerm(M#MLK-SecretK) .]
+	:apply(csb50)
+
+	:apply(rd)
+
+	:def csb51 = :ctf [pin4(P#Prin) .]
+	:apply(csb51)
+
+	:def csb52 = :ctf [cut(S#Sys,P#Prin) .]
+	:apply(csb52)
+
+	:def csb53 = :ctf [S#SessionKey \in usecret(S#Sys) .]
+	:apply(csb53)
+
+	:apply(rd)
+
+	:def csb54 = :ctf [E#ECDHK-SecretK \in knl(S#Sys) .]
+	:apply(csb54)
+
+	:apply(rd)
+
+	:def csb55 = :ctf [E#ECDHK-SecretK \in usecret(S#Sys) .]
+	:apply(csb55)
+
+	:apply(rd)
+
+	:def csb56 = :ctf [M#MLK-SecretK \in knl(S#Sys) .]
+	:apply(csb56)
+
+	:apply(rd)
+
+	:def csb57 = :ctf [M#MLK-SecretK \in usecret(S#Sys) .]
+	:apply(csb57)
+
+	:apply(rd)
+
+	:def csb58 = :ctf [stored(P#Prin,P0#Prin,M#MLK-PublicK,E#ECDHK-PublicK,false) \in sent(S#Sys) .]
+	:apply(csb58)
+
+	:def csb59 = :ctf [EdDSA-Sign(EdDSA-PriK(P0#Prin),h((P0#Prin || M#MLK-PublicK || E#ECDHK-PublicK))) \in knl(S#Sys) .]
+	:apply(csb59)
+
+	:apply(rd)
+
+	:apply(rd)
+
+	:apply(rd)
+
+	:def csb60 = :ctf [S#SessionKey \in usecret(S#Sys) .]
+	:apply(csb60)
+
+	:apply(rd)
+
+	:def csb61 = :ctf [E#ECDHK-SecretK \in knl(S#Sys) .]
+	:apply(csb61)
+
+	:apply(rd)
+
+	:def csb62 = :ctf [E#ECDHK-SecretK \in usecret(S#Sys) .]
+	:apply(csb62)
+
+	:apply(rd)
+
+	:def csb63 = :ctf [M#MLK-SecretK \in knl(S#Sys) .]
+	:apply(csb63)
+
+	:apply(rd)
+
+	:def csb64 = :ctf [M#MLK-SecretK \in usecret(S#Sys) .]
+	:apply(csb64)
+
+	:apply(rd)
+
+	:def csb65 = :ctf [EdDSA-Sign(EdDSA-PriK(P0#Prin),h((P0#Prin || M#MLK-PublicK || E#ECDHK-PublicK))) \in knl(S#Sys) .]
+	:apply(csb65)
+
+	:apply(rd)
+
+	:apply(rd)
+
+	:def csb66 = :ctf [S#SessionKey \in usecret(S#Sys) .]
+	:apply(csb66)
+
+	:apply(rd)
+
+	:def csb67 = :ctf [E#ECDHK-SecretK \in knl(S#Sys) .]
+	:apply(csb67)
+
+	:apply(rd)
+
+	:def csb68 = :ctf [E#ECDHK-SecretK \in usecret(S#Sys) .]
+	:apply(csb68)
+
+	:apply(rd)
+
+	:def csb69 = :ctf [M#MLK-SecretK \in knl(S#Sys) .]
+	:apply(csb69)
+
+	:apply(rd)
+
+	:def csb70 = :ctf [M#MLK-SecretK \in usecret(S#Sys) .]
+	:apply(csb70)
+
+	:apply(rd)
+
+	:def csb71 = :ctf [EdDSA-Sign(EdDSA-PriK(P0#Prin),h((P0#Prin || M#MLK-PublicK || E#ECDHK-PublicK))) \in knl(S#Sys) .]
+	:apply(csb71)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case send6 (10 fragments)
+:apply(tc)
+	:def csb72 = :ctf [isLongTerm(E#ECDHK-SecretK) .]
+	:apply(csb72)
+
+	:apply(rd)
+
+	:def csb73 = :ctf [isLongTerm(M#MLK-SecretK) .]
+	:apply(csb73)
+
+	:apply(rd)
+
+	:def csb74 = :ctf [S#SessionKey \in usecret(S#Sys) .]
+	:apply(csb74)
+
+	:apply(rd)
+
+	:def csb75 = :ctf [E#ECDHK-SecretK \in knl(S#Sys) .]
+	:apply(csb75)
+
+	:apply(rd)
+
+	:def csb76 = :ctf [E#ECDHK-SecretK \in usecret(S#Sys) .]
+	:apply(csb76)
+
+	:apply(rd)
+
+	:def csb77 = :ctf [M#MLK-SecretK \in knl(S#Sys) .]
+	:apply(csb77)
+
+	:apply(rd)
+
+	:def csb78 = :ctf [M#MLK-SecretK \in usecret(S#Sys) .]
+	:apply(csb78)
+
+	:apply(rd)
+
+	:def csb79 = :ctf [EdDSA-Sign(EdDSA-PriK(P0#Prin),h((P0#Prin || M#MLK-PublicK || E#ECDHK-PublicK))) \in knl(S#Sys) .]
+	:apply(csb79)
+
+	:def csb80 = :ctf [MLDSA-Sign(MLDSA-PriK(P0#Prin),h((P0#Prin || M#MLK-PublicK || E#ECDHK-PublicK))) \in knl(S#Sys) .]
+	:apply(csb80)
+
+	:apply(rd)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case sendC (7 fragments)
+:apply(tc)
+	:def csb81 = :ctf [isLongTerm(E#ECDHK-SecretK) .]
+	:apply(csb81)
+
+	:apply(rd)
+
+	:def csb82 = :ctf [pqOnly(P#Prin) .]
+	:apply(csb82)
+
+	:apply(rd)
+
+	:def csb83 = :ctf [S#SessionKey \in usecret(S#Sys) .]
+	:apply(csb83)
+
+	:apply(rd)
+
+	:def csb84 = :ctf [E#ECDHK-SecretK \in knl(S#Sys) .]
+	:apply(csb84)
+
+	:apply(rd)
+
+	:def csb85 = :ctf [E#ECDHK-SecretK \in usecret(S#Sys) .]
+	:apply(csb85)
+
+	:apply(rd)
+
+	:def csb86 = :ctf [EdDSA-Sign(EdDSA-PriK(P0#Prin),h((P0#Prin || E#ECDHK-PublicK))) \in knl(S#Sys) .]
+	:apply(csb86)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case sendMix (16 fragments)
+:apply(tc)
+	:def csb87 = :ctf {eq E0#ECDHK-SecretK = E#ECDHK-SecretK .}
+	:apply(csb87)
+
+	:apply(rd)
+
+	:def csb88 = :ctf [isLongTerm(E0#ECDHK-SecretK) .]
+	:apply(csb88)
+
+	:apply(rd)
+
+	:def csb89 = :ctf [isLongTerm(E#ECDHK-SecretK) .]
+	:apply(csb89)
+
+	:apply(rd)
+
+	:def csb90 = :ctf [isLongTerm(M#MLK-SecretK) .]
+	:apply(csb90)
+
+	:apply(rd)
+
+	:def csb91 = :ctf [pqOnly(P#Prin) .]
+	:apply(csb91)
+
+	:apply(rd)
+
+	:def csb92 = :ctf [E0#ECDHK-SecretK \in knl(S#Sys) .]
+	:apply(csb92)
+
+	:apply(rd)
+
+	:def csb93 = :ctf [E0#ECDHK-SecretK \in usecret(S#Sys) .]
+	:apply(csb93)
+
+	:apply(rd)
+
+	:def csb94 = :ctf [S#SessionKey \in usecret(S#Sys) .]
+	:apply(csb94)
+
+	:apply(rd)
+
+	:def csb95 = :ctf [E#ECDHK-SecretK \in knl(S#Sys) .]
+	:apply(csb95)
+
+	:apply(rd)
+
+	:def csb96 = :ctf [E#ECDHK-SecretK \in usecret(S#Sys) .]
+	:apply(csb96)
+
+	:apply(rd)
+
+	:def csb97 = :ctf [M#MLK-SecretK \in knl(S#Sys) .]
+	:apply(csb97)
+
+	:apply(rd)
+
+	:def csb98 = :ctf [M#MLK-SecretK \in usecret(S#Sys) .]
+	:apply(csb98)
+
+	:apply(rd)
+
+	:def csb99 = :ctf [EdDSA-Sign(EdDSA-PriK(P0#Prin),h((P0#Prin || M#MLK-PublicK || E#ECDHK-PublicK))) \in knl(S#Sys) .]
+	:apply(csb99)
+
+	:def csb100 = :ctf [EdDSA-Sign(EdDSA-PriK(P1#Prin),h((P1#Prin || E0#ECDHK-PublicK))) \in knl(S#Sys) .]
+	:apply(csb100)
+
+	:def csb101 = :ctf [MLDSA-Sign(MLDSA-PriK(P0#Prin),h((P0#Prin || M#MLK-PublicK || E#ECDHK-PublicK))) \in knl(S#Sys) .]
+	:apply(csb101)
+
+	:apply(rd)
+
+	:apply(rd)
+
+	:apply(rd)
+
+	:apply(rd)
+
+-- case store4 (2 fragments)
+:apply(tc)
+	:def csb102 = :ctf [EdDSA-Sign(EdDSA-PriK(P0#Prin),h((P0#Prin || M#MLK-PublicK || E#ECDHK-PublicK))) \in knl(S#Sys) .]
+	:apply(csb102)
+
+	:apply(rd)
+
+	:apply(rd)
+
+

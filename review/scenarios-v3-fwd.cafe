@@ -1,0 +1,41 @@
+-- (S8) T5 surreptitious forwarding (malicious recipient), RFC 9980 combiner.
+-- a sends m to the intruder; the intruder re-wraps a's signed payload for b.
+-- On v3-noirf (no Intended Recipient Fingerprint) auth2 is FALSE;
+-- on v3 (IRF, signature over h(b || m)) the same trace is rejected: auth2 is TRUE.
+open INV .
+  ops a b : -> Prin .
+  op m : -> RawMsg .
+  ops k k2 : -> SessionKey .
+  ops e e2 : -> ECDHK-SecretK .
+  ops ml ml2 : -> MLK-SecretK .
+  eq (a = intru) = false .  eq (b = intru) = false .  eq (a = b) = false .
+  eq (k = k2) = false .  eq (e = e2) = false .  eq (ml = ml2) = false .
+  eq isLongTerm(e) = false .  eq isLongTerm(ml) = false .  eq isLongTerm(e2) = false .  eq isLongTerm(ml2) = false .
+  eq (ml = MLK-PriK(intru)) = false .  eq (ml2 = MLK-PriK(b)) = false .
+  eq (e = ECDHK-PriK(intru)) = false .  eq (e2 = ECDHK-PriK(b)) = false .
+  op dlI : -> DataL .
+  eq dlI = (MLK-PriK(intru) & ml) || (ECDHK-PriK(intru) & e) || ecdhk-encapsC(ECDHK-PubK(intru), e) || ECDHK-PubK(intru) .
+  op dl2 : -> DataL .
+  eq dl2 = mlk-encapsK(MLK-PubK(b), ml2) || ecdhk-encapsK(ECDHK-PubK(b), e2) || ecdhk-encapsC(ECDHK-PubK(b), e2) || ECDHK-PubK(b) .
+  op sg : -> DataL .
+  eq sg = SIGN(a, intru, m) .
+  ops u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 : -> Sys .
+  eq u1  = send(init, a, intru, m, k, e, ml) .
+  eq u2  = intruMLKDecaps(u1, MLK-PriK(intru), mlk-encapsC(MLK-PubK(intru), ml)) .
+  eq u3  = intruECDHKDecaps(u2, ECDHK-PriK(intru), ecdhk-encapsC(ECDHK-PubK(intru), e)) .
+  eq u4  = intruPrimCrypto1(u3, dlI) .
+  eq u5  = intruDecryptCrypto(u4, kcombine(dlI), k) .
+  eq u6  = intruDecryptCrypto(u5, k, sg) .
+  eq u7  = intruGetPubInfo(u6, b) .
+  eq u8  = intruRandSessionKey(u7, k2) .
+  eq u9  = intruRandMLKEMSecret(intruRandECDHKEMSecret(u8, e2), ml2) .
+  eq u10 = intruCalcMLKEMInfo(u9, ml2, MLK-PubK(b)) .
+  eq u11 = intruCalcECDHKEMInfo(u10, e2, ECDHK-PubK(b)) .
+  eq u12 = intruSymCrypto1(intruPrimCrypto1(u11, dl2), kcombine(dl2), k2) .
+  eq u13 = intruSymCrypto1(u12, k2, sg) .
+  eq u14 = fkMsg(u13, a, b, ecdhk-encapsC(ECDHK-PubK(b), e2), mlk-encapsC(MLK-PubK(b), ml2), senc(kcombine(dl2), k2), senc(k2, sg)) .
+  red sent(u14) .
+  red msg(intru, a, b, ecdhk-encapsC(ECDHK-PubK(b), e2) || mlk-encapsC(MLK-PubK(b), ml2) || senc(kcombine(dl2), k2) || senc(k2, sg), time(u13)) \in nw(u14) .
+  red auth2(u14, intru, a, b, m, k2, ecdhk-encapsC(ECDHK-PubK(b), e2), mlk-encapsC(MLK-PubK(b), ml2),
+            senc(kcombine(dl2), k2), esig(a, intru, m), time(u13)) .
+close

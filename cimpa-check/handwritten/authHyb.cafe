@@ -1,0 +1,20 @@
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/pq.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/invariants.cafe .
+
+-- lemmas, proved in their own files, trusted here as non-executable axioms
+mod LEM-authHyb {
+  pr(INV)
+  eq [auth2 :nonexec] : auth2(S1:Sys,P1:Prin,P2:Prin,P3:Prin,RM1:RawMsg,SK1:SessionKey,ECDHKC1:ECDHK-Cipher,MLKC1:MLK-Cipher,D1:Data,D2:Data,N1:Nat) = true .
+  eq [authE :nonexec] : authE(S1:Sys,P1:Prin,P2:Prin,P3:Prin,RM1:RawMsg,SK1:SessionKey,ECDHKC1:ECDHK-Cipher,MLKC1:MLK-Cipher,D1:Data,D2:Data,N1:Nat) = true .
+}
+
+:goal{
+  eq [authHyb :nonexec] : authHyb(S:Sys,A2:Prin,A:Prin,B:Prin,M:RawMsg,K:SessionKey,EC:ECDHK-Cipher,MC:MLK-Cipher,KC:Data,N:Nat) = true .
+}
+:ind on (S:Sys)
+:apply(tc)
+
+	:imp [auth2] by {S1:Sys <- S@Sys ; P1:Prin <- A2@Prin ; P2:Prin <- A@Prin ; P3:Prin <- B@Prin ; RM1:RawMsg <- M@RawMsg ; SK1:SessionKey <- K@SessionKey ; ECDHKC1:ECDHK-Cipher <- EC@ECDHK-Cipher ; MLKC1:MLK-Cipher <- MC@MLK-Cipher ; D1:Data <- KC@Data ; D2:Data <- esig(A@Prin,B@Prin,M@RawMsg) ; N1:Nat <- N@Nat ;}
+	:imp [authE] by {S1:Sys <- S@Sys ; P1:Prin <- A2@Prin ; P2:Prin <- A@Prin ; P3:Prin <- B@Prin ; RM1:RawMsg <- M@RawMsg ; SK1:SessionKey <- K@SessionKey ; ECDHKC1:ECDHK-Cipher <- EC@ECDHK-Cipher ; MLKC1:MLK-Cipher <- MC@MLK-Cipher ; D1:Data <- KC@Data ; D2:Data <- msig(A@Prin,B@Prin,M@RawMsg) ; N1:Nat <- N@Nat ;}
+	:apply(rd)
+

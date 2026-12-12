@@ -1,0 +1,9 @@
+ipsgopen INV .
+  inv inv4(S:Sys,KD:KeyData,K:SessionKey) .
+  generate inv2(S:Sys,A2:Prin,A:Prin,B:Prin,K:SessionKey,Mlk-Ci:MLK-Cipher,Ecdhk-Ci:ECDHK-Cipher,KC:Data,C2:Data,N2:Nat)
+  induction on S:Sys .
+close
+set-output /Users/boninjp/thesis/pq/inv/inv-2.cafe .
+:save-proof .
+
+eof

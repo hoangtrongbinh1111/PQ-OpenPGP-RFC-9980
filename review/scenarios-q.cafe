@@ -1,0 +1,463 @@
+-- Concrete scenarios on the quantum-time paper model repo/rfc9980q.
+-- Run with:  review/run-ipsg.sh repo/rfc9980q review/scenarios-q.cafe
+-- Same groups as scenarios-rfc9980.cafe (quantum breaks now follow qdayArrive), plus
+--   Q  harvest-now-decrypt-later dichotomy (classical vs v4+ML-KEM accepted before Q-day)
+--   P  pre-Q-day: no classical break is enabled
+--   D  downgrade by stripping the PQ subkey; PQ-only sender policy
+--   MX mixed PQ / classical recipients (weakest link)
+-- Every `red` is annotated with its expected result after "-- ".
+-- Groups:
+--   N  non-vacuity of every main property (premises reachable, conclusion non-trivial)
+--   T3 coverage of every leak capability
+--   TI tightness (both components broken)
+--   A1 no forward secrecy, A2 v4 subkey substitution, A3 single-component verifier
+--   (A4, forwarding, is in scenarios-fwd.cafe)
+--   G  guards: every step of every trace is shown ENABLED (its c-<transition> guard
+--      reduces to true); disabled transitions would stutter silently, so this makes
+--      the traces self-certifying. Countermeasure steps are shown DISABLED (false).
+open INV .
+  ops a b : -> Prin .
+  ops m m2 : -> RawMsg .
+  ops k k2 : -> SessionKey .
+  ops e e2 : -> ECDHK-SecretK .
+  ops ml ml2 : -> MLK-SecretK .
+  eq (a = intru) = false .  eq (b = intru) = false .  eq (a = b) = false .
+  eq (k = k2) = false .  eq (e = e2) = false .  eq (ml = ml2) = false .  eq (m = m2) = false .
+  eq isLongTerm(e) = false .  eq isLongTerm(ml) = false .
+  eq isLongTerm(e2) = false .  eq isLongTerm(ml2) = false .
+  eq pqOnly(a) = false .  eq pin4(a) = false .
+  eq (ml = MLK-PriK(b)) = false .  eq (ml = MLK-PriK(intru)) = false .
+  eq (e = ECDHK-PriK(b)) = false .  eq (e = ECDHK-PriK(intru)) = false .
+  eq (ml2 = MLK-PriK(b)) = false .  eq (ml2 = MLK-PriK(intru)) = false .
+  eq (e2 = ECDHK-PriK(b)) = false .  eq (e2 = ECDHK-PriK(intru)) = false .
+
+  op ect : -> ECDHK-Cipher .  eq ect = ecdhk-encapsC(ECDHK-PubK(b), e) .
+  op mct : -> MLK-Cipher .    eq mct = mlk-encapsC(MLK-PubK(b), ml) .
+  -- RFC 9980 combiner input for the honest message
+  op dl : -> DataL .
+  eq dl = (MLK-PriK(b) & ml) || (ECDHK-PriK(b) & e) || ect || ECDHK-PubK(b) .
+
+  -- b publishes its v6 certificate; a accepts it and sends m to b
+  ops c0 s0 s1 : -> Sys .
+  eq c0 = intruGetPubInfo(intruGetPubInfo(init, b), a) .
+  eq s0 = send6(c0, a, b, m, k, e, ml, MLK-PubK(b), ECDHK-PubK(b)) .
+  eq s1 = s0 .
+  red c-send6(c0, b, e, ml, k, MLK-PubK(b), ECDHK-PubK(b)) .             -- true : G s0
+  red accComposite(a,b,MLK-PubK(b),ECDHK-PubK(b)) \in sent(s1) .            -- true : v6 certificate accepted
+  red hmsgC(s1,a,b,m,k,ml,e,0,MLK-PubK(b),ECDHK-PubK(b)) .                  -- true : honest message on the network
+
+  -- (N1) T1 quantum intruder: ECDH (long-term + ephemeral) and EdDSA of everybody broken
+  ops q1 q1a q1b q1c q1d : -> Sys .
+  eq q1a = intruBreakECDH(qdayArrive(s1), b) .
+  eq q1b = intruBreakECDHEph(q1a, ect) .
+  eq q1c = intruBreakEdDSA(q1b, a) .
+  eq q1d = intruBreakEdDSA(q1c, b) .
+  eq q1 = intruECDHKDecaps(q1d, ECDHK-PriK(b), ect) .
+  red c-intruBreakECDH(qdayArrive(s1), b) .                                 -- true : G q1
+  red c-intruBreakECDHEph(q1a, ect) .                                       -- true : G q1
+  red c-intruBreakEdDSA(q1b, a) .                                           -- true : G q1
+  red c-intruBreakEdDSA(q1c, b) .                                           -- true : G q1
+  red c-intruECDHKDecaps(q1d, ECDHK-PriK(b), ect) .                         -- true : G q1
+  red (ECDHK-PriK(b) & e) \in knl(q1) .                                     -- true : ECDH secret recovered
+  red EdDSA-PriK(b) \in leakscr(q1) .                                       -- true : b's EdDSA binding key broken
+  red mlkOK(q1,b,ml) and not MLDSA-PriK(b) \in leakscr(q1) .                -- true : keySe6 premises hold
+  red k \in knl(q1) .                                                       -- false: session key secret
+  red keySe6(q1,a,b,m,k,ml,e,0,MLK-PubK(b),ECDHK-PubK(b)) .                 -- true
+  red G6(q1,a,b,MLK-PubK(b),ECDHK-PubK(b)) .                                -- true
+  red keySe2(q1,a,b,m,k,ml,e,0) .                                           -- true : premises hold, k secret
+  red hybSe(q1,a,b,m,k,ml,e,0) .                                            -- true
+
+  -- (N2) T2 cryptanalytic failure of ML-KEM and ML-DSA, classical ECDH/EdDSA
+  ops q2 q2a q2b q2c : -> Sys .
+  eq q2a = intruBreakMLKEM(s1, b) .
+  eq q2b = intruBreakMLKEMEph(q2a, mct) .
+  eq q2c = intruMLKDecaps3(q2b, b, mct) .
+  eq q2 = intruBreakMLDSA(q2c, b) .
+  red c-intruBreakMLKEM(s1, b) .                                            -- true : G q2
+  red c-intruBreakMLKEMEph(q2a, mct) .                                      -- true : G q2
+  red c-intruMLKDecaps3(q2b, b, mct) .                                      -- true : G q2
+  red c-intruBreakMLDSA(q2c, b) .                                           -- true : G q2
+  red (MLK-PriK(b) & ml) \in knl(q2) .                                      -- true : ML-KEM secret recovered
+  red ecdhOK(q2,b,e) and not EdDSA-PriK(b) \in leakscr(q2) .                -- true : keySe6 premises hold via ECDH/EdDSA
+  red k \in knl(q2) .                                                       -- false
+  red keySe6(q2,a,b,m,k,ml,e,0,MLK-PubK(b),ECDHK-PubK(b)) .                 -- true
+
+  -- (N3) authentication premises reachable under T1 (EdDSA of a broken) and T2 (ML-DSA of a broken)
+  op q3 : -> Sys .
+  eq q3 = intruBreakMLDSA(c0, a) .
+  op t3 : -> Sys .
+  eq t3 = send6(q3, a, b, m, k, e, ml, MLK-PubK(b), ECDHK-PubK(b)) .
+  red c-intruBreakMLDSA(c0, a) .                                            -- true : G q3
+  red c-send6(q3, b, e, ml, k, MLK-PubK(b), ECDHK-PubK(b)) .               -- true : G t3
+  red msg(a,a,b, C1(MLK-PubK(b),ECDHK-PubK(b),ml,e,k) || C2(a,b,m,k), 0) \in nw(t3) .  -- true
+  red not EdDSA-PriK(a) \in leakscr(t3) and MLDSA-PriK(a) \in leakscr(t3) .           -- true : authE premise, ML-DSA broken
+  red authHyb(t3,a,a,b,m,k,ect,mct,senc(KEK(MLK-PubK(b),ECDHK-PubK(b),ml,e),k),0) .  -- true
+  red ev(a,b,m) \in sent(t3) .                                                        -- true : conclusion non-trivial
+  red authE(t3,a,a,b,m,k,ect,mct,senc(KEK(MLK-PubK(b),ECDHK-PubK(b),ml,e),k),msig(a,b,m),0) .  -- true : premises hold (ML-DSA of a broken)
+  -- authK, non-vacuous: the intruder compromises k and decrypts the signed body,
+  -- so it knows msig(a,b,m); a's ML-DSA key is intact; ev(a,b,m) was logged
+  ops ak1 ak2 : -> Sys .
+  eq ak1 = intruComSessionKey(s1, k) .
+  eq ak2 = intruDecryptCrypto(ak1, k, (esig(a,b,m) || msig(a,b,m) || m)) .
+  red c-intruComSessionKey(s1, k) .                                         -- true : G ak1
+  red c-intruDecryptCrypto(ak1, k, (esig(a,b,m) || msig(a,b,m) || m)) .     -- true : G ak2
+  red not(a = intru) and not MLDSA-PriK(a) \in leakscr(ak2) and msig(a,b,m) \in knl(ak2) .  -- true : authK premise holds in ak2
+  red ev(a,b,m) \in sent(ak2) .                                             -- true : conclusion
+  red authK(ak2,a,b,m) .                                                    -- true : authK non-vacuous
+  red not EdDSA-PriK(a) \in leakscr(ak2) and esig(a,b,m) \in knl(ak2) and authKE(ak2,a,b,m) .  -- true : authKE non-vacuous
+  red auth2(s1,a,a,b,m,k,ect,mct,senc(KEK(MLK-PubK(b),ECDHK-PubK(b),ml,e),k),esig(a,b,m),0) .  -- true : premises hold
+  -- (N4) v4 certificate with genuine subkey, B's Ed25519 intact (G4 / keySe4 premises)
+  op v1 : -> Sys .
+  eq v1 = send4(c0, a, b, m, k, e, ml, MLK-PubK(b), ECDHK-PubK(b)) .
+  red c-send4(c0, b, e, ml, k, MLK-PubK(b), ECDHK-PubK(b)) .               -- true : G v1
+  red accClassic(a,b,MLK-PubK(b),ECDHK-PubK(b)) \in sent(v1) .              -- true
+  red G4(v1,a,b,MLK-PubK(b),ECDHK-PubK(b)) .                                -- true
+  red keySe4(v1,a,b,m,k,ml,e,0,MLK-PubK(b),ECDHK-PubK(b)) and not k \in knl(v1) .  -- true
+  -- (N4') the same after Q-day: a's Ed25519 key and b's X25519 key are broken, b's Ed25519 is not
+  ops v2a v2b v2 : -> Sys .
+  eq v2a = intruBreakEdDSA(qdayArrive(c0), a) .
+  eq v2b = send4(v2a, a, b, m, k, e, ml, MLK-PubK(b), ECDHK-PubK(b)) .
+  eq v2 = intruBreakECDH(v2b, b) .
+  red c-intruBreakEdDSA(qdayArrive(c0), a) .                                -- true : G v2
+  red c-send4(v2a, b, e, ml, k, MLK-PubK(b), ECDHK-PubK(b)) .              -- true : G v2
+  red c-intruBreakECDH(v2b, b) .                                            -- true : G v2
+  red qday(v2) and EdDSA-PriK(a) \in leakscr(v2) and ECDHK-PriK(b) \in leakscr(v2) .  -- true : quantum breaks happened
+  red accClassic(a,b,MLK-PubK(b),ECDHK-PubK(b)) \in sent(v2) and not EdDSA-PriK(b) \in leakscr(v2) and mlkOK(v2,b,ml) .  -- true : G4/keySe4 premises
+  red G4(v2,a,b,MLK-PubK(b),ECDHK-PubK(b)) .                                -- true
+  red keySe4(v2,a,b,m,k,ml,e,0,MLK-PubK(b),ECDHK-PubK(b)) and not k \in knl(v2) .  -- true
+  -- bind4 (C1), genuine instance: b's own binding, premise true, conclusion true
+  red not(b = intru) and bindE(b,MLK-PubK(b),ECDHK-PubK(b)) \in knl(c0) .  -- true : bind4 premise
+  red bind4(c0,b,MLK-PubK(b),ECDHK-PubK(b)) .                               -- true : genuine
+
+  -- (T3) every leak capability exercised
+  ops l1 l2 l3 l4 l5 : -> Sys .
+  -- leak of the ML-KEM randomness only: ECDH side intact -> still secret
+  eq l1 = intruLeakMLKEph(s1, ml) .
+  red c-intruLeakMLKEph(s1, ml) .                                          -- true : G l1
+  red ml \in knl(l1) and ml \in leakscr(l1) .                               -- true
+  red k \in knl(l1) .                                                       -- false
+  red keySeE(l1,a,b,m,k,ml,e,0) .                                           -- true
+  -- leak of the ECDH ephemeral and of both shared secrets: both sides lost -> attack
+  ops l2a l2b l2c l2d : -> Sys .
+  eq l2a = intruLeakECDHEph(s1, e) .
+  eq l2b = intruLeakMLKSS(l2a, b, ml) .
+  eq l2c = intruLeakECDHSS(l2b, b, e) .
+  eq l2d = intruPrimCrypto1(l2c, dl) .
+  eq l2 = intruDecryptCrypto(l2d, kcombine(dl), k) .
+  red c-intruLeakECDHEph(s1, e) .                                           -- true : G l2
+  red c-intruLeakMLKSS(l2a, b, ml) .                                        -- true : G l2
+  red c-intruLeakECDHSS(l2b, b, e) .                                        -- true : G l2
+  red c-intruPrimCrypto1(l2c, dl) .                                         -- true : G l2
+  red c-intruDecryptCrypto(l2d, kcombine(dl), k) .                          -- true : G l2
+  red e \in leakscr(l2) .                                                   -- true
+  red k \in knl(l2) .                                                       -- true : session key recovered
+  red mlkOK(l2,b,ml) or ecdhOK(l2,b,e) .                                    -- false: hybSe premise excluded
+  -- decapsulation-output leak (side channel on Decaps)
+  eq l3 = intruComMLKDecaps(s1, MLK-PriK(b), mct) .
+  red c-intruComMLKDecaps(s1, MLK-PriK(b), mct) .                          -- true : G l3
+  red (MLK-PriK(b) & ml) \in knl(l3) .                                      -- true
+  red mlkOK(l3,b,ml) .                                                      -- false
+  -- session-key compromise
+  eq l4 = intruComSessionKey(s1, k) .
+  red c-intruComSessionKey(s1, k) .                                         -- true : G l4
+  red k \in knl(l4) and k \in leakscr(l4) .                                 -- true
+  -- time-stamped long-term compromise, then decapsulation with the stamped key
+  eq l5 = intruMLKDecaps2(intruComMLKKeyLt(s1, b), pkNPair(MLK-PriK(b), 1), mct) .
+  red c-intruComMLKKeyLt(s1, b) .                                           -- true : G l5
+  red c-intruMLKDecaps2(intruComMLKKeyLt(s1, b), pkNPair(MLK-PriK(b), 1), mct) .  -- true : G l5
+  red (MLK-PriK(b) & ml) \in knl(l5) .                                      -- true
+  red timeLeak(MLK-PriK(b), leakscr(l5)) .                                  -- 1 (after the sending time 0)
+
+  -- (TI-1) T1 + T2 on the KEM (both components broken): attack -> hybSe/keySe6 are tight
+  ops x1 x1a x1b x1c : -> Sys .
+  eq x1a = intruBreakMLKEM(q1, b) .
+  eq x1b = intruMLKDecaps3(x1a, b, mct) .
+  eq x1c = intruPrimCrypto1(x1b, dl) .
+  eq x1 = intruDecryptCrypto(x1c, kcombine(dl), k) .
+  red c-intruBreakMLKEM(q1, b) .                                            -- true : G x1
+  red c-intruMLKDecaps3(x1a, b, mct) .                                      -- true : G x1
+  red c-intruPrimCrypto1(x1b, dl) .                                         -- true : G x1
+  red c-intruDecryptCrypto(x1c, kcombine(dl), k) .                          -- true : G x1
+  red k \in knl(x1) .                                                       -- true
+  red mlkOK(x1,b,ml) or ecdhOK(x1,b,e) .                                    -- false
+
+  -- (A1) T1 + T4: late compromise of b's ML-KEM key after sending (no forward secrecy)
+  ops x2 x2a x2b x2c : -> Sys .
+  eq x2a = intruComMLKKeyLt(q1, b) .
+  eq x2b = intruMLKDecaps3(x2a, b, mct) .
+  eq x2c = intruPrimCrypto1(x2b, dl) .
+  eq x2 = intruDecryptCrypto(x2c, kcombine(dl), k) .
+  red c-intruComMLKKeyLt(q1, b) .                                           -- true : G x2
+  red c-intruMLKDecaps3(x2a, b, mct) .                                      -- true : G x2
+  red c-intruPrimCrypto1(x2b, dl) .                                         -- true : G x2
+  red c-intruDecryptCrypto(x2c, kcombine(dl), k) .                          -- true : G x2
+  red k \in knl(x2) .                                                       -- true
+
+  -- (A3) T1, single-component (EdDSA-only) verifier: forged message accepted
+  ops x3 x4 x3a x3b x4a x4b : -> Sys .
+  eq x3a = intruRandMessage(q1, m2) .
+  eq x3b = intruPrimCrypto2(x3a, (b || m2)) .
+  eq x3 = intruSign1(x3b, EdDSA-PriK(a), h(b || m2)) .
+  eq x4a = intruRandSessionKey(x3, k2) .
+  eq x4b = intruSymCrypto1(x4a, k2, (esig(a,b,m2) || m2 || m2)) .
+  eq x4 = fkMsg(x4b, a, b, ect, mct, m2, senc(k2, (esig(a,b,m2) || m2 || m2))) .
+  red c-intruRandMessage(q1, m2) .                                          -- true : G x3
+  red c-intruPrimCrypto2(x3a, (b || m2)) .                                  -- true : G x3
+  red c-intruSign1(x3b, EdDSA-PriK(a), h(b || m2)) .                        -- true : G x3
+  red c-intruRandSessionKey(x3, k2) .                                       -- true : G x4
+  red c-intruSymCrypto1(x4a, k2, (esig(a,b,m2) || m2 || m2)) .              -- true : G x4
+  red c-fkMsg(x4b, a, b, ect, mct, m2, senc(k2, (esig(a,b,m2) || m2 || m2))) .  -- true : G x4
+  red msg(intru,a,b, ect || mct || m2 || senc(k2, (esig(a,b,m2) || m2 || m2)), time(x3)) \in nw(x4) .  -- true
+  red authSingle(x4,intru,a,b,m2,k2,ect,mct,m2,m2,time(x3)) .              -- false: EdDSA-only verification forged
+  red msig(a,b,m2) \in knl(x4) .                                            -- false: ML-DSA component not forgeable
+
+  -- (TI-2) T1 + T2 on signatures (both broken): full forgery -> authHyb is tight
+  op x5 : -> Sys .
+  eq x5 = intruSign2(intruBreakMLDSA(x3, a), MLDSA-PriK(a), h(b || m2)) .
+  red c-intruBreakMLDSA(x3, a) .                                            -- true : G x5
+  red c-intruSign2(intruBreakMLDSA(x3, a), MLDSA-PriK(a), h(b || m2)) .     -- true : G x5
+  red esig(a,b,m2) \in knl(x5) and msig(a,b,m2) \in knl(x5) .              -- true
+  red ev(a,b,m2) \in sent(x5) .                                             -- false
+
+  -- (A2) T1 + T6 end-to-end key substitution on a v4 certificate:
+  --      the intruder forges b's EdDSA binding for ITS OWN subkey, a accepts it
+  --      (send4) and encrypts m to it; the intruder decrypts.
+  op dlb : -> DataL .  eq dlb = b || MLK-PubK(intru) || ECDHK-PubK(intru) .
+  op dli : -> DataL .
+  eq dli = (MLK-PriK(intru) & ml2) || (ECDHK-PriK(intru) & e2) || ecdhk-encapsC(ECDHK-PubK(intru), e2) || ECDHK-PubK(intru) .
+  ops y1 y2 y3 y6 y1a y1b y3a y3b y3c : -> Sys .
+  eq y1a = intruBreakEdDSA(qdayArrive(c0), b) .
+  eq y1b = intruPrimCrypto2(y1a, dlb) .
+  eq y1 = intruSign1(y1b, EdDSA-PriK(b), h(dlb)) .
+  eq y2 = send4(y1, a, b, m, k2, e2, ml2, MLK-PubK(intru), ECDHK-PubK(intru)) .
+  eq y3a = intruMLKDecaps(y2, MLK-PriK(intru), mlk-encapsC(MLK-PubK(intru), ml2)) .
+  eq y3b = intruECDHKDecaps(y3a, ECDHK-PriK(intru), ecdhk-encapsC(ECDHK-PubK(intru), e2)) .
+  eq y3c = intruPrimCrypto1(y3b, dli) .
+  eq y3 = intruDecryptCrypto(y3c, kcombine(dli), k2) .
+  red c-intruBreakEdDSA(qdayArrive(c0), b) .                                -- true : G y1
+  red c-intruPrimCrypto2(y1a, dlb) .                                        -- true : G y1
+  red c-intruSign1(y1b, EdDSA-PriK(b), h(dlb)) .                            -- true : G y1
+  red c-send4(y1, b, e2, ml2, k2, MLK-PubK(intru), ECDHK-PubK(intru)) .    -- true : G y2 (forged v4 binding accepted)
+  red c-intruMLKDecaps(y2, MLK-PriK(intru), mlk-encapsC(MLK-PubK(intru), ml2)) .  -- true : G y3
+  red c-intruECDHKDecaps(y3a, ECDHK-PriK(intru), ecdhk-encapsC(ECDHK-PubK(intru), e2)) .  -- true : G y3
+  red c-intruPrimCrypto1(y3b, dli) .                                        -- true : G y3
+  red c-intruDecryptCrypto(y3c, kcombine(dli), k2) .                        -- true : G y3
+  red accClassic(a,b,MLK-PubK(intru),ECDHK-PubK(intru)) \in sent(y3) .     -- true : forged v4 certificate accepted
+  red G4q(y3,a,b,MLK-PubK(intru),ECDHK-PubK(intru)) .                       -- false: accepted subkey is not b's
+  red k2 \in knl(y3) .                                                      -- true : message meant for b is read
+  red mlkOK(y3,b,ml2) and ecdhOK(y3,b,e2) .                                 -- true : b's own keys are intact
+  -- bind4 (C1), counterexample instance: the forged binding is known, b is honest
+  red not(b = intru) and bindE(b,MLK-PubK(intru),ECDHK-PubK(intru)) \in knl(y1) .  -- true : bind4 premise
+  red bind4(y1,b,MLK-PubK(intru),ECDHK-PubK(intru)) .                      -- false: counterexample after Q-day
+  -- countermeasure: a v6 certificate needs the ML-DSA binding too; send6 is not enabled
+  eq y6 = send6(y1, a, b, m, k2, e2, ml2, MLK-PubK(intru), ECDHK-PubK(intru)) .
+  red c-send6(y1, b, e2, ml2, k2, MLK-PubK(intru), ECDHK-PubK(intru)) .    -- false: G y6 disabled (no ML-DSA binding)
+  red accComposite(a,b,MLK-PubK(intru),ECDHK-PubK(intru)) \in sent(y6) .   -- false: forged v6 certificate rejected
+  -- ====================== new groups (quantum time) ======================
+  ops c a2 : -> Prin .
+  ops m3 m4 : -> RawMsg .
+  ops k3 k4 : -> SessionKey .
+  ops e3 e4 e5 : -> ECDHK-SecretK .
+  op ml4 : -> MLK-SecretK .
+  eq (c = intru) = false .  eq (c = a) = false .  eq (c = b) = false .
+  eq (a2 = intru) = false .  eq (a2 = a) = false .  eq (a2 = b) = false .  eq (a2 = c) = false .
+  eq pqOnly(a2) = true .  eq pin4(a2) = false .
+  eq isLongTerm(e3) = false .  eq isLongTerm(e4) = false .  eq isLongTerm(e5) = false .  eq isLongTerm(ml4) = false .
+  eq (e3 = e) = false .  eq (e3 = e2) = false .  eq (e4 = e5) = false .
+  eq (k3 = k) = false .  eq (k3 = k2) = false .
+  eq (e3 = ECDHK-PriK(b)) = false .  eq (e3 = ECDHK-PriK(intru)) = false .
+  eq (e4 = ECDHK-PriK(b)) = false .  eq (e5 = ECDHK-PriK(c)) = false .
+  eq (ml4 = MLK-PriK(b)) = false .  eq (e5 = e4) = false .
+  eq (e4 = ECDHK-PriK(intru)) = false .  eq (e5 = ECDHK-PriK(intru)) = false .  eq (ml4 = MLK-PriK(intru)) = false .
+  eq (e4 = ECDHK-PriK(c)) = false .  eq (e5 = ECDHK-PriK(b)) = false .  eq (ml4 = MLK-PriK(c)) = false .
+  eq (e3 = ECDHK-PriK(a)) = false .  eq (e3 = ECDHK-PriK(c)) = false .  eq (e3 = e4) = false .  eq (e3 = e5) = false .  eq (k4 = k3) = false .  eq (k3 = k4) = false .
+
+  -- (P) before Q-day no classical break is enabled: v4 substitution impossible
+  red c-intruBreakEdDSA(c0, b) .                                            -- false
+  red c-intruBreakECDH(c0, b) .                                             -- false
+  red qday(c0) .                                                            -- false
+
+  -- (Q) HNDL dichotomy. Before Q-day a sends m3 with a classical PKESK (z1)
+  --     and m with a v4 certificate + ML-KEM (z4); the intruder records both.
+  ops z1 z2 z3 z4 z5 z6 z7 : -> Sys .
+  eq z1 = sendC(c0, a, b, m3, k3, e3, ECDHK-PubK(b)) .
+  red c-sendC(c0, a, b, e3, k3, ECDHK-PubK(b)) .                            -- true : G z1
+  red accLegacy(a,b,ECDHK-PubK(b)) \in sent(z1) and hmsgL(z1,a,b,m3,k3,e3,0) .  -- true
+  red k3 \in knl(z1) .                                                      -- false: secret before Q-day
+  -- keyC (P12) non-vacuous after Q-day: other principals' classical keys are broken
+  -- (a's X25519 and Ed25519, b's Ed25519) but b's X25519 key is intact
+  ops zc1 zc2 zc3 : -> Sys .
+  eq zc1 = intruBreakECDH(qdayArrive(z1), a) .
+  eq zc2 = intruBreakEdDSA(zc1, a) .
+  eq zc3 = intruBreakEdDSA(zc2, b) .
+  red c-intruBreakECDH(qdayArrive(z1), a) .                                 -- true : G zc
+  red c-intruBreakEdDSA(zc1, a) .                                           -- true : G zc
+  red c-intruBreakEdDSA(zc2, b) .                                           -- true : G zc
+  red hmsgL(zc3,a,b,m3,k3,e3,0) and not(b = intru) and not k3 \in leakscr(zc3) and not e3 \in leakscr(zc3) and not ECDHK-PriK(b) \in leakscr(zc3) and not (ECDHK-PriK(b) & e3) \in leakscr(zc3) .  -- true : keyC premise holds
+  red qday(zc3) and ECDHK-PriK(a) \in leakscr(zc3) and EdDSA-PriK(b) \in leakscr(zc3) .  -- true : after Q-day, other keys broken
+  red k3 \in knl(zc3) .                                                     -- false: conclusion
+  red keyC(zc3,a,b,m3,k3,e3,0) .                                            -- true : keyC non-vacuous
+  -- keyCpre (P13) non-vacuous before Q-day: b's ML-KEM and ML-DSA keys are broken (T2)
+  ops zp1 zp2 : -> Sys .
+  eq zp1 = intruBreakMLKEM(z1, b) .
+  eq zp2 = intruBreakMLDSA(zp1, b) .
+  red c-intruBreakMLKEM(z1, b) .                                            -- true : G zp
+  red c-intruBreakMLDSA(zp1, b) .                                           -- true : G zp
+  red not qday(zp2) and hmsgL(zp2,a,b,m3,k3,e3,0) and not(b = intru) and not k3 \in leakscr(zp2) and not e3 \in leakscr(zp2) and not (ECDHK-PriK(b) & e3) \in leakscr(zp2) .  -- true : keyCpre premise holds
+  red k3 \in knl(zp2) .                                                     -- false: conclusion
+  red keyCpre(zp2,a,b,m3,k3,e3,0) .                                         -- true : keyCpre non-vacuous
+  red keyCpre(z3,a,b,m3,k3,e3,0) .                                          -- true : vacuous after Q-day (premise not qday is false)
+  op dlc : -> DataL .
+  eq dlc = (ECDHK-PriK(b) & e3) || ecdhk-encapsC(ECDHK-PubK(b), e3) || ECDHK-PubK(b) .
+  ops z3a z3b : -> Sys .
+  eq z2 = intruBreakECDH(qdayArrive(z1), b) .
+  eq z3a = intruECDHKDecaps(z2, ECDHK-PriK(b), ecdhk-encapsC(ECDHK-PubK(b), e3)) .
+  eq z3b = intruPrimCrypto1(z3a, dlc) .
+  eq z3 = intruDecryptCrypto(z3b, kcombine(dlc), k3) .
+  red c-intruBreakECDH(qdayArrive(z1), b) .                                 -- true : G z2
+  red c-intruECDHKDecaps(z2, ECDHK-PriK(b), ecdhk-encapsC(ECDHK-PubK(b), e3)) .  -- true : G z3
+  red c-intruPrimCrypto1(z3a, dlc) .                                        -- true : G z3
+  red c-intruDecryptCrypto(z3b, kcombine(dlc), k3) .                        -- true : G z3
+  red k3 \in knl(z3) .                                                      -- true : harvested classical message decrypted after Q-day
+  red keyCQ(z3,a,b,m3,k3,e3,0) .                                            -- false: counterexample to classical secrecy under T7
+  eq z4 = send4(z1, a, b, m, k, e, ml, MLK-PubK(b), ECDHK-PubK(b)) .
+  red c-send4(z1, b, e, ml, k, MLK-PubK(b), ECDHK-PubK(b)) .               -- true : G z4
+  red accAt(a,b,MLK-PubK(b),ECDHK-PubK(b),false) \in sent(z4) .               -- true : v4 subkey accepted before Q-day
+  ops z5a z5b z5c z6a : -> Sys .
+  eq z5a = intruBreakECDH(qdayArrive(z4), b) .
+  eq z5b = intruBreakECDHEph(z5a, ect) .
+  eq z5c = intruBreakEdDSA(z5b, b) .
+  eq z5 = intruECDHKDecaps(z5c, ECDHK-PriK(b), ect) .
+  red c-intruBreakECDH(qdayArrive(z4), b) .                                 -- true : G z5
+  red c-intruBreakECDHEph(z5a, ect) .                                       -- true : G z5
+  red c-intruBreakEdDSA(z5b, b) .                                           -- true : G z5
+  red c-intruECDHKDecaps(z5c, ECDHK-PriK(b), ect) .                         -- true : G z5
+  red EdDSA-PriK(b) \in leakscr(z5) and (ECDHK-PriK(b) & e) \in knl(z5) .  -- true : X25519 and Ed25519 of b broken after Q-day
+  red k \in knl(z5) .                                                       -- false: v4 + ML-KEM message still secret
+  red keySe4pre(z5,a,b,m,k,ml,e,1,MLK-PubK(b),ECDHK-PubK(b)) .             -- true : premises hold, conclusion holds
+  red hmsgC(z5,a,b,m,k,ml,e,1,MLK-PubK(b),ECDHK-PubK(b)) and mlkOK(z5,b,ml) .  -- true : non-vacuous
+  red G4pre(z5,a,b,MLK-PubK(b),ECDHK-PubK(b)) .                             -- true
+  --     after Q-day the active intruder substitutes b's v4 subkey (A2 again):
+  --     accepted, but NOT as an early acceptance -> a sender that pins subkeys
+  --     accepted before Q-day is not affected
+  eq z6a = intruPrimCrypto2(z5, dlb) .
+  eq z6 = intruSign1(z6a, EdDSA-PriK(b), h(dlb)) .
+  eq z7 = send4(z6, a, b, m2, k2, e2, ml2, MLK-PubK(intru), ECDHK-PubK(intru)) .
+  red c-intruPrimCrypto2(z5, dlb) .                                         -- true : G z6
+  red c-intruSign1(z6a, EdDSA-PriK(b), h(dlb)) .                            -- true : G z6
+  red c-send4(z6, b, e2, ml2, k2, MLK-PubK(intru), ECDHK-PubK(intru)) .    -- true : G z7
+  red bind4(z6,b,MLK-PubK(intru),ECDHK-PubK(intru)) .                      -- false: bind4 counterexample in the Q trace
+  red accClassic(a,b,MLK-PubK(intru),ECDHK-PubK(intru)) \in sent(z7) .     -- true
+  red accAt(a,b,MLK-PubK(intru),ECDHK-PubK(intru),false) \in sent(z7) .      -- false
+  red G4q(z7,a,b,MLK-PubK(intru),ECDHK-PubK(intru)) .                       -- false
+
+  -- (D) downgrade by stripping: b has a PQ subkey, but the intruder delivers only
+  --     the classical part of b's certificate; a (no policy) uses it (z1 above),
+  --     a PQ-only sender a2 refuses
+  ops w1 : -> Sys .
+  eq w1 = sendC(c0, a2, b, m3, k3, e3, ECDHK-PubK(b)) .
+  red c-sendC(c0, a2, b, e3, k3, ECDHK-PubK(b)) .                           -- false: G w1 disabled by the PQ-only policy
+  red accLegacy(a2,b,ECDHK-PubK(b)) \in sent(w1) .                          -- false: refused by the policy
+  red pol(w1,a2,b,ECDHK-PubK(b)) and pol(z3,a2,b,ECDHK-PubK(b)) .           -- true
+  red pol(z3,a,b,ECDHK-PubK(b)) .                                           -- true : premise false for a (no policy)
+
+  -- (MX) one message to PQ recipient b and classical recipient c (weakest link)
+  ops c1 mx1 mx2 mx3 : -> Sys .
+  eq c1 = intruGetPubInfo(c0, c) .
+  eq mx1 = sendMix(c1, a, b, c, m4, k4, e4, ml4, MLK-PubK(b), ECDHK-PubK(b), e5, ECDHK-PubK(c)) .
+  red accComposite(a,b,MLK-PubK(b),ECDHK-PubK(b)) \in sent(mx1) and accLegacy(a,c,ECDHK-PubK(c)) \in sent(mx1) .  -- true
+  op dlm : -> DataL .
+  eq dlm = (ECDHK-PriK(c) & e5) || ecdhk-encapsC(ECDHK-PubK(c), e5) || ECDHK-PubK(c) .
+  ops mx2a mx3a : -> Sys .
+  eq mx2a = intruBreakECDH(qdayArrive(mx1), c) .
+  eq mx2 = intruECDHKDecaps(mx2a, ECDHK-PriK(c), ecdhk-encapsC(ECDHK-PubK(c), e5)) .
+  eq mx3a = intruPrimCrypto1(mx2, dlm) .
+  eq mx3 = intruDecryptCrypto(mx3a, kcombine(dlm), k4) .
+  red c-sendMix(c1, a, b, c, e4, ml4, k4, MLK-PubK(b), ECDHK-PubK(b), e5, ECDHK-PubK(c)) .  -- true : G mx1
+  red c-intruBreakECDH(qdayArrive(mx1), c) .                                -- true : G mx2
+  red c-intruECDHKDecaps(mx2a, ECDHK-PriK(c), ecdhk-encapsC(ECDHK-PubK(c), e5)) .  -- true : G mx2
+  red c-intruPrimCrypto1(mx2, dlm) .                                        -- true : G mx3
+  red c-intruDecryptCrypto(mx3a, kcombine(dlm), k4) .                       -- true : G mx3
+  red k4 \in knl(mx3) .                                                     -- true : the PQ recipient's message is read
+  red mlkOK(mx3,b,ml4) and ecdhOK(mx3,b,e4) .                               -- true : both of b's KEM components intact
+  red keyMixQ(mx3,a,b,c,m4,k4,ml4,e4,e5,0) .                                -- false: counterexample (weakest link)
+  red accLegacy(a2,c,ECDHK-PubK(c)) \in sent(sendMix(c1, a2, b, c, m4, k4, e4, ml4, MLK-PubK(b), ECDHK-PubK(b), e5, ECDHK-PubK(c))) .  -- false: PQ-only sender refuses
+
+  -- (MX-self) Sequoia behaviour: one message to EVERY valid encryption subkey of a single
+  --     recipient. A migration certificate of b carries a classical X25519 subkey (bindC) and
+  --     an ID-35 subkey, so sendMix with C = B yields a hybrid AND a classical PKESK to b.
+  --     After Q-day the classical PKESK alone reveals K, although b's ML-KEM side is intact.
+  op m6 : -> RawMsg .  op k6 : -> SessionKey .  ops e6 e7 : -> ECDHK-SecretK .  op ml6 : -> MLK-SecretK .
+  eq isLongTerm(e6) = false .  eq isLongTerm(e7) = false .  eq isLongTerm(ml6) = false .
+  eq (e6 = e7) = false .  eq (e7 = e6) = false .
+  eq (e6 = ECDHK-PriK(b)) = false .  eq (e7 = ECDHK-PriK(b)) = false .
+  eq (e6 = ECDHK-PriK(intru)) = false .  eq (e7 = ECDHK-PriK(intru)) = false .
+  eq (ml6 = MLK-PriK(b)) = false .  eq (ml6 = MLK-PriK(intru)) = false .
+  ops ms1 ms2a ms2 ms3a ms3 : -> Sys .
+  op dls : -> DataL .
+  eq dls = (ECDHK-PriK(b) & e7) || ecdhk-encapsC(ECDHK-PubK(b), e7) || ECDHK-PubK(b) .
+  eq ms1 = sendMix(c0, a, b, b, m6, k6, e6, ml6, MLK-PubK(b), ECDHK-PubK(b), e7, ECDHK-PubK(b)) .
+  eq ms2a = intruBreakECDH(qdayArrive(ms1), b) .
+  eq ms2 = intruECDHKDecaps(ms2a, ECDHK-PriK(b), ecdhk-encapsC(ECDHK-PubK(b), e7)) .
+  eq ms3a = intruPrimCrypto1(ms2, dls) .
+  eq ms3 = intruDecryptCrypto(ms3a, kcombine(dls), k6) .
+  red bindC(b,ECDHK-PubK(b)) \in knl(c0) .                                  -- true : b's classical subkey binding is public
+  red c-sendMix(c0, a, b, b, e6, ml6, k6, MLK-PubK(b), ECDHK-PubK(b), e7, ECDHK-PubK(b)) .  -- true : G ms1 (B2 = B)
+  red accComposite(a,b,MLK-PubK(b),ECDHK-PubK(b)) \in sent(ms1) and accLegacy(a,b,ECDHK-PubK(b)) \in sent(ms1) .  -- true : hybrid and classical PKESK to b
+  red k6 \in knl(ms1) .                                                     -- false: secret before Q-day
+  red c-intruBreakECDH(qdayArrive(ms1), b) .                                -- true : G ms2
+  red c-intruECDHKDecaps(ms2a, ECDHK-PriK(b), ecdhk-encapsC(ECDHK-PubK(b), e7)) .  -- true : G ms2
+  red c-intruPrimCrypto1(ms2, dls) .                                        -- true : G ms3
+  red c-intruDecryptCrypto(ms3a, kcombine(dls), k6) .                       -- true : G ms3
+  red k6 \in knl(ms3) .                                                     -- true : K derived from the classical PKESK
+  red mlkOK(ms3,b,ml6) and not k6 \in leakscr(ms3) .                        -- true : b's ML-KEM side intact
+  red (MLK-PriK(b) & ml6) \in knl(ms3) .                                    -- false: ML-KEM share never learned
+  red keyMixQ(ms3,a,b,b,m6,k6,ml6,e6,e7,0) .                                -- true : vacuous, keyMixQ requires ecdhOK for B (broken here)
+
+  -- (R4) per-sender pinning with a cut-off date D_A (P15, pinR4). a3 pins v4 subkeys.
+  op a3 : -> Prin .
+  eq (a3 = intru) = false .  eq (a3 = a) = false .  eq (a3 = b) = false .  eq (a3 = c) = false .  eq (a3 = a2) = false .
+  eq pin4(a3) = true .  eq pqOnly(a3) = false .
+  --   non-vacuity: a3 stores and uses b's genuine subkey before D_a3; D_a3 passes; then
+  --   Q-day and the forged binding of A2. a3 stores the forged subkey after D_a3 but refuses
+  --   to use it (a does not), and keeps using b's. a's own D_a has not passed.
+  ops pn0 pn1 pn2 pn3 pn3a pn3b pn3s pn4 : -> Sys .
+  eq pn0 = store4(c0, a3, b, MLK-PubK(b), ECDHK-PubK(b)) .
+  eq pn1 = send4(pn0, a3, b, m, k, e, ml, MLK-PubK(b), ECDHK-PubK(b)) .
+  eq pn2 = cutoff(pn1, a3) .
+  eq pn3a = intruBreakEdDSA(qdayArrive(pn2), b) .
+  eq pn3b = intruPrimCrypto2(pn3a, dlb) .
+  eq pn3 = intruSign1(pn3b, EdDSA-PriK(b), h(dlb)) .
+  eq pn3s = store4(pn3, a3, b, MLK-PubK(intru), ECDHK-PubK(intru)) .
+  eq pn4 = send4(pn3s, a3, b, m2, k2, e2, ml2, MLK-PubK(b), ECDHK-PubK(b)) .
+  red c-store4(c0, b, MLK-PubK(b), ECDHK-PubK(b)) .                         -- true : G pn0
+  red c-send4(pn0, b, e, ml, k, MLK-PubK(b), ECDHK-PubK(b)) and c-pin4(pn0, a3, b, MLK-PubK(b), ECDHK-PubK(b)) .  -- true : G pn1
+  red c-intruBreakEdDSA(qdayArrive(pn2), b) .                               -- true : G pn3
+  red c-intruPrimCrypto2(pn3a, dlb) .                                       -- true : G pn3
+  red c-intruSign1(pn3b, EdDSA-PriK(b), h(dlb)) .                           -- true : G pn3
+  red c-store4(pn3, b, MLK-PubK(intru), ECDHK-PubK(intru)) .               -- true : G pn3s (forged binding seen after Q-day)
+  red stored(a3,b,MLK-PubK(intru),ECDHK-PubK(intru),true) \in sent(pn3s) . -- true : forged subkey stored after D_a3
+  red c-send4(pn3s, b, e2, ml2, k2, MLK-PubK(intru), ECDHK-PubK(intru)) .  -- true : forged binding known after Q-day
+  red c-pin4(pn3s, a, b, MLK-PubK(intru), ECDHK-PubK(intru)) .             -- true : a (no pinning) would use the forged subkey
+  red c-pin4(pn3s, a3, b, MLK-PubK(intru), ECDHK-PubK(intru)) .            -- false: a3 refuses the forged subkey after D_a3
+  red c-send4(pn3s, b, e2, ml2, k2, MLK-PubK(b), ECDHK-PubK(b)) and c-pin4(pn3s, a3, b, MLK-PubK(b), ECDHK-PubK(b)) .  -- true : G pn4
+  red cut(pn4,a3) and qday(pn4) and not qBeforeCut(pn4,a3) .                -- true : D_a3 passed before Q-day
+  red cut(pn4,a) or not qBeforeCut(pn4,a) .                                 -- false: per sender, a's D_a has not passed and Q-day came first
+  red accP(a3,b,MLK-PubK(b),ECDHK-PubK(b),true) \in sent(pn4) .           -- true : subkey used after D_a3
+  red EdDSA-PriK(b) \in leakscr(pn4) .                                     -- true : b's binding key broken
+  red storeG(pn4,a3,b,MLK-PubK(b),ECDHK-PubK(b)) .                          -- true : premises hold, conclusion holds
+  red pinR4(pn4,a3,b,MLK-PubK(b),ECDHK-PubK(b),true) .                      -- true : premises hold, conclusion holds
+  red pin4(a3) and not qBeforeCut(pn4,a3) and accP(a3,b,MLK-PubK(b),ECDHK-PubK(b),true) \in sent(pn4) and
+      hmsgC(pn4,a3,b,m2,k2,ml2,e2,time(pn3s),MLK-PubK(b),ECDHK-PubK(b)) and not k2 \in leakscr(pn4) and
+      mlkOK(pn4,b,ml2) and not k2 \in knl(pn4) .   -- true : keySe4pin premises hold with EdDSA-PriK(b) broken, conclusion holds
+  --   tightness: if D_a3 comes after Q-day, a3 may store and pin the forged subkey (A2 again)
+  ops wq1 wq2 wq3 : -> Sys .
+  eq wq1 = store4(y1, a3, b, MLK-PubK(intru), ECDHK-PubK(intru)) .
+  eq wq2 = cutoff(wq1, a3) .
+  eq wq3 = send4(wq2, a3, b, m, k2, e2, ml2, MLK-PubK(intru), ECDHK-PubK(intru)) .
+  red c-store4(y1, b, MLK-PubK(intru), ECDHK-PubK(intru)) .                -- true : G wq1
+  red c-send4(wq2, b, e2, ml2, k2, MLK-PubK(intru), ECDHK-PubK(intru)) and c-pin4(wq2, a3, b, MLK-PubK(intru), ECDHK-PubK(intru)) .  -- true : G wq3
+  red qBeforeCut(wq3,a3) .                                                  -- true : Q-day came before D_a3
+  red accP(a3,b,MLK-PubK(intru),ECDHK-PubK(intru),true) \in sent(wq3) .   -- true : forged subkey used after D_a3
+  red genuine(b,MLK-PubK(intru),ECDHK-PubK(intru)) .                        -- false: the premise "D_a3 precedes Q-day" is needed
+close

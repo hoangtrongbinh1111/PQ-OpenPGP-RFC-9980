@@ -1,0 +1,27 @@
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/pq.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/invariants.cafe .
+
+-- lemmas, proved in their own files, trusted here as non-executable axioms
+mod LEM-locS {
+  pr(INV)
+  eq [loc :nonexec] : loc(S1:Sys,P1:Prin,P2:Prin,RM1:RawMsg,SK1:SessionKey,MLKSK1:MLK-SecretK,ECDHKSK1:ECDHK-SecretK,N1:Nat,KD1:KeyData,DL1:DataL) = true .
+  eq [kekH :nonexec] : kekH(S1:Sys,P1:Prin,P2:Prin,RM1:RawMsg,SK1:SessionKey,MLKSK1:MLK-SecretK,ECDHKSK1:ECDHK-SecretK,N1:Nat) = true .
+}
+
+:goal{
+  eq [locS :nonexec] : locS(S:Sys,A:Prin,B:Prin,M:RawMsg,K:SessionKey,ML:MLK-SecretK,E:ECDHK-SecretK,N:Nat,KD:KeyData,DL:DataL) = true .
+}
+:ind on (S:Sys)
+:apply(tc)
+
+	:def csb1 = :ctf {eq KD@KeyData = kcombine((MLK-PriK(B@Prin) & ML@MLK-SecretK) || (ECDHK-PriK(B@Prin) & E@ECDHK-SecretK) || ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(B@Prin)),E@ECDHK-SecretK) || ecdhk-keygen(ECDHK-PriK(B@Prin))) .}
+	:apply(csb1)
+
+	:imp [loc] by {S1:Sys <- S@Sys ; P1:Prin <- A@Prin ; P2:Prin <- B@Prin ; RM1:RawMsg <- M@RawMsg ; SK1:SessionKey <- K@SessionKey ; MLKSK1:MLK-SecretK <- ML@MLK-SecretK ; ECDHKSK1:ECDHK-SecretK <- E@ECDHK-SecretK ; N1:Nat <- N@Nat ; KD1:KeyData <- KD@KeyData ; DL1:DataL <- DL@DataL ;}
+	:imp [kekH] by {S1:Sys <- S@Sys ; P1:Prin <- A@Prin ; P2:Prin <- B@Prin ; RM1:RawMsg <- M@RawMsg ; SK1:SessionKey <- K@SessionKey ; MLKSK1:MLK-SecretK <- ML@MLK-SecretK ; ECDHKSK1:ECDHK-SecretK <- E@ECDHK-SecretK ; N1:Nat <- N@Nat ;}
+	:apply(rd)
+
+	:imp [loc] by {S1:Sys <- S@Sys ; P1:Prin <- A@Prin ; P2:Prin <- B@Prin ; RM1:RawMsg <- M@RawMsg ; SK1:SessionKey <- K@SessionKey ; MLKSK1:MLK-SecretK <- ML@MLK-SecretK ; ECDHKSK1:ECDHK-SecretK <- E@ECDHK-SecretK ; N1:Nat <- N@Nat ; KD1:KeyData <- KD@KeyData ; DL1:DataL <- DL@DataL ;}
+	:imp [kekH] by {S1:Sys <- S@Sys ; P1:Prin <- A@Prin ; P2:Prin <- B@Prin ; RM1:RawMsg <- M@RawMsg ; SK1:SessionKey <- K@SessionKey ; MLKSK1:MLK-SecretK <- ML@MLK-SecretK ; ECDHKSK1:ECDHK-SecretK <- E@ECDHK-SecretK ; N1:Nat <- N@Nat ;}
+	:apply(rd)
+

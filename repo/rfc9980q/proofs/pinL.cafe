@@ -1,0 +1,8 @@
+-- pinL: corollary of qbc and bindKEq at an arbitrary state s (no induction needed).
+open INV .
+  op s : -> Sys .
+  ops a b : -> Prin .
+  op pkm : -> MLK-PublicK .
+  op pke : -> ECDHK-PublicK .
+  red (qbc(s,a) and bindKEq(s,b,pkm,pke)) implies pinL(s,a,b,pkm,pke) .
+close

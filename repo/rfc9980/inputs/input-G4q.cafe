@@ -1,0 +1,7 @@
+ipsgopen INV .
+  inv bindKE(S:Sys,B:Prin,PKM:MLK-PublicK,PKE:ECDHK-PublicK) .
+  generate G4q(S:Sys,A:Prin,B:Prin,PKM:MLK-PublicK,PKE:ECDHK-PublicK)
+  induction on S:Sys .
+close
+set-output /home/fitmta/binhht/PQOpenPGP/repo/rfc9980/proofs/G4q.cafe .
+:save-proof .

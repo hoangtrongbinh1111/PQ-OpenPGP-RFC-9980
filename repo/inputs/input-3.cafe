@@ -1,0 +1,11 @@
+ipsgopen INV .
+  inv inv8(S:Sys,KD:KeyData,D:DataL,K:SessionKey) .
+  inv inv9(S:Sys,KD:KeyData,KD2:KeyData,D:DataL,D2:DataL) .
+  inv inv1(S:Sys,K:SessionKey) .
+  generate inv3(S:Sys,B:Prin,K:SessionKey,Mlk-Ci:MLK-Cipher,Ecdhk-Ci:ECDHK-Cipher)
+  induction on S:Sys .
+close
+set-output /Users/boninjp/thesis/pq/inv/inv-3.cafe .
+:save-proof .
+
+eof

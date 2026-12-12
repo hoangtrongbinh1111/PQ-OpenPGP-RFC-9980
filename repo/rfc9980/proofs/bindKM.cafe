@@ -1,0 +1,1707 @@
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op s : -> Sys .
+  red bindKM(init,b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = true .
+  eq (r6 \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(fkMsg(s,r1,r2,r3,r4,r5,r6),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = true .
+  eq (r6 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(fkMsg(s,r1,r2,r3,r4,r5,r6),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(fkMsg(s,r1,r2,r3,r4,r5,r6),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(fkMsg(s,r1,r2,r3,r4,r5,r6),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(fkMsg(s,r1,r2,r3,r4,r5,r6),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (ecdhk-keygen(ECDHK-PriK(r1)) \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruBreakECDH(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (ecdhk-keygen(ECDHK-PriK(r1)) \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruBreakECDH(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruBreakECDHEph(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruBreakECDHEph(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (eddsa-public(EdDSA-PriK(r1)) \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruBreakEdDSA(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (eddsa-public(EdDSA-PriK(r1)) \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruBreakEdDSA(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (mldsa-public(MLDSA-PriK(r1)) \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruBreakMLDSA(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (mldsa-public(MLDSA-PriK(r1)) \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruBreakMLDSA(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (mlk-keygen(MLK-PriK(r1)) \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruBreakMLKEM(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (mlk-keygen(MLK-PriK(r1)) \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruBreakMLKEM(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruBreakMLKEMEph(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruBreakMLKEMEph(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruCalcECDHKEMInfo(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruCalcECDHKEMInfo(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruCalcECDHKEMInfo(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruCalcMLKEMInfo(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruCalcMLKEMInfo(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruCalcMLKEMInfo(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (mlk-decaps(r2,r1) \in leakscr(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruComMLKDecaps(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (mlk-decaps(r2,r1) \in leakscr(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruComMLKDecaps(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (MLK-PriK(r1) \in' leakscr(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruComMLKKeyLt(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (MLK-PriK(r1) \in' leakscr(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruComMLKKeyLt(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> SessionKey .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruComSessionKey(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> SessionKey .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruComSessionKey(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq b = intru .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruDecryptCrypto(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (MLDSA-PriK(b) \in leakscr(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruDecryptCrypto(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (MLDSA-PriK(b) \in leakscr(s)) = false .
+  eq ecdhk-getSecret(pke) = ECDHK-PriK(b) .
+  eq mlk-getSecret(pkm) = MLK-PriK(b) .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruDecryptCrypto(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (MLDSA-PriK(b) \in leakscr(s)) = false .
+  eq ecdhk-getSecret(pke) = ECDHK-PriK(b) .
+  eq (mlk-getSecret(pkm) = MLK-PriK(b)) = false .
+  eq (MLDSA-Sign(MLDSA-PriK(b),h((b || pkm || pke))) \in r2) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(b),h((b || pkm || pke))) \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruDecryptCrypto(s,r1,r2),b,pkm,pke) .
+close
+
+--> true, use bindCM as a lemma
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (MLDSA-PriK(b) \in leakscr(s)) = false .
+  eq ecdhk-getSecret(pke) = ECDHK-PriK(b) .
+  eq (mlk-getSecret(pkm) = MLK-PriK(b)) = false .
+  eq (MLDSA-Sign(MLDSA-PriK(b),h((b || pkm || pke))) \in r2) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(b),h((b || pkm || pke))) \in knl(s)) = false .
+  red bindCM(s,b,pkm,pke,r1,r2) implies (bindKM(s,b,pkm,pke) implies bindKM(intruDecryptCrypto(s,r1,r2),b,pkm,pke)) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (MLDSA-PriK(b) \in leakscr(s)) = false .
+  eq ecdhk-getSecret(pke) = ECDHK-PriK(b) .
+  eq (mlk-getSecret(pkm) = MLK-PriK(b)) = false .
+  eq (MLDSA-Sign(MLDSA-PriK(b),h((b || pkm || pke))) \in r2) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruDecryptCrypto(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (MLDSA-PriK(b) \in leakscr(s)) = false .
+  eq (ecdhk-getSecret(pke) = ECDHK-PriK(b)) = false .
+  eq (MLDSA-Sign(MLDSA-PriK(b),h((b || pkm || pke))) \in r2) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(b),h((b || pkm || pke))) \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruDecryptCrypto(s,r1,r2),b,pkm,pke) .
+close
+
+--> true, use bindCM as a lemma
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (MLDSA-PriK(b) \in leakscr(s)) = false .
+  eq (ecdhk-getSecret(pke) = ECDHK-PriK(b)) = false .
+  eq (MLDSA-Sign(MLDSA-PriK(b),h((b || pkm || pke))) \in r2) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(b),h((b || pkm || pke))) \in knl(s)) = false .
+  red bindCM(s,b,pkm,pke,r1,r2) implies (bindKM(s,b,pkm,pke) implies bindKM(intruDecryptCrypto(s,r1,r2),b,pkm,pke)) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (MLDSA-PriK(b) \in leakscr(s)) = false .
+  eq (ecdhk-getSecret(pke) = ECDHK-PriK(b)) = false .
+  eq (MLDSA-Sign(MLDSA-PriK(b),h((b || pkm || pke))) \in r2) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruDecryptCrypto(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruDecryptCrypto(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruDecryptCrypto(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruECDHKDecaps(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruECDHKDecaps(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruECDHKDecaps(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq b = r1 .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruGetPubInfo(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (b = r1) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruGetPubInfo(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruLeakECDHEph(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruLeakECDHEph(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq (r2 \in usecret(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruLeakECDHSS(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq (r2 \in usecret(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruLeakECDHSS(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruLeakMLKEph(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruLeakMLKEph(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq (r2 \in usecret(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruLeakMLKSS(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq (r2 \in usecret(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruLeakMLKSS(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruMLKDecaps(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruMLKDecaps(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruMLKDecaps(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruMLKDecaps2(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruMLKDecaps2(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruMLKDecaps2(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruMLKDecaps3(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruMLKDecaps3(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruMLKDecaps3(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruPrimCrypto1(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruPrimCrypto1(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruPrimCrypto2(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruPrimCrypto2(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruRandECDHKEMSecret(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = false .
+  eq (r1 \in usecret(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruRandECDHKEMSecret(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = false .
+  eq (r1 \in usecret(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruRandECDHKEMSecret(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruRandMLKEMSecret(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = false .
+  eq (r1 \in usecret(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruRandMLKEMSecret(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = false .
+  eq (r1 \in usecret(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruRandMLKEMSecret(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> RawMsg .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruRandMessage(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> RawMsg .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruRandMessage(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> SessionKey .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruRandSessionKey(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> SessionKey .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruRandSessionKey(s,r1),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> EdDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruSign1(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> EdDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruSign1(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> EdDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruSign1(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq b = intru .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruSign2(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq r1 = MLDSA-PriK(b) .
+  eq (MLDSA-PriK(b) \in knl(s)) = true .
+  eq r2 = h((b || pkm || pke)) .
+  eq (h((b || pkm || pke)) \in knl(s)) = true .
+  eq (MLDSA-PriK(b) \in leakscr(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruSign2(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq r1 = MLDSA-PriK(b) .
+  eq (MLDSA-PriK(b) \in knl(s)) = true .
+  eq r2 = h((b || pkm || pke)) .
+  eq (h((b || pkm || pke)) \in knl(s)) = true .
+  eq (MLDSA-PriK(b) \in leakscr(s)) = false .
+  eq ecdhk-getSecret(pke) = ECDHK-PriK(b) .
+  eq mlk-getSecret(pkm) = MLK-PriK(b) .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruSign2(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq r1 = MLDSA-PriK(b) .
+  eq (MLDSA-PriK(b) \in knl(s)) = true .
+  eq r2 = h((b || pkm || pke)) .
+  eq (h((b || pkm || pke)) \in knl(s)) = true .
+  eq (MLDSA-PriK(b) \in leakscr(s)) = false .
+  eq ecdhk-getSecret(pke) = ECDHK-PriK(b) .
+  eq (mlk-getSecret(pkm) = MLK-PriK(b)) = false .
+  eq (MLDSA-Sign(MLDSA-PriK(b),h((b || pkm || pke))) \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruSign2(s,r1,r2),b,pkm,pke) .
+close
+
+--> true, use mkM as a lemma
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq r1 = MLDSA-PriK(b) .
+  eq (MLDSA-PriK(b) \in knl(s)) = true .
+  eq r2 = h((b || pkm || pke)) .
+  eq (h((b || pkm || pke)) \in knl(s)) = true .
+  eq (MLDSA-PriK(b) \in leakscr(s)) = false .
+  eq ecdhk-getSecret(pke) = ECDHK-PriK(b) .
+  eq (mlk-getSecret(pkm) = MLK-PriK(b)) = false .
+  eq (MLDSA-Sign(MLDSA-PriK(b),h((b || pkm || pke))) \in knl(s)) = false .
+  red mkM(s,b) implies (bindKM(s,b,pkm,pke) implies bindKM(intruSign2(s,r1,r2),b,pkm,pke)) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq r1 = MLDSA-PriK(b) .
+  eq (MLDSA-PriK(b) \in knl(s)) = true .
+  eq r2 = h((b || pkm || pke)) .
+  eq (h((b || pkm || pke)) \in knl(s)) = true .
+  eq (MLDSA-PriK(b) \in leakscr(s)) = false .
+  eq (ecdhk-getSecret(pke) = ECDHK-PriK(b)) = false .
+  eq (MLDSA-Sign(MLDSA-PriK(b),h((b || pkm || pke))) \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruSign2(s,r1,r2),b,pkm,pke) .
+close
+
+--> true, use mkM as a lemma
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq r1 = MLDSA-PriK(b) .
+  eq (MLDSA-PriK(b) \in knl(s)) = true .
+  eq r2 = h((b || pkm || pke)) .
+  eq (h((b || pkm || pke)) \in knl(s)) = true .
+  eq (MLDSA-PriK(b) \in leakscr(s)) = false .
+  eq (ecdhk-getSecret(pke) = ECDHK-PriK(b)) = false .
+  eq (MLDSA-Sign(MLDSA-PriK(b),h((b || pkm || pke))) \in knl(s)) = false .
+  red mkM(s,b) implies (bindKM(s,b,pkm,pke) implies bindKM(intruSign2(s,r1,r2),b,pkm,pke)) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq r1 = MLDSA-PriK(b) .
+  eq (MLDSA-PriK(b) \in knl(s)) = true .
+  eq r2 = h((b || pkm || pke)) .
+  eq (h((b || pkm || pke)) \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruSign2(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq r1 = MLDSA-PriK(b) .
+  eq (MLDSA-PriK(b) \in knl(s)) = true .
+  eq (r2 = h((b || pkm || pke))) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruSign2(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq r1 = MLDSA-PriK(b) .
+  eq (MLDSA-PriK(b) \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruSign2(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (r1 = MLDSA-PriK(b)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruSign2(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruSign2(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruSign2(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruSymCrypto1(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruSymCrypto1(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(intruSymCrypto1(s,r1,r2),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  red bindKM(s,b,pkm,pke) implies bindKM(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),b,pkm,pke) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op pke : -> ECDHK-PublicK .
+  op pkm : -> MLK-PublicK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = false .
+  red bindKM(s,b,pkm,pke) implies bindKM(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),b,pkm,pke) .
+close
+
+--> Time taken is 5837ms

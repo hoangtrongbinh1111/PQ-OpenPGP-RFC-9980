@@ -1,0 +1,10 @@
+ipsgopen INV .
+  inv sssE(S:Sys,B:Prin,E:ECDHK-SecretK) .
+  inv ee(S:Sys,A:Prin,B:Prin,M:RawMsg,K:SessionKey,ML:MLK-SecretK,E:ECDHK-SecretK,N:Nat) .
+  inv lpE(S:Sys,B:Prin) .
+  inv cSSE(S:Sys,KD:KeyData,DL:DataL,SSE:ECDHK-ShareS) .
+  generate sssEH(S:Sys,A:Prin,B:Prin,M:RawMsg,K:SessionKey,ML:MLK-SecretK,E:ECDHK-SecretK,N:Nat)
+  induction on S:Sys .
+close
+set-output /home/fitmta/binhht/PQOpenPGP/repo/rfc9980q/proofs/sssEH.cafe .
+:save-proof .

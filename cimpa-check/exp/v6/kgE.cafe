@@ -1,0 +1,10 @@
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/pq.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/invariants.cafe .
+
+-- auxiliary state-free lemma, no other lemma used
+:goal{
+  eq [kgE :nonexec] : kgE(PK:ECDHK-PublicK,SK:ECDHK-SecretK) = true .
+}
+:ind on (PK:ECDHK-PublicK)
+:apply(tc)
+:apply(rd)

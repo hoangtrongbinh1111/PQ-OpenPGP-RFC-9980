@@ -1,0 +1,31 @@
+-- locSE: corollary of loc and kekEH at an arbitrary state s (no induction needed,
+-- since loc and kekEH are invariants). Exhaustive split on whether kd is the KEK
+-- of the honest message.
+open INV .
+  op s : -> Sys .
+  ops a b : -> Prin .
+  op m : -> RawMsg .
+  op k : -> SessionKey .
+  op ml : -> MLK-SecretK .
+  op e : -> ECDHK-SecretK .
+  op n : -> Nat .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  -- case 1: kd is the KEK of the honest message
+  eq kd = kcombine((MLK-PriK(b) & ml) || (ECDHK-PriK(b) & e) || ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(b)),e) || ecdhk-keygen(ECDHK-PriK(b))) .
+  red (loc(s,a,b,m,k,ml,e,n,kd,dl) and kekEH(s,a,b,m,k,ml,e,n)) implies locSE(s,a,b,m,k,ml,e,n,kd,dl) .
+close
+open INV .
+  op s : -> Sys .
+  ops a b : -> Prin .
+  op m : -> RawMsg .
+  op k : -> SessionKey .
+  op ml : -> MLK-SecretK .
+  op e : -> ECDHK-SecretK .
+  op n : -> Nat .
+  op dl : -> DataL .
+  op kd : -> KeyData .
+  -- case 2: kd is not the KEK of the honest message
+  eq (kd = kcombine((MLK-PriK(b) & ml) || (ECDHK-PriK(b) & e) || ecdhk-encapsC(ecdhk-keygen(ECDHK-PriK(b)),e) || ecdhk-keygen(ECDHK-PriK(b)))) = false .
+  red (loc(s,a,b,m,k,ml,e,n,kd,dl) and kekEH(s,a,b,m,k,ml,e,n)) implies locSE(s,a,b,m,k,ml,e,n,kd,dl) .
+close

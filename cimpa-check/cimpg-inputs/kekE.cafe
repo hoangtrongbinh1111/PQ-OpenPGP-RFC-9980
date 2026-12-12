@@ -1,0 +1,12 @@
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/pq.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/invariants.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/annotated/kekE.cafe .
+
+set-cores 4 .
+
+:proven(cKEK(S:Sys,KD:KeyData,DL:DataL,KE:KeyEncKey))
+:proven(sssE(S:Sys,B:Prin,E:ECDHK-SecretK))
+:infer-proof kekE .
+
+set-output /home/fitmta/binhht/PQOpenPGP/cimpa-check/generated/kekE.cafe .
+:save-proof .

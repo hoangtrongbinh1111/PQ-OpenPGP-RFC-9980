@@ -1,0 +1,1954 @@
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op s : -> Sys .
+  red sss(init,b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = true .
+  eq (r6 \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(fkMsg(s,r1,r2,r3,r4,r5,r6),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = true .
+  eq (r6 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(fkMsg(s,r1,r2,r3,r4,r5,r6),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = true .
+  eq (r5 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(fkMsg(s,r1,r2,r3,r4,r5,r6),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = true .
+  eq (r4 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(fkMsg(s,r1,r2,r3,r4,r5,r6),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> ECDHK-Cipher .
+  op r4 : -> MLK-Cipher .
+  op r5 : -> Data .
+  op r6 : -> Data .
+  op s : -> Sys .
+  eq (r3 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(fkMsg(s,r1,r2,r3,r4,r5,r6),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (ecdhk-keygen(ECDHK-PriK(r1)) \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(intruBreakECDH(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (ecdhk-keygen(ECDHK-PriK(r1)) \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruBreakECDH(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(intruBreakECDHEph(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruBreakECDHEph(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (eddsa-public(EdDSA-PriK(r1)) \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(intruBreakEdDSA(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (eddsa-public(EdDSA-PriK(r1)) \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruBreakEdDSA(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (mldsa-public(MLDSA-PriK(r1)) \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(intruBreakMLDSA(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (mldsa-public(MLDSA-PriK(r1)) \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruBreakMLDSA(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (mlk-keygen(MLK-PriK(r1)) \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(intruBreakMLKEM(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (mlk-keygen(MLK-PriK(r1)) \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruBreakMLKEM(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(intruBreakMLKEMEph(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruBreakMLKEMEph(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(intruCalcECDHKEMInfo(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruCalcECDHKEMInfo(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruCalcECDHKEMInfo(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq ml = r1 .
+  red sss(s,b,ml) implies sss(intruCalcMLKEMInfo(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (ml = r1) = false .
+  red sss(s,b,ml) implies sss(intruCalcMLKEMInfo(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruCalcMLKEMInfo(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-PublicK .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruCalcMLKEMInfo(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (mlk-decaps(r2,r1) \in leakscr(s)) = true .
+  red sss(s,b,ml) implies sss(intruComMLKDecaps(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (mlk-decaps(r2,r1) \in leakscr(s)) = false .
+  red sss(s,b,ml) implies sss(intruComMLKDecaps(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (MLK-PriK(r1) \in' leakscr(s)) = true .
+  red sss(s,b,ml) implies sss(intruComMLKKeyLt(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  eq (MLK-PriK(r1) \in' leakscr(s)) = false .
+  red sss(s,b,ml) implies sss(intruComMLKKeyLt(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> SessionKey .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = true .
+  red sss(s,b,ml) implies sss(intruComSessionKey(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> SessionKey .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = false .
+  red sss(s,b,ml) implies sss(intruComSessionKey(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq b = intru .
+  red sss(s,b,ml) implies sss(intruDecryptCrypto(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in r2) = true .
+  red sss(s,b,ml) implies sss(intruDecryptCrypto(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in r2) = false .
+  eq (ml \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(intruDecryptCrypto(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in r2) = false .
+  eq (ml \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in r2) = true .
+  eq (MLK-PriK(b) \in leakscr(s)) = true .
+  red sss(s,b,ml) implies sss(intruDecryptCrypto(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in r2) = false .
+  eq (ml \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in r2) = true .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(intruDecryptCrypto(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in r2) = false .
+  eq (ml \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in r2) = true .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = true .
+  red sss(s,b,ml) implies sss(intruDecryptCrypto(s,r1,r2),b,ml) .
+close
+
+--> true, use cSS as a lemma
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in r2) = false .
+  eq (ml \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in r2) = true .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  red cSS(s,r1,r2,(MLK-PriK(b) & ml)) implies (sss(s,b,ml) implies sss(intruDecryptCrypto(s,r1,r2),b,ml)) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in r2) = false .
+  eq (ml \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in r2) = false .
+  red sss(s,b,ml) implies sss(intruDecryptCrypto(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (senc(r1,r2) \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruDecryptCrypto(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruDecryptCrypto(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(intruECDHKDecaps(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruECDHKDecaps(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> ECDHK-SecretK .
+  op r2 : -> ECDHK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruECDHKDecaps(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op s : -> Sys .
+  red sss(s,b,ml) implies sss(intruGetPubInfo(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = true .
+  red sss(s,b,ml) implies sss(intruLeakECDHEph(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = false .
+  red sss(s,b,ml) implies sss(intruLeakECDHEph(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq (r2 \in usecret(s)) = true .
+  red sss(s,b,ml) implies sss(intruLeakECDHSS(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq (r2 \in usecret(s)) = false .
+  red sss(s,b,ml) implies sss(intruLeakECDHSS(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = true .
+  red sss(s,b,ml) implies sss(intruLeakMLKEph(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = false .
+  red sss(s,b,ml) implies sss(intruLeakMLKEph(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq (r2 \in usecret(s)) = true .
+  red sss(s,b,ml) implies sss(intruLeakMLKSS(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq (r2 \in usecret(s)) = false .
+  red sss(s,b,ml) implies sss(intruLeakMLKSS(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq b = intru .
+  red sss(s,b,ml) implies sss(intruMLKDecaps(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(intruMLKDecaps(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = true .
+  red sss(s,b,ml) implies sss(intruMLKDecaps(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(intruMLKDecaps(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = true .
+  red sss(s,b,ml) implies sss(intruMLKDecaps(s,r1,r2),b,ml) .
+close
+
+--> true, use lp as a lemma
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq r1 = MLK-PriK(b) .
+  eq (MLK-PriK(b) \in knl(s)) = true .
+  eq mlk-getSecret(r2) = ml .
+  eq mlk-decaps(r2,MLK-PriK(b)) = (MLK-PriK(b) & ml) .
+  red lp(s,b) implies (sss(s,b,ml) implies sss(intruMLKDecaps(s,r1,r2),b,ml)) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq r1 = MLK-PriK(b) .
+  eq (MLK-PriK(b) \in knl(s)) = true .
+  eq mlk-getSecret(r2) = ml .
+  eq (mlk-decaps(r2,MLK-PriK(b)) = (MLK-PriK(b) & ml)) = false .
+  red sss(s,b,ml) implies sss(intruMLKDecaps(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq r1 = MLK-PriK(b) .
+  eq (MLK-PriK(b) \in knl(s)) = true .
+  eq (mlk-getSecret(r2) = ml) = false .
+  red sss(s,b,ml) implies sss(intruMLKDecaps(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq r1 = MLK-PriK(b) .
+  eq (MLK-PriK(b) \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruMLKDecaps(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq (r1 = MLK-PriK(b)) = false .
+  red sss(s,b,ml) implies sss(intruMLKDecaps(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruMLKDecaps(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-SecretK .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruMLKDecaps(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq b = intru .
+  red sss(s,b,ml) implies sss(intruMLKDecaps2(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(intruMLKDecaps2(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = true .
+  red sss(s,b,ml) implies sss(intruMLKDecaps2(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(intruMLKDecaps2(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = true .
+  red sss(s,b,ml) implies sss(intruMLKDecaps2(s,r1,r2),b,ml) .
+close
+
+--> true, use lt as a lemma
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq MLK-PriK(r1) = MLK-PriK(b) .
+  eq mlk-getSecret(r2) = ml .
+  eq mlk-decaps(r2,MLK-PriK(b)) = (MLK-PriK(b) & ml) .
+  red lt(s,r1) implies (sss(s,b,ml) implies sss(intruMLKDecaps2(s,r1,r2),b,ml)) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq MLK-PriK(r1) = MLK-PriK(b) .
+  eq mlk-getSecret(r2) = ml .
+  eq (mlk-decaps(r2,MLK-PriK(b)) = (MLK-PriK(b) & ml)) = false .
+  red sss(s,b,ml) implies sss(intruMLKDecaps2(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq MLK-PriK(r1) = MLK-PriK(b) .
+  eq (mlk-getSecret(r2) = ml) = false .
+  red sss(s,b,ml) implies sss(intruMLKDecaps2(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq (MLK-PriK(r1) = MLK-PriK(b)) = false .
+  red sss(s,b,ml) implies sss(intruMLKDecaps2(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruMLKDecaps2(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-PriKeyTime .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruMLKDecaps2(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq b = intru .
+  red sss(s,b,ml) implies sss(intruMLKDecaps3(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(intruMLKDecaps3(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = true .
+  red sss(s,b,ml) implies sss(intruMLKDecaps3(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(intruMLKDecaps3(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = true .
+  red sss(s,b,ml) implies sss(intruMLKDecaps3(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq b = r1 .
+  eq r1 = intru .
+  eq (MLK-PriK(intru) \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(intruMLKDecaps3(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq b = r1 .
+  eq r1 = intru .
+  eq (MLK-PriK(intru) \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruMLKDecaps3(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq b = r1 .
+  eq (r1 = intru) = false .
+  eq (MLK-PriK(r1) \in leakscr(s)) = true .
+  red sss(s,b,ml) implies sss(intruMLKDecaps3(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq b = r1 .
+  eq (r1 = intru) = false .
+  eq (MLK-PriK(r1) \in leakscr(s)) = false .
+  eq ((MLK-PriK(r1) & ml) \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(intruMLKDecaps3(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq b = r1 .
+  eq (r1 = intru) = false .
+  eq (MLK-PriK(r1) \in leakscr(s)) = false .
+  eq ((MLK-PriK(r1) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(r1) & ml) \in leakscr(s)) = true .
+  red sss(s,b,ml) implies sss(intruMLKDecaps3(s,r1,r2),b,ml) .
+close
+
+--> true, use lp as a lemma
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq b = r1 .
+  eq (r1 = intru) = false .
+  eq (MLK-PriK(r1) \in leakscr(s)) = false .
+  eq ((MLK-PriK(r1) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(r1) & ml) \in leakscr(s)) = false .
+  eq mlk-getSecret(r2) = ml .
+  eq mlk-decaps(r2,MLK-PriK(r1)) = (MLK-PriK(r1) & ml) .
+  red lp(s,r1) implies (sss(s,b,ml) implies sss(intruMLKDecaps3(s,r1,r2),b,ml)) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq b = r1 .
+  eq (r1 = intru) = false .
+  eq (MLK-PriK(r1) \in leakscr(s)) = false .
+  eq ((MLK-PriK(r1) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(r1) & ml) \in leakscr(s)) = false .
+  eq mlk-getSecret(r2) = ml .
+  eq (mlk-decaps(r2,MLK-PriK(r1)) = (MLK-PriK(r1) & ml)) = false .
+  red sss(s,b,ml) implies sss(intruMLKDecaps3(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq b = r1 .
+  eq (r1 = intru) = false .
+  eq (MLK-PriK(r1) \in leakscr(s)) = false .
+  eq ((MLK-PriK(r1) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(r1) & ml) \in leakscr(s)) = false .
+  eq (mlk-getSecret(r2) = ml) = false .
+  red sss(s,b,ml) implies sss(intruMLKDecaps3(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = true .
+  eq (b = intru) = false .
+  eq (ml \in knl(s)) = false .
+  eq (MLK-PriK(b) \in leakscr(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in knl(s)) = false .
+  eq ((MLK-PriK(b) & ml) \in leakscr(s)) = false .
+  eq (b = r1) = false .
+  red sss(s,b,ml) implies sss(intruMLKDecaps3(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = true .
+  eq (MLK-PriK(r1) \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruMLKDecaps3(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> MLK-Cipher .
+  op s : -> Sys .
+  eq (r2 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruMLKDecaps3(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(intruPrimCrypto1(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruPrimCrypto1(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(intruPrimCrypto2(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruPrimCrypto2(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = true .
+  red sss(s,b,ml) implies sss(intruRandECDHKEMSecret(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = false .
+  eq (r1 \in usecret(s)) = true .
+  red sss(s,b,ml) implies sss(intruRandECDHKEMSecret(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> ECDHK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = false .
+  eq (r1 \in usecret(s)) = false .
+  red sss(s,b,ml) implies sss(intruRandECDHKEMSecret(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = true .
+  red sss(s,b,ml) implies sss(intruRandMLKEMSecret(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = false .
+  eq (r1 \in usecret(s)) = true .
+  red sss(s,b,ml) implies sss(intruRandMLKEMSecret(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLK-SecretK .
+  op s : -> Sys .
+  eq isLongTerm(r1) = false .
+  eq (r1 \in usecret(s)) = false .
+  red sss(s,b,ml) implies sss(intruRandMLKEMSecret(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> RawMsg .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(intruRandMessage(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> RawMsg .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruRandMessage(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> SessionKey .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = true .
+  red sss(s,b,ml) implies sss(intruRandSessionKey(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> SessionKey .
+  op s : -> Sys .
+  eq (r1 \in usecret(s)) = false .
+  red sss(s,b,ml) implies sss(intruRandSessionKey(s,r1),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> EdDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(intruSign1(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> EdDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruSign1(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> EdDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruSign1(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(intruSign2(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruSign2(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> MLDSA-PrivateK .
+  op r2 : -> Data .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruSign2(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(intruSymCrypto1(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = true .
+  eq (r2 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruSymCrypto1(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> KeyData .
+  op r2 : -> DataL .
+  op s : -> Sys .
+  eq (r1 \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(intruSymCrypto1(s,r1,r2),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = true .
+  red sss(s,b,ml) implies sss(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = true .
+  red sss(s,b,ml) implies sss(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = true .
+  red sss(s,b,ml) implies sss(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = true .
+  red sss(s,b,ml) implies sss(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = true .
+  red sss(s,b,ml) implies sss(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(send4(s,r1,r2,r3,r4,r5,r6,r7,r8),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = true .
+  red sss(s,b,ml) implies sss(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = true .
+  red sss(s,b,ml) implies sss(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = true .
+  red sss(s,b,ml) implies sss(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = true .
+  red sss(s,b,ml) implies sss(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = true .
+  red sss(s,b,ml) implies sss(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  red sss(s,b,ml) implies sss(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = true .
+  eq (MLDSA-Sign(MLDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),b,ml) .
+close
+
+--> true
+open INV .
+  op b : -> Prin .
+  op ml : -> MLK-SecretK .
+  op r1 : -> Prin .
+  op r2 : -> Prin .
+  op r3 : -> RawMsg .
+  op r4 : -> SessionKey .
+  op r5 : -> ECDHK-SecretK .
+  op r6 : -> MLK-SecretK .
+  op r7 : -> MLK-PublicK .
+  op r8 : -> ECDHK-PublicK .
+  op s : -> Sys .
+  eq isLongTerm(r5) = false .
+  eq isLongTerm(r6) = false .
+  eq (r4 \in usecret(s)) = false .
+  eq (r5 \in knl(s)) = false .
+  eq (r5 \in usecret(s)) = false .
+  eq (r6 \in knl(s)) = false .
+  eq (r6 \in usecret(s)) = false .
+  eq (EdDSA-Sign(EdDSA-PriK(r2),h((r2 || r7 || r8))) \in knl(s)) = false .
+  red sss(s,b,ml) implies sss(send6(s,r1,r2,r3,r4,r5,r6,r7,r8),b,ml) .
+close
+
+--> Time taken is 9313ms

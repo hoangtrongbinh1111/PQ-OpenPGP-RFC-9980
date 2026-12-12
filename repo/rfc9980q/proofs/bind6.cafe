@@ -1,0 +1,9 @@
+-- bind6: composite (v6) subkey binding. Not inductive: follows at every
+-- reachable state from bindKE (EdDSA component) and bindKM (ML-DSA component).
+open INV .
+  op s : -> Sys .
+  op b : -> Prin .
+  op pkm : -> MLK-PublicK .
+  op pke : -> ECDHK-PublicK .
+  red (bindKE(s,b,pkm,pke) and bindKM(s,b,pkm,pke)) implies bind6(s,b,pkm,pke) .
+close

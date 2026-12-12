@@ -1,0 +1,13 @@
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/pq.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/invariants.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/annotated/sss.cafe .
+
+set-cores 1 .
+
+:proven(cSS(S:Sys,KD:KeyData,DL:DataL,SS:MLK-ShareS))
+:proven(lp(S:Sys,B:Prin))
+:proven(lt(S:Sys,LT:MLK-PriKeyTime))
+:infer-proof sss .
+
+set-output /home/fitmta/binhht/PQOpenPGP/cimpa-check/generated/sss.cafe .
+:save-proof .

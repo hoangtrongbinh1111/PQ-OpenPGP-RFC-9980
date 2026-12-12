@@ -1,0 +1,7 @@
+ipsgopen INV .
+  inv cML(S:Sys,KD:KeyData,DL:DataL,ML:MLK-SecretK) .
+  generate lp(S:Sys,B:Prin)
+  induction on S:Sys .
+close
+set-output /home/fitmta/binhht/PQOpenPGP/repo/rfc9980/proofs/lp.cafe .
+:save-proof .

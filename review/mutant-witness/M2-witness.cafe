@@ -1,0 +1,46 @@
+-- Witness trace for mutant M2-noECDHss (KEK omits the X25519 shared secret).
+-- Run:  review/run-ipsg.sh repo/mutants/M2-noECDHss review/mutant-witness/M2-witness.cafe
+-- Targeted main property: keySeE (P2, secrecy from the X25519 side alone).
+-- Before Q-day, a cryptanalytic ML-KEM failure (T2) gives b's ML-KEM key; the mutant KEK
+-- contains only the ML-KEM share and public X25519 data. X25519 stays intact.
+open INV .
+  ops a b : -> Prin .
+  ops m m2 : -> RawMsg .
+  ops k k2 : -> SessionKey .
+  ops e e2 : -> ECDHK-SecretK .
+  ops ml ml2 : -> MLK-SecretK .
+  eq (a = intru) = false .  eq (b = intru) = false .  eq (a = b) = false .
+  eq (k = k2) = false .  eq (e = e2) = false .  eq (ml = ml2) = false .  eq (m = m2) = false .
+  eq isLongTerm(e) = false .  eq isLongTerm(ml) = false .
+  eq isLongTerm(e2) = false .  eq isLongTerm(ml2) = false .
+  eq pqOnly(a) = false .
+  eq (ml = MLK-PriK(b)) = false .  eq (ml = MLK-PriK(intru)) = false .
+  eq (e = ECDHK-PriK(b)) = false .  eq (e = ECDHK-PriK(intru)) = false .
+  eq (ml2 = MLK-PriK(b)) = false .  eq (ml2 = MLK-PriK(intru)) = false .
+  eq (e2 = ECDHK-PriK(b)) = false .  eq (e2 = ECDHK-PriK(intru)) = false .
+  op ect : -> ECDHK-Cipher .  eq ect = ecdhk-encapsC(ECDHK-PubK(b), e) .
+  op mct : -> MLK-Cipher .    eq mct = mlk-encapsC(MLK-PubK(b), ml) .
+  -- b publishes its certificate; a accepts the v6 certificate and sends m to b
+  ops c0 s1 : -> Sys .
+  eq c0 = intruGetPubInfo(intruGetPubInfo(init, b), a) .
+  eq s1 = send6(c0, a, b, m, k, e, ml, MLK-PubK(b), ECDHK-PubK(b)) .
+  red c-send6(c0, b, e, ml, k, MLK-PubK(b), ECDHK-PubK(b)) .               -- true : guard of the honest send
+  red hmsg(s1,a,b,m,k,ml,e,0) .                                             -- true : honest hybrid message on the network
+  op dl2 : -> DataL .
+  eq dl2 = (MLK-PriK(b) & ml) || ect || ECDHK-PubK(b) .
+  red KEK(MLK-PubK(b),ECDHK-PubK(b),ml,e) == kcombine(dl2) .               -- true : mutant KEK has no X25519 share
+  ops w1 w2 w3 w4 : -> Sys .
+  eq w1 = intruBreakMLKEM(s1, b) .
+  eq w2 = intruMLKDecaps3(w1, b, mct) .
+  eq w3 = intruPrimCrypto1(w2, dl2) .
+  eq w4 = intruDecryptCrypto(w3, kcombine(dl2), k) .
+  red c-intruBreakMLKEM(s1, b) .                                            -- true : guard
+  red c-intruMLKDecaps3(w1, b, mct) .                                       -- true : guard
+  red c-intruPrimCrypto1(w2, dl2) .                                         -- true : guard
+  red c-intruDecryptCrypto(w3, kcombine(dl2), k) .                          -- true : guard
+  red qday(w4) .                                                            -- false: still before Q-day
+  red hmsg(w4,a,b,m,k,ml,e,0) and not k \in leakscr(w4) and ecdhOK(w4,b,e) .  -- true : keySeE premises (X25519 side intact)
+  red k \in knl(w4) .                                                       -- true : session key recovered
+  red keySeE(w4,a,b,m,k,ml,e,0) .                                           -- false: TARGETED MAIN PROPERTY VIOLATED
+  red hybSe(w4,a,b,m,k,ml,e,0) .                                            -- false: hybrid robustness lost as well
+close

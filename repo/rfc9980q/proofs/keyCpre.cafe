@@ -1,0 +1,11 @@
+-- keyCpre: until Q-day, a classical PKESK protects the session key.
+-- Corollary of keyC and qX at an arbitrary state s (no induction needed).
+open INV .
+  op s : -> Sys .
+  ops a b : -> Prin .
+  op m : -> RawMsg .
+  op k : -> SessionKey .
+  op e : -> ECDHK-SecretK .
+  op n : -> Nat .
+  red (keyC(s,a,b,m,k,e,n) and qX(s,b)) implies keyCpre(s,a,b,m,k,e,n) .
+close

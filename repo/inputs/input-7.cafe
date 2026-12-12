@@ -1,0 +1,8 @@
+ipsgopen INV .
+  generate inv7(S:Sys,A:Prin)
+  induction on S:Sys .
+close
+set-output /Users/boninjp/thesis/pq/inv/inv-7.cafe .
+:save-proof .
+
+eof

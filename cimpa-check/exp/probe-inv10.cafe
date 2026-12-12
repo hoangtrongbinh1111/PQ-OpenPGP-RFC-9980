@@ -1,0 +1,7 @@
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/pq.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/invariants.cafe .
+:goal{
+  eq [inv10 :nonexec] : inv10(D:Data,DL:DataL,DL2:DataL) = true .
+}
+:ind on (DL:DataL)
+:apply(si)

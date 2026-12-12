@@ -1,0 +1,8 @@
+ipsgopen INV .
+  inv cE(S:Sys,KD:KeyData,DL:DataL,E:ECDHK-SecretK) .
+  inv usL(S:Sys,A:Prin,B:Prin,M:RawMsg,K:SessionKey,E:ECDHK-SecretK,N:Nat) .
+  generate eeL(S:Sys,A:Prin,B:Prin,M:RawMsg,K:SessionKey,E:ECDHK-SecretK,N:Nat)
+  induction on S:Sys .
+close
+set-output /home/fitmta/binhht/PQOpenPGP/repo/rfc9980q/proofs/eeL.cafe .
+:save-proof .

@@ -1,0 +1,9 @@
+-- bindKEq: corollary of bindKE and qE at an arbitrary state s (no induction needed).
+-- Before Q-day B's EdDSA key is not in leakscr (qE), so bindKE applies.
+open INV .
+  op s : -> Sys .
+  op b : -> Prin .
+  op pkm : -> MLK-PublicK .
+  op pke : -> ECDHK-PublicK .
+  red (bindKE(s,b,pkm,pke) and qE(s,b)) implies bindKEq(s,b,pkm,pke) .
+close

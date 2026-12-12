@@ -1,0 +1,66 @@
+-- inv10(D,DL,DL2) = (D \in DL and DL \in DL2) implies D \in DL2
+-- Written by hand: structural induction on the list DL
+-- (every DataL is either a single element DE or DE || DL').
+-- The original artifact "proved" inv10 by using inv10 itself as a lemma
+-- with induction on S:Sys, which is circular since inv10 does not mention S.
+
+-- Base case 1: DL = DE and D = DE
+open INV .
+  op d : -> Data .
+  op dl2 : -> DataL .
+  red inv10(d,d,dl2) .
+close
+
+-- Base case 2: DL = DE and D /= DE
+open INV .
+  op d : -> Data .
+  op de : -> Data&Err .
+  op dl2 : -> DataL .
+  eq (d = de) = false .
+  red inv10(d,de,dl2) .
+close
+
+-- Induction step: DL = DE || DL'
+-- IH: inv10(d,dl',dl2), as a conditional equation
+-- Case 1: D = DE
+open INV .
+  op d : -> Data .
+  ops dl' dl2 : -> DataL .
+  ceq d \in dl2 = true if d \in dl' and dl' \in dl2 .
+  red inv10(d,(d || dl'),dl2) .
+close
+
+-- Case 2a: D /= DE, D in DL', DL' in DL2
+open INV .
+  op d : -> Data .
+  op de : -> Data&Err .
+  ops dl' dl2 : -> DataL .
+  eq (d = de) = false .
+  ceq d \in dl2 = true if d \in dl' and dl' \in dl2 .
+  eq d \in dl' = true .
+  eq dl' \in dl2 = true .
+  red inv10(d,(de || dl'),dl2) .
+close
+
+-- Case 2b: D /= DE, D not in DL'
+open INV .
+  op d : -> Data .
+  op de : -> Data&Err .
+  ops dl' dl2 : -> DataL .
+  eq (d = de) = false .
+  ceq d \in dl2 = true if d \in dl' and dl' \in dl2 .
+  eq d \in dl' = false .
+  red inv10(d,(de || dl'),dl2) .
+close
+
+-- Case 2c: D /= DE, D in DL', DL' not in DL2
+open INV .
+  op d : -> Data .
+  op de : -> Data&Err .
+  ops dl' dl2 : -> DataL .
+  eq (d = de) = false .
+  ceq d \in dl2 = true if d \in dl' and dl' \in dl2 .
+  eq d \in dl' = true .
+  eq dl' \in dl2 = false .
+  red inv10(d,(de || dl'),dl2) .
+close

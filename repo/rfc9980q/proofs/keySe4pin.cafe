@@ -1,0 +1,53 @@
+-- keySe4pin (P15 + P3): a message that a pinning sender A whose cut-off date D_A
+-- precedes Q-day (not qBeforeCut) encrypted with send4 to the v4 subkey it used for
+-- honest B (event accP) keeps its session key secret as long as one KEM component of
+-- B is intact, with NO premise on B's EdDSA key. Corollary, at an arbitrary state, of
+-- pinR4 (the used subkey is B's genuine subkey) and hybSe. Exhaustive split on whether
+-- the used subkey (pkm,pke) is genuine.
+open INV .
+  op s : -> Sys .
+  ops a b : -> Prin .
+  op m : -> RawMsg .
+  op k : -> SessionKey .
+  op ml : -> MLK-SecretK .
+  op e : -> ECDHK-SecretK .
+  op n : -> Nat .
+  op pkm : -> MLK-PublicK .
+  op pke : -> ECDHK-PublicK .
+  op x : -> Bool .
+  -- case 1: the used subkey is B's genuine subkey
+  eq pkm = mlk-keygen(MLK-PriK(b)) .
+  eq pke = ecdhk-keygen(ECDHK-PriK(b)) .
+  red (pinR4(s,a,b,pkm,pke,x) and hybSe(s,a,b,m,k,ml,e,n)) implies keySe4pin(s,a,b,m,k,ml,e,n,pkm,pke,x) .
+close
+open INV .
+  op s : -> Sys .
+  ops a b : -> Prin .
+  op m : -> RawMsg .
+  op k : -> SessionKey .
+  op ml : -> MLK-SecretK .
+  op e : -> ECDHK-SecretK .
+  op n : -> Nat .
+  op pkm : -> MLK-PublicK .
+  op pke : -> ECDHK-PublicK .
+  op x : -> Bool .
+  -- case 2: the ML-KEM part is not B's
+  eq (mlk-getSecret(pkm) = MLK-PriK(b)) = false .
+  red (pinR4(s,a,b,pkm,pke,x) and hybSe(s,a,b,m,k,ml,e,n)) implies keySe4pin(s,a,b,m,k,ml,e,n,pkm,pke,x) .
+close
+open INV .
+  op s : -> Sys .
+  ops a b : -> Prin .
+  op m : -> RawMsg .
+  op k : -> SessionKey .
+  op ml : -> MLK-SecretK .
+  op e : -> ECDHK-SecretK .
+  op n : -> Nat .
+  op pkm : -> MLK-PublicK .
+  op pke : -> ECDHK-PublicK .
+  op x : -> Bool .
+  -- case 3: the ML-KEM part is B's, the ECDH part is not
+  eq pkm = mlk-keygen(MLK-PriK(b)) .
+  eq (ecdhk-getSecret(pke) = ECDHK-PriK(b)) = false .
+  red (pinR4(s,a,b,pkm,pke,x) and hybSe(s,a,b,m,k,ml,e,n)) implies keySe4pin(s,a,b,m,k,ml,e,n,pkm,pke,x) .
+close

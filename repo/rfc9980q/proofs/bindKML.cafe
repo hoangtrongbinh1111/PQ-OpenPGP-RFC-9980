@@ -1,0 +1,10 @@
+-- bindKML: corollary of bindKM and inv10 at an arbitrary state s (no induction needed).
+-- Used by bindCM so that IPSG needs one lemma instance per case.
+open INV .
+  op s : -> Sys .
+  op b : -> Prin .
+  op pkm : -> MLK-PublicK .
+  op pke : -> ECDHK-PublicK .
+  op dl : -> DataL .
+  red (bindKM(s,b,pkm,pke) and inv10(bindM(b,pkm,pke),dl,knl(s))) implies bindKML(s,b,pkm,pke,dl) .
+close

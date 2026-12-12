@@ -1,0 +1,3 @@
+FROM debian:trixie
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential cmake pkg-config git \
+    libbotan-3-dev libjson-c-dev zlib1g-dev libbz2-dev python3 ca-certificates && rm -rf /var/lib/apt/lists/*

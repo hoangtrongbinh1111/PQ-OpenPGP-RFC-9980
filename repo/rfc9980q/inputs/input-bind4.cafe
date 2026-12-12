@@ -1,0 +1,7 @@
+ipsgopen INV .
+  inv bind4(S:Sys,B:Prin,PKM:MLK-PublicK,PKE:ECDHK-PublicK) .
+  generate bind4(S:Sys,B:Prin,PKM:MLK-PublicK,PKE:ECDHK-PublicK)
+  induction on S:Sys .
+close
+set-output /home/fitmta/binhht/PQOpenPGP/repo/rfc9980q/proofs/bind4.cafe .
+:save-proof .

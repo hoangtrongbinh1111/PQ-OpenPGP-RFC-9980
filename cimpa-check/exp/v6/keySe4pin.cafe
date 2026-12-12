@@ -1,0 +1,50 @@
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/pq.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/invariants.cafe .
+
+-- lemmas, proved in their own files, trusted here as non-executable axioms
+mod LEM-keySe4pin {
+  pr(INV)
+  eq [pinR4 :nonexec] : pinR4(S1:Sys,P1:Prin,P2:Prin,MLKPK1:MLK-PublicK,ECDHKPK1:ECDHK-PublicK,B1:Bool) = true .
+  eq [hybSe :nonexec] : hybSe(S1:Sys,P1:Prin,P2:Prin,RM1:RawMsg,SK1:SessionKey,MLKSK1:MLK-SecretK,ECDHKSK1:ECDHK-SecretK,N1:Nat) = true .
+  eq [kgM :nonexec] : kgM(MLKPK1:MLK-PublicK,MLKSK1:MLK-SecretK) = true .
+  eq [kgE :nonexec] : kgE(ECDHKPK1:ECDHK-PublicK,ECDHKSK1:ECDHK-SecretK) = true .
+}
+
+:goal{
+  eq [keySe4pin :nonexec] : keySe4pin(S:Sys,A:Prin,B:Prin,M:RawMsg,K:SessionKey,ML:MLK-SecretK,E:ECDHK-SecretK,N:Nat,PKM:MLK-PublicK,PKE:ECDHK-PublicK,X:Bool) = true .
+}
+:ind on (S:Sys)
+:apply(tc)
+
+	:def csb1 = :ctf {eq PKM@MLK-PublicK = mlk-keygen(MLK-PriK(B@Prin)) .}
+	:apply(csb1)
+
+	:def csb2 = :ctf {eq PKE@ECDHK-PublicK = ecdhk-keygen(ECDHK-PriK(B@Prin)) .}
+	:apply(csb2)
+
+	:imp [pinR4] by {S1:Sys <- S@Sys ; P1:Prin <- A@Prin ; P2:Prin <- B@Prin ; MLKPK1:MLK-PublicK <- PKM@MLK-PublicK ; ECDHKPK1:ECDHK-PublicK <- PKE@ECDHK-PublicK ; B1:Bool <- X@Bool ;}
+	:imp [hybSe] by {S1:Sys <- S@Sys ; P1:Prin <- A@Prin ; P2:Prin <- B@Prin ; RM1:RawMsg <- M@RawMsg ; SK1:SessionKey <- K@SessionKey ; MLKSK1:MLK-SecretK <- ML@MLK-SecretK ; ECDHKSK1:ECDHK-SecretK <- E@ECDHK-SecretK ; N1:Nat <- N@Nat ;}
+	:apply(rd)
+
+	:def csb3 = :ctf [ecdhk-getSecret(PKE@ECDHK-PublicK) = ECDHK-PriK(B@Prin) .]
+	:apply(csb3)
+
+	-- inconsistent branch: pke /= keygen(PriK(b)) but getSecret(pke) = PriK(b); closed by kgE
+	:imp [kgE] by {ECDHKPK1:ECDHK-PublicK <- PKE@ECDHK-PublicK ; ECDHKSK1:ECDHK-SecretK <- ECDHK-PriK(B@Prin) ;}
+	:apply(rd)
+
+	:imp [pinR4] by {S1:Sys <- S@Sys ; P1:Prin <- A@Prin ; P2:Prin <- B@Prin ; MLKPK1:MLK-PublicK <- PKM@MLK-PublicK ; ECDHKPK1:ECDHK-PublicK <- PKE@ECDHK-PublicK ; B1:Bool <- X@Bool ;}
+	:imp [hybSe] by {S1:Sys <- S@Sys ; P1:Prin <- A@Prin ; P2:Prin <- B@Prin ; RM1:RawMsg <- M@RawMsg ; SK1:SessionKey <- K@SessionKey ; MLKSK1:MLK-SecretK <- ML@MLK-SecretK ; ECDHKSK1:ECDHK-SecretK <- E@ECDHK-SecretK ; N1:Nat <- N@Nat ;}
+	:apply(rd)
+
+	:def csb4 = :ctf [mlk-getSecret(PKM@MLK-PublicK) = MLK-PriK(B@Prin) .]
+	:apply(csb4)
+
+	-- inconsistent branch: pkm /= keygen(PriK(b)) but getSecret(pkm) = PriK(b); closed by kgM
+	:imp [kgM] by {MLKPK1:MLK-PublicK <- PKM@MLK-PublicK ; MLKSK1:MLK-SecretK <- MLK-PriK(B@Prin) ;}
+	:apply(rd)
+
+	:imp [pinR4] by {S1:Sys <- S@Sys ; P1:Prin <- A@Prin ; P2:Prin <- B@Prin ; MLKPK1:MLK-PublicK <- PKM@MLK-PublicK ; ECDHKPK1:ECDHK-PublicK <- PKE@ECDHK-PublicK ; B1:Bool <- X@Bool ;}
+	:imp [hybSe] by {S1:Sys <- S@Sys ; P1:Prin <- A@Prin ; P2:Prin <- B@Prin ; RM1:RawMsg <- M@RawMsg ; SK1:SessionKey <- K@SessionKey ; MLKSK1:MLK-SecretK <- ML@MLK-SecretK ; ECDHKSK1:ECDHK-SecretK <- E@ECDHK-SecretK ; N1:Nat <- N@Nat ;}
+	:apply(rd)
+

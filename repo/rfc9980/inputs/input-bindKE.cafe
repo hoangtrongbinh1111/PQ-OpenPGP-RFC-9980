@@ -1,0 +1,8 @@
+ipsgopen INV .
+  inv mkE(S:Sys,A:Prin) .
+  inv bindCE(S:Sys,B:Prin,PKM:MLK-PublicK,PKE:ECDHK-PublicK,KD:KeyData,DL:DataL) .
+  generate bindKE(S:Sys,B:Prin,PKM:MLK-PublicK,PKE:ECDHK-PublicK)
+  induction on S:Sys .
+close
+set-output /home/fitmta/binhht/PQOpenPGP/repo/rfc9980/proofs/bindKE.cafe .
+:save-proof .

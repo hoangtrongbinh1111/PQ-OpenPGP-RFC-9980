@@ -1,0 +1,20 @@
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/pq.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/invariants.cafe .
+
+-- lemmas, proved in their own files, trusted here as non-executable axioms
+mod LEM-keyCpre {
+  pr(INV)
+  eq [keyC :nonexec] : keyC(S1:Sys,P1:Prin,P2:Prin,RM1:RawMsg,SK1:SessionKey,ECDHKSK1:ECDHK-SecretK,N1:Nat) = true .
+  eq [qX :nonexec] : qX(S1:Sys,P1:Prin) = true .
+}
+
+:goal{
+  eq [keyCpre :nonexec] : keyCpre(S:Sys,A:Prin,B:Prin,M:RawMsg,K:SessionKey,E:ECDHK-SecretK,N:Nat) = true .
+}
+:ind on (S:Sys)
+:apply(tc)
+
+	:imp [keyC] by {S1:Sys <- S@Sys ; P1:Prin <- A@Prin ; P2:Prin <- B@Prin ; RM1:RawMsg <- M@RawMsg ; SK1:SessionKey <- K@SessionKey ; ECDHKSK1:ECDHK-SecretK <- E@ECDHK-SecretK ; N1:Nat <- N@Nat ;}
+	:imp [qX] by {S1:Sys <- S@Sys ; P1:Prin <- B@Prin ;}
+	:apply(rd)
+

@@ -1,0 +1,10 @@
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/pq.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/invariants.cafe .
+
+-- auxiliary state-free lemma, no other lemma used
+:goal{
+  eq [kgM :nonexec] : kgM(PK:MLK-PublicK,SK:MLK-SecretK) = true .
+}
+:ind on (PK:MLK-PublicK)
+:apply(tc)
+:apply(rd)

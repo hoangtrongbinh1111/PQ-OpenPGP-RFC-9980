@@ -1,0 +1,10 @@
+ipsgopen INV .
+  inv sssH(S:Sys,A:Prin,B:Prin,M:RawMsg,K:SessionKey,ML:MLK-SecretK,E:ECDHK-SecretK,N:Nat) .
+  inv kek(S:Sys,B:Prin,ML:MLK-SecretK,E:ECDHK-SecretK) .
+  inv cKEK(S:Sys,KD:KeyData,DL:DataL,KE:KeyEncKey) .
+  inv inv10(D:Data,DL:DataL,DL2:DataL) .
+  generate kekH(S:Sys,A:Prin,B:Prin,M:RawMsg,K:SessionKey,ML:MLK-SecretK,E:ECDHK-SecretK,N:Nat)
+  induction on S:Sys .
+close
+set-output /home/fitmta/binhht/PQOpenPGP/repo/rfc9980q/proofs/kekH.cafe .
+:save-proof .

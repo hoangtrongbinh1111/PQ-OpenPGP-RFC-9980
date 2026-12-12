@@ -1,0 +1,11 @@
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/pq.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/invariants.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/annotated/lp.cafe .
+
+set-cores 1 .
+
+:proven(cML(S:Sys,KD:KeyData,DL:DataL,ML:MLK-SecretK))
+:infer-proof lp .
+
+set-output /home/fitmta/binhht/PQOpenPGP/cimpa-check/generated/lp.cafe .
+:save-proof .

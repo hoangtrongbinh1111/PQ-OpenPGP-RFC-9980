@@ -1,0 +1,6 @@
+ipsgopen INV .
+  generate ul(S:Sys,B:Prin)
+  induction on S:Sys .
+close
+set-output /home/fitmta/binhht/PQOpenPGP/repo/rfc9980q/proofs/ul.cafe .
+:save-proof .

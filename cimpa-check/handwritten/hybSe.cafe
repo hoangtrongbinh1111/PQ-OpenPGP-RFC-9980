@@ -1,0 +1,20 @@
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/pq.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/invariants.cafe .
+
+-- lemmas, proved in their own files, trusted here as non-executable axioms
+mod LEM-hybSe {
+  pr(INV)
+  eq [keySe2 :nonexec] : keySe2(S1:Sys,P1:Prin,P2:Prin,RM1:RawMsg,SK1:SessionKey,MLKSK1:MLK-SecretK,ECDHKSK1:ECDHK-SecretK,N1:Nat) = true .
+  eq [keySeE :nonexec] : keySeE(S1:Sys,P1:Prin,P2:Prin,RM1:RawMsg,SK1:SessionKey,MLKSK1:MLK-SecretK,ECDHKSK1:ECDHK-SecretK,N1:Nat) = true .
+}
+
+:goal{
+  eq [hybSe :nonexec] : hybSe(S:Sys,A:Prin,B:Prin,M:RawMsg,K:SessionKey,ML:MLK-SecretK,E:ECDHK-SecretK,N:Nat) = true .
+}
+:ind on (S:Sys)
+:apply(tc)
+
+	:imp [keySe2] by {S1:Sys <- S@Sys ; P1:Prin <- A@Prin ; P2:Prin <- B@Prin ; RM1:RawMsg <- M@RawMsg ; SK1:SessionKey <- K@SessionKey ; MLKSK1:MLK-SecretK <- ML@MLK-SecretK ; ECDHKSK1:ECDHK-SecretK <- E@ECDHK-SecretK ; N1:Nat <- N@Nat ;}
+	:imp [keySeE] by {S1:Sys <- S@Sys ; P1:Prin <- A@Prin ; P2:Prin <- B@Prin ; RM1:RawMsg <- M@RawMsg ; SK1:SessionKey <- K@SessionKey ; MLKSK1:MLK-SecretK <- ML@MLK-SecretK ; ECDHKSK1:ECDHK-SecretK <- E@ECDHK-SecretK ; N1:Nat <- N@Nat ;}
+	:apply(rd)
+

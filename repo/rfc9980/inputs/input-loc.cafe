@@ -1,0 +1,11 @@
+ipsgopen INV .
+  inv cK(S:Sys,KD:KeyData,DL:DataL,K:SessionKey) .
+  inv us(S:Sys,A:Prin,B:Prin,M:RawMsg,K:SessionKey,ML:MLK-SecretK,E:ECDHK-SecretK,N:Nat) .
+  inv inv1(S:Sys,K:SessionKey) .
+  inv inv9(S:Sys,KD:KeyData,KD2:KeyData,D:DataL,D2:DataL) .
+  inv inv10(D:Data,DL:DataL,DL2:DataL) .
+  generate loc(S:Sys,A:Prin,B:Prin,M:RawMsg,K:SessionKey,ML:MLK-SecretK,E:ECDHK-SecretK,N:Nat,KD:KeyData,DL:DataL)
+  induction on S:Sys .
+close
+set-output /home/fitmta/binhht/PQOpenPGP/repo/rfc9980/proofs/loc.cafe .
+:save-proof .

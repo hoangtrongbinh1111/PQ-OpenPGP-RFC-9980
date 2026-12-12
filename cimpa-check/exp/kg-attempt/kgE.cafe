@@ -1,0 +1,8 @@
+-- kgE (auxiliary, state-free): an ECDH-KEM public key whose secret part is sk is
+-- ecdhk-keygen(sk). By the axiom (PK = PK2) = (ecdhk-getSecret(PK) = ecdhk-getSecret(PK2))
+-- of pq.cafe, the conclusion reduces to the premise.
+open INV .
+  op pk : -> ECDHK-PublicK .
+  op sk : -> ECDHK-SecretK .
+  red kgE(pk,sk) .
+close

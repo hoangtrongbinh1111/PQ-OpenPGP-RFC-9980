@@ -1,0 +1,8 @@
+ipsgopen INV .
+  inv mkM(S:Sys,A:Prin) .
+  inv authC(S:Sys,A:Prin,B:Prin,M:RawMsg,KD:KeyData,DL:DataL) .
+  generate authK(S:Sys,A:Prin,B:Prin,M:RawMsg)
+  induction on S:Sys .
+close
+set-output /home/fitmta/binhht/PQOpenPGP/repo/rfc9980/proofs/authK.cafe .
+:save-proof .

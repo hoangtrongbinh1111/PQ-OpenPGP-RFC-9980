@@ -1,0 +1,20 @@
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/pq.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/invariants.cafe .
+
+-- lemmas, proved in their own files, trusted here as non-executable axioms
+mod LEM-authKL {
+  pr(INV)
+  eq [authK :nonexec] : authK(S1:Sys,P1:Prin,P2:Prin,RM1:RawMsg) = true .
+  eq [inv10 :nonexec] : inv10(D1:Data,DL1:DataL,DL2:DataL) = true .
+}
+
+:goal{
+  eq [authKL :nonexec] : authKL(S:Sys,A:Prin,B:Prin,M:RawMsg,DL:DataL) = true .
+}
+:ind on (S:Sys)
+:apply(tc)
+
+	:imp [authK] by {S1:Sys <- S@Sys ; P1:Prin <- A@Prin ; P2:Prin <- B@Prin ; RM1:RawMsg <- M@RawMsg ;}
+	:imp [inv10] by {D1:Data <- msig(A@Prin,B@Prin,M@RawMsg) ; DL1:DataL <- DL@DataL ; DL2:DataL <- knl(S@Sys) ;}
+	:apply(rd)
+

@@ -1,0 +1,8 @@
+-- kgM (auxiliary, state-free): an ML-KEM public key whose secret part is sk is
+-- mlk-keygen(sk). By the axiom (PK = PK2) = (mlk-getSecret(PK) = mlk-getSecret(PK2))
+-- of pq.cafe, the conclusion reduces to the premise.
+open INV .
+  op pk : -> MLK-PublicK .
+  op sk : -> MLK-SecretK .
+  red kgM(pk,sk) .
+close

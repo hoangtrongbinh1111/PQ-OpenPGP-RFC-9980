@@ -1,0 +1,12 @@
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/pq.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/invariants.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/annotated/authK.cafe .
+
+set-cores 1 .
+
+:proven(authC(S:Sys,A:Prin,B:Prin,M:RawMsg,KD:KeyData,DL:DataL))
+:proven(mkM(S:Sys,A:Prin))
+:infer-proof authK .
+
+set-output /home/fitmta/binhht/PQOpenPGP/cimpa-check/generated/authK.cafe .
+:save-proof .

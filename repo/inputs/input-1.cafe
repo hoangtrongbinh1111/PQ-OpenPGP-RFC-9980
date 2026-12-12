@@ -1,0 +1,9 @@
+ipsgopen INV .
+  inv inv8(S:Sys,KD:KeyData,D:DataL,K:SessionKey) .
+  generate inv1(S:Sys,K:SessionKey)
+  induction on S:Sys .
+close
+set-output /Users/boninjp/thesis/pq/inv/inv-1.cafe .
+:save-proof .
+
+eof

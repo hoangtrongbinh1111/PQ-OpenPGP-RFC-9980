@@ -1,0 +1,170 @@
+-- Counterexamples showing that lemmas inv8, inv3 and the property fwdSe
+-- are NOT invariants of the specification in pq.cafe.
+-- Run from the repo folder:  cafeobj  then  in ../review/ce-soundness.cafe
+in pq.cafe .
+in invariants.cafe .
+
+open INV .
+  ops a b : -> Prin .
+  op m : -> RawMsg .
+  op k : -> SessionKey .
+  op e : -> ECDHK-SecretK .
+  op ml : -> MLK-SecretK .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (a = b) = false .
+  eq (ml = MLK-PriK(b)) = false .
+  eq (MLK-PriK(b) = ml) = false .
+  eq (e = ECDHK-PriK(b)) = false .
+  eq (ECDHK-PriK(b) = e) = false .
+
+  ops eCi : -> ECDHK-Cipher .
+  ops mCi : -> MLK-Cipher .
+  ops kc c2 : -> Data .
+  op dl : -> DataL .
+  eq eCi = ecdhk-encapsC(ECDHK-PubK(b), e) .
+  eq mCi = mlk-encapsC(MLK-PubK(b), ml) .
+  eq kc  = senc(KEK(b, ml, e), k) .
+  eq c2  = C2(a, m, k) .
+  eq dl  = mlk-decaps(mCi, MLK-PriK(b)) || ecdhk-decaps(eCi, ECDHK-PriK(b))
+           || eCi || ECDHK-PubK(b) || mCi || MLK-PubK(b) .
+
+  ops s1 s2 s3 s4 s5 s6 s7 s8 : -> Sys .
+  -- 1. honest send a -> b at time 0
+  eq s1 = send(init, a, b, m, k, e, ml) .
+  -- 2. LATER (time 1) b's long-term ML-KEM key leaks
+  eq s2 = intruComMLKKeyLt(s1, b) .
+  -- 3. decapsulate the recorded ML-KEM ciphertext with the leaked key
+  eq s3 = intruMLKDecaps(s2, MLK-PriK(b), mCi) .
+  -- 4-6. quantum break of ECDH, decapsulate the ECDH ciphertext
+  eq s4 = intruGetPubInfo(s3, b) .
+  eq s5 = intruBreakECDH(s4, b) .
+  eq s6 = intruECDHKDecaps(s5, ECDHK-PriK(b), eCi) .
+  -- 7-8. recompute KEK and decrypt the session key
+  eq s7 = intruPrimCrypto1(s6, dl) .
+  eq s8 = intruDecryptCrypto(s7, kcombine(dl), k) .
+
+  -- sanity: the message is sent at time 0, key leaked at time 1
+  red timeLeak(MLK-PriK(b), leakscr(s8)) .   -- expect 1
+  red k \in knl(s8) .                        -- expect true
+  red k \in leakscr(s8) .                    -- expect false
+
+  -- (A) inv8 already fails right after ONE honest send
+  red inv8(s1, KEK(b, ml, e), k, k) .        -- expect false
+
+  -- (B) inv3 fails (it has no premise about MLK-PriK(B) leakage)
+  red inv3(s8, b, k, mCi, eCi) .             -- expect false
+
+  -- (C) forward secrecy fails: leak happens AFTER the send (0 < 1)
+  red fwdSe(s8, a, a, b, k, mCi, eCi, kc, c2, 0) .   -- expect false
+close
+
+-- (D) keySe fails: intruder impersonates honest A towards honest B
+--     using a session key it picked itself (never put into leakscr).
+open INV .
+  ops a b : -> Prin .
+  op k2 : -> SessionKey .
+  op e2 : -> ECDHK-SecretK .
+  op ml2 : -> MLK-SecretK .
+  op c2x : -> Data .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (a = b) = false .
+  eq (ml2 = MLK-PriK(b)) = false .
+  eq (MLK-PriK(b) = ml2) = false .
+  eq (e2 = ECDHK-PriK(b)) = false .
+  eq (ECDHK-PriK(b) = e2) = false .
+  ops eCi2 : -> ECDHK-Cipher .
+  ops mCi2 : -> MLK-Cipher .
+  op kc2 : -> Data .
+  op dl2 : -> DataL .
+  eq eCi2 = ecdhk-encapsC(ECDHK-PubK(b), e2) .
+  eq mCi2 = mlk-encapsC(MLK-PubK(b), ml2) .
+  eq dl2 = mlk-encapsK(MLK-PubK(b), ml2) || ecdhk-encapsK(ECDHK-PubK(b), e2)
+           || eCi2 || ECDHK-PubK(b) || mCi2 || MLK-PubK(b) .
+  eq kc2 = senc(kcombine(dl2), k2) .
+  eq c2x = senc(k2, k2) .   -- any payload; secrecy does not look at C2
+
+  ops t1 t2 t3 t4 t5 t6 t7 t8 t9 : -> Sys .
+  eq t1 = intruGetPubInfo(init, b) .
+  eq t2 = intruRandSessionKey(t1, k2) .
+  eq t3 = intruRandMLKEMSecret(t2, ml2) .
+  eq t4 = intruRandECDHKEMSecret(t3, e2) .
+  eq t5 = intruCalcMLKEMInfo(t4, ml2, MLK-PubK(b)) .
+  eq t6 = intruCalcECDHKEMInfo(t5, e2, ECDHK-PubK(b)) .
+  eq t7 = intruPrimCrypto1(t6, dl2) .
+  eq t8 = intruSymCrypto1(intruSymCrypto1(t7, kcombine(dl2), k2), k2, k2) .
+  eq t9 = fkMsg(t8, a, b, eCi2, mCi2, kc2, c2x) .
+
+  red k2 \in knl(t9) .        -- expect true
+  red k2 \in leakscr(t9) .    -- expect false
+  red keySe(t9, intru, a, b, k2, mCi2, eCi2, ml2, e2, kc2, c2x, time(t8)) .  -- expect false
+close
+
+-- (E) auth fails: surreptitious forwarding (Davis 2001).
+--     A honestly sends m to the intruder; the intruder strips A's
+--     signed payload and re-wraps it for B under its own session key.
+open INV .
+  ops a b : -> Prin .
+  op m : -> RawMsg .
+  ops k k2 : -> SessionKey .
+  ops e e2 : -> ECDHK-SecretK .
+  ops ml ml2 : -> MLK-SecretK .
+  eq (a = intru) = false .
+  eq (b = intru) = false .
+  eq (a = b) = false .
+  eq (k = k2) = false .
+  eq (k2 = k) = false .
+  eq (e = e2) = false .
+  eq (e2 = e) = false .
+  eq (ml = ml2) = false .
+  eq (ml2 = ml) = false .
+  eq (ml = MLK-PriK(b)) = false .
+  eq (ml2 = MLK-PriK(b)) = false .
+  eq (MLK-PriK(b) = ml2) = false .
+  eq (ml = MLK-PriK(intru)) = false .
+  eq (e = ECDHK-PriK(intru)) = false .
+  eq (e2 = ECDHK-PriK(b)) = false .
+  eq (ECDHK-PriK(b) = e2) = false .
+
+  op dlI : -> DataL .     -- KEK input of A's message to the intruder
+  eq dlI = mlk-decaps(mlk-encapsC(MLK-PubK(intru), ml), MLK-PriK(intru))
+           || ecdhk-decaps(ecdhk-encapsC(ECDHK-PubK(intru), e), ECDHK-PriK(intru))
+           || ecdhk-encapsC(ECDHK-PubK(intru), e) || ECDHK-PubK(intru)
+           || mlk-encapsC(MLK-PubK(intru), ml) || MLK-PubK(intru) .
+  ops eCi2 : -> ECDHK-Cipher .
+  ops mCi2 : -> MLK-Cipher .
+  ops kc2 c2x : -> Data .
+  op dl2 : -> DataL .
+  eq eCi2 = ecdhk-encapsC(ECDHK-PubK(b), e2) .
+  eq mCi2 = mlk-encapsC(MLK-PubK(b), ml2) .
+  eq dl2 = mlk-encapsK(MLK-PubK(b), ml2) || ecdhk-encapsK(ECDHK-PubK(b), e2)
+           || eCi2 || ECDHK-PubK(b) || mCi2 || MLK-PubK(b) .
+  eq kc2 = senc(kcombine(dl2), k2) .
+  eq c2x = senc(k2, SIGN(a, m)) .
+
+  ops u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 : -> Sys .
+  eq u1  = send(init, a, intru, m, k, e, ml) .
+  eq u2  = intruMLKDecaps(u1, MLK-PriK(intru), mlk-encapsC(MLK-PubK(intru), ml)) .
+  eq u3  = intruECDHKDecaps(u2, ECDHK-PriK(intru), ecdhk-encapsC(ECDHK-PubK(intru), e)) .
+  eq u4  = intruPrimCrypto1(u3, dlI) .
+  eq u5  = intruDecryptCrypto(u4, kcombine(dlI), k) .
+  eq u6  = intruDecryptCrypto(u5, k, SIGN(a, m)) .
+  eq u7  = intruGetPubInfo(u6, b) .
+  eq u8  = intruRandSessionKey(u7, k2) .
+  eq u9  = intruRandMLKEMSecret(intruRandECDHKEMSecret(u8, e2), ml2) .
+  eq u10 = intruCalcMLKEMInfo(u9, ml2, MLK-PubK(b)) .
+  eq u11 = intruCalcECDHKEMInfo(u10, e2, ECDHK-PubK(b)) .
+  eq u12 = intruSymCrypto1(intruPrimCrypto1(u11, dl2), kcombine(dl2), k2) .
+  eq u13 = intruSymCrypto1(u12, k2, SIGN(a, m)) .
+  eq u14 = fkMsg(u13, a, b, eCi2, mCi2, kc2, c2x) .
+
+  red SIGN(a, m) \in knl(u6) .  -- expect true
+  red c2x \in knl(u13) .        -- expect true
+  -- B receives a message "from a" with two valid signatures, but a never
+  -- sent anything to b: nw(u14) only holds msg(a,a,intru,...) and msg(intru,a,b,...)
+  red auth(u14, intru, a, b, m, k2, mCi2, eCi2, kc2, c2x,
+           EdDSA-Sign(EdDSA-PriK(a), h(m)), MLDSA-Sign(MLDSA-PriK(a), h(m)),
+           time(u13), time(u13)) .   -- expect false (no time T works)
+  red nw(u14) .
+close

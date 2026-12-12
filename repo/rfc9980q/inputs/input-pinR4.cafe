@@ -1,0 +1,9 @@
+ipsgopen INV .
+  inv pinL(S:Sys,A:Prin,B:Prin,PKM:MLK-PublicK,PKE:ECDHK-PublicK) .
+  inv storeG(S:Sys,A:Prin,B:Prin,PKM:MLK-PublicK,PKE:ECDHK-PublicK) .
+  inv pinR4(S:Sys,A:Prin,B:Prin,PKM:MLK-PublicK,PKE:ECDHK-PublicK,X:Bool) .
+  generate pinR4(S:Sys,A:Prin,B:Prin,PKM:MLK-PublicK,PKE:ECDHK-PublicK,X:Bool)
+  induction on S:Sys .
+close
+set-output /home/fitmta/binhht/PQOpenPGP/repo/rfc9980q/proofs/pinR4.cafe .
+:save-proof .

@@ -1,0 +1,7 @@
+ipsgopen INV .
+  inv inv1(S:Sys,K:SessionKey) .
+  generate keyMixQ(S:Sys,A:Prin,B:Prin,C:Prin,M:RawMsg,K:SessionKey,ML:MLK-SecretK,E:ECDHK-SecretK,E2:ECDHK-SecretK,N:Nat)
+  induction on S:Sys .
+close
+set-output /home/fitmta/binhht/PQOpenPGP/repo/rfc9980q/proofs/keyMixQ.cafe .
+:save-proof .

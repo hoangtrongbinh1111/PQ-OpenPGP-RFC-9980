@@ -1,0 +1,145 @@
+-- Concrete scenarios on the paper model repo/rfc9980 (certificate-based sending).
+-- Run with:  review/run-ipsg.sh repo/rfc9980 review/scenarios-rfc9980.cafe
+-- Every `red` is annotated with its expected result after "-- ".
+-- Groups:
+--   N  non-vacuity of every main property (premises reachable, conclusion non-trivial)
+--   T3 coverage of every leak capability
+--   TI tightness (both components broken)
+--   A1 no forward secrecy, A2 v4 subkey substitution, A3 single-component verifier
+--   (A4, forwarding, is in scenarios-fwd.cafe)
+open INV .
+  ops a b : -> Prin .
+  ops m m2 : -> RawMsg .
+  ops k k2 : -> SessionKey .
+  ops e e2 : -> ECDHK-SecretK .
+  ops ml ml2 : -> MLK-SecretK .
+  eq (a = intru) = false .  eq (b = intru) = false .  eq (a = b) = false .
+  eq (k = k2) = false .  eq (e = e2) = false .  eq (ml = ml2) = false .  eq (m = m2) = false .
+  eq isLongTerm(e) = false .  eq isLongTerm(ml) = false .
+  eq isLongTerm(e2) = false .  eq isLongTerm(ml2) = false .
+  eq (ml = MLK-PriK(b)) = false .  eq (ml = MLK-PriK(intru)) = false .
+  eq (e = ECDHK-PriK(b)) = false .  eq (e = ECDHK-PriK(intru)) = false .
+  eq (ml2 = MLK-PriK(b)) = false .  eq (ml2 = MLK-PriK(intru)) = false .
+  eq (e2 = ECDHK-PriK(b)) = false .  eq (e2 = ECDHK-PriK(intru)) = false .
+
+  op ect : -> ECDHK-Cipher .  eq ect = ecdhk-encapsC(ECDHK-PubK(b), e) .
+  op mct : -> MLK-Cipher .    eq mct = mlk-encapsC(MLK-PubK(b), ml) .
+  -- RFC 9980 combiner input for the honest message
+  op dl : -> DataL .
+  eq dl = (MLK-PriK(b) & ml) || (ECDHK-PriK(b) & e) || ect || ECDHK-PubK(b) .
+
+  -- b publishes its v6 certificate; a accepts it and sends m to b
+  ops c0 s0 s1 : -> Sys .
+  eq c0 = intruGetPubInfo(intruGetPubInfo(init, b), a) .
+  eq s0 = send6(c0, a, b, m, k, e, ml, MLK-PubK(b), ECDHK-PubK(b)) .
+  eq s1 = s0 .
+  red accComposite(a,b,MLK-PubK(b),ECDHK-PubK(b)) \in sent(s1) .            -- true : v6 certificate accepted
+  red hmsgC(s1,a,b,m,k,ml,e,0,MLK-PubK(b),ECDHK-PubK(b)) .                  -- true : honest message on the network
+
+  -- (N1) T1 quantum intruder: ECDH (long-term + ephemeral) and EdDSA of everybody broken
+  op q1 : -> Sys .
+  eq q1 = intruECDHKDecaps(intruBreakEdDSA(intruBreakEdDSA(intruBreakECDHEph(intruBreakECDH(s1, b), ect), a), b), ECDHK-PriK(b), ect) .
+  red (ECDHK-PriK(b) & e) \in knl(q1) .                                     -- true : ECDH secret recovered
+  red EdDSA-PriK(b) \in leakscr(q1) .                                       -- true : b's EdDSA binding key broken
+  red mlkOK(q1,b,ml) and not MLDSA-PriK(b) \in leakscr(q1) .                -- true : keySe6 premises hold
+  red k \in knl(q1) .                                                       -- false: session key secret
+  red keySe6(q1,a,b,m,k,ml,e,0,MLK-PubK(b),ECDHK-PubK(b)) .                 -- true
+  red G6(q1,a,b,MLK-PubK(b),ECDHK-PubK(b)) .                                -- true
+  red keySe2(q1,a,b,m,k,ml,e,0) .                                           -- true : premises hold, k secret
+  red hybSe(q1,a,b,m,k,ml,e,0) .                                            -- true
+
+  -- (N2) T2 cryptanalytic failure of ML-KEM and ML-DSA, classical ECDH/EdDSA
+  op q2 : -> Sys .
+  eq q2 = intruBreakMLDSA(intruMLKDecaps3(intruBreakMLKEMEph(intruBreakMLKEM(s1, b), mct), b, mct), b) .
+  red (MLK-PriK(b) & ml) \in knl(q2) .                                      -- true : ML-KEM secret recovered
+  red ecdhOK(q2,b,e) and not EdDSA-PriK(b) \in leakscr(q2) .                -- true : keySe6 premises hold via ECDH/EdDSA
+  red k \in knl(q2) .                                                       -- false
+  red keySe6(q2,a,b,m,k,ml,e,0,MLK-PubK(b),ECDHK-PubK(b)) .                 -- true
+
+  -- (N3) authentication premises reachable under T1 (EdDSA of a broken) and T2 (ML-DSA of a broken)
+  op q3 : -> Sys .
+  eq q3 = intruBreakMLDSA(c0, a) .
+  op t3 : -> Sys .
+  eq t3 = send6(q3, a, b, m, k, e, ml, MLK-PubK(b), ECDHK-PubK(b)) .
+  red msg(a,a,b, C1(MLK-PubK(b),ECDHK-PubK(b),ml,e,k) || C2(a,b,m,k), 0) \in nw(t3) .  -- true
+  red not EdDSA-PriK(a) \in leakscr(t3) and MLDSA-PriK(a) \in leakscr(t3) .           -- true : authE premise, ML-DSA broken
+  red authHyb(t3,a,a,b,m,k,ect,mct,senc(KEK(MLK-PubK(b),ECDHK-PubK(b),ml,e),k),0) .  -- true
+  red ev(a,b,m) \in sent(t3) .                                                        -- true : conclusion non-trivial
+  red authE(t3,a,a,b,m,k,ect,mct,senc(KEK(MLK-PubK(b),ECDHK-PubK(b),ml,e),k),msig(a,b,m),0) .  -- true : premises hold (ML-DSA of a broken)
+  red authK(s1,a,b,m) and msig(a,b,m) \in knl(intruDecryptCrypto(intruComSessionKey(s1,k),k,(esig(a,b,m) || msig(a,b,m) || m))) .  -- true : authK premise reachable
+  red auth2(s1,a,a,b,m,k,ect,mct,senc(KEK(MLK-PubK(b),ECDHK-PubK(b),ml,e),k),esig(a,b,m),0) .  -- true : premises hold
+  -- (N4) v4 certificate with genuine subkey, B's Ed25519 intact (G4 / keySe4 premises)
+  op v1 : -> Sys .
+  eq v1 = send4(c0, a, b, m, k, e, ml, MLK-PubK(b), ECDHK-PubK(b)) .
+  red accClassic(a,b,MLK-PubK(b),ECDHK-PubK(b)) \in sent(v1) .              -- true
+  red G4(v1,a,b,MLK-PubK(b),ECDHK-PubK(b)) .                                -- true
+  red keySe4(v1,a,b,m,k,ml,e,0,MLK-PubK(b),ECDHK-PubK(b)) and not k \in knl(v1) .  -- true
+
+  -- (T3) every leak capability exercised
+  ops l1 l2 l3 l4 l5 : -> Sys .
+  -- leak of the ML-KEM randomness only: ECDH side intact -> still secret
+  eq l1 = intruLeakMLKEph(s1, ml) .
+  red ml \in knl(l1) and ml \in leakscr(l1) .                               -- true
+  red k \in knl(l1) .                                                       -- false
+  red keySeE(l1,a,b,m,k,ml,e,0) .                                           -- true
+  -- leak of the ECDH ephemeral and of both shared secrets: both sides lost -> attack
+  eq l2 = intruDecryptCrypto(intruPrimCrypto1(intruLeakECDHSS(intruLeakMLKSS(intruLeakECDHEph(s1, e), b, ml), b, e), dl), kcombine(dl), k) .
+  red e \in leakscr(l2) .                                                   -- true
+  red k \in knl(l2) .                                                       -- true : session key recovered
+  red mlkOK(l2,b,ml) or ecdhOK(l2,b,e) .                                    -- false: hybSe premise excluded
+  -- decapsulation-output leak (side channel on Decaps)
+  eq l3 = intruComMLKDecaps(s1, MLK-PriK(b), mct) .
+  red (MLK-PriK(b) & ml) \in knl(l3) .                                      -- true
+  red mlkOK(l3,b,ml) .                                                      -- false
+  -- session-key compromise
+  eq l4 = intruComSessionKey(s1, k) .
+  red k \in knl(l4) and k \in leakscr(l4) .                                 -- true
+  -- time-stamped long-term compromise, then decapsulation with the stamped key
+  eq l5 = intruMLKDecaps2(intruComMLKKeyLt(s1, b), pkNPair(MLK-PriK(b), 1), mct) .
+  red (MLK-PriK(b) & ml) \in knl(l5) .                                      -- true
+  red timeLeak(MLK-PriK(b), leakscr(l5)) .                                  -- 1 (after the sending time 0)
+
+  -- (TI-1) T1 + T2 on the KEM (both components broken): attack -> hybSe/keySe6 are tight
+  op x1 : -> Sys .
+  eq x1 = intruDecryptCrypto(intruPrimCrypto1(intruMLKDecaps3(intruBreakMLKEM(q1, b), b, mct), dl), kcombine(dl), k) .
+  red k \in knl(x1) .                                                       -- true
+  red mlkOK(x1,b,ml) or ecdhOK(x1,b,e) .                                    -- false
+
+  -- (A1) T1 + T4: late compromise of b's ML-KEM key after sending (no forward secrecy)
+  op x2 : -> Sys .
+  eq x2 = intruDecryptCrypto(intruPrimCrypto1(intruMLKDecaps3(intruComMLKKeyLt(q1, b), b, mct), dl), kcombine(dl), k) .
+  red k \in knl(x2) .                                                       -- true
+
+  -- (A3) T1, single-component (EdDSA-only) verifier: forged message accepted
+  ops x3 x4 : -> Sys .
+  eq x3 = intruSign1(intruPrimCrypto2(intruRandMessage(q1, m2), (b || m2)), EdDSA-PriK(a), h(b || m2)) .
+  eq x4 = fkMsg(intruSymCrypto1(intruRandSessionKey(x3, k2), k2, (esig(a,b,m2) || m2 || m2)), a, b, ect, mct, m2, senc(k2, (esig(a,b,m2) || m2 || m2))) .
+  red msg(intru,a,b, ect || mct || m2 || senc(k2, (esig(a,b,m2) || m2 || m2)), time(x3)) \in nw(x4) .  -- true
+  red authSingle(x4,intru,a,b,m2,k2,ect,mct,m2,m2,time(x3)) .              -- false: EdDSA-only verification forged
+  red msig(a,b,m2) \in knl(x4) .                                            -- false: ML-DSA component not forgeable
+
+  -- (TI-2) T1 + T2 on signatures (both broken): full forgery -> authHyb is tight
+  op x5 : -> Sys .
+  eq x5 = intruSign2(intruBreakMLDSA(x3, a), MLDSA-PriK(a), h(b || m2)) .
+  red esig(a,b,m2) \in knl(x5) and msig(a,b,m2) \in knl(x5) .              -- true
+  red ev(a,b,m2) \in sent(x5) .                                             -- false
+
+  -- (A2) T1 + T6 end-to-end key substitution on a v4 certificate:
+  --      the intruder forges b's EdDSA binding for ITS OWN subkey, a accepts it
+  --      (send4) and encrypts m to it; the intruder decrypts.
+  op dlb : -> DataL .  eq dlb = b || MLK-PubK(intru) || ECDHK-PubK(intru) .
+  op dli : -> DataL .
+  eq dli = (MLK-PriK(intru) & ml2) || (ECDHK-PriK(intru) & e2) || ecdhk-encapsC(ECDHK-PubK(intru), e2) || ECDHK-PubK(intru) .
+  ops y1 y2 y3 y6 : -> Sys .
+  eq y1 = intruSign1(intruPrimCrypto2(intruBreakEdDSA(c0, b), dlb), EdDSA-PriK(b), h(dlb)) .
+  eq y2 = send4(y1, a, b, m, k2, e2, ml2, MLK-PubK(intru), ECDHK-PubK(intru)) .
+  eq y3 = intruDecryptCrypto(intruPrimCrypto1(intruECDHKDecaps(intruMLKDecaps(y2, MLK-PriK(intru), mlk-encapsC(MLK-PubK(intru), ml2)),
+            ECDHK-PriK(intru), ecdhk-encapsC(ECDHK-PubK(intru), e2)), dli), kcombine(dli), k2) .
+  red accClassic(a,b,MLK-PubK(intru),ECDHK-PubK(intru)) \in sent(y3) .     -- true : forged v4 certificate accepted
+  red G4q(y3,a,b,MLK-PubK(intru),ECDHK-PubK(intru)) .                       -- false: accepted subkey is not b's
+  red k2 \in knl(y3) .                                                      -- true : message meant for b is read
+  red mlkOK(y3,b,ml2) and ecdhOK(y3,b,e2) .                                 -- true : b's own keys are intact
+  -- countermeasure: a v6 certificate needs the ML-DSA binding too; send6 is not enabled
+  eq y6 = send6(y1, a, b, m, k2, e2, ml2, MLK-PubK(intru), ECDHK-PubK(intru)) .
+  red accComposite(a,b,MLK-PubK(intru),ECDHK-PubK(intru)) \in sent(y6) .   -- false: forged v6 certificate rejected
+close

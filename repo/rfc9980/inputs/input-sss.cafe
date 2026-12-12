@@ -1,0 +1,9 @@
+ipsgopen INV .
+  inv lp(S:Sys,B:Prin) .
+  inv lt(S:Sys,LT:MLK-PriKeyTime) .
+  inv cSS(S:Sys,KD:KeyData,DL:DataL,SS:MLK-ShareS) .
+  generate sss(S:Sys,B:Prin,ML:MLK-SecretK)
+  induction on S:Sys .
+close
+set-output /home/fitmta/binhht/PQOpenPGP/repo/rfc9980/proofs/sss.cafe .
+:save-proof .

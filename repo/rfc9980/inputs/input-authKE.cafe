@@ -1,0 +1,8 @@
+ipsgopen INV .
+  inv mkE(S:Sys,A:Prin) .
+  inv authCE(S:Sys,A:Prin,B:Prin,M:RawMsg,KD:KeyData,DL:DataL) .
+  generate authKE(S:Sys,A:Prin,B:Prin,M:RawMsg)
+  induction on S:Sys .
+close
+set-output /home/fitmta/binhht/PQOpenPGP/repo/rfc9980/proofs/authKE.cafe .
+:save-proof .

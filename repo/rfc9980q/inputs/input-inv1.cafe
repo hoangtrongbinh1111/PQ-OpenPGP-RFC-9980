@@ -1,0 +1,7 @@
+ipsgopen INV .
+  inv cK(S:Sys,KD:KeyData,DL:DataL,K:SessionKey) .
+  generate inv1(S:Sys,K:SessionKey)
+  induction on S:Sys .
+close
+set-output /home/fitmta/binhht/PQOpenPGP/repo/rfc9980q/proofs/inv1.cafe .
+:save-proof .

@@ -1,0 +1,7 @@
+ipsgopen INV .
+  inv cMD(S:Sys,KD:KeyData,DL:DataL,SK:MLDSA-PrivateK) .
+  generate mkM(S:Sys,A:Prin)
+  induction on S:Sys .
+close
+set-output /home/fitmta/binhht/PQOpenPGP/repo/rfc9980q/proofs/mkM.cafe .
+:save-proof .

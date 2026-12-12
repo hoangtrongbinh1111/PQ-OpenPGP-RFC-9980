@@ -1,0 +1,11 @@
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/pq.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/model/invariants.cafe .
+load /home/fitmta/binhht/PQOpenPGP/cimpa-check/annotated/storeG.cafe .
+
+set-cores 4 .
+
+:proven(pinL(S:Sys,A:Prin,B:Prin,PKM:MLK-PublicK,PKE:ECDHK-PublicK))
+:infer-proof storeG .
+
+set-output /home/fitmta/binhht/PQOpenPGP/cimpa-check/generated/storeG.cafe .
+:save-proof .

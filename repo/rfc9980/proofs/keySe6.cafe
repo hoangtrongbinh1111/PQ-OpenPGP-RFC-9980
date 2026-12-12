@@ -1,0 +1,48 @@
+-- keySe6: end-to-end secrecy for messages encrypted to a subkey accepted from a
+-- v6 certificate. Corollary, at an arbitrary state, of G6 (the accepted subkey
+-- is B's genuine subkey) and hybSe. Exhaustive split on whether the accepted
+-- subkey (pkm,pke) is genuine.
+open INV .
+  op s : -> Sys .
+  ops a b : -> Prin .
+  op m : -> RawMsg .
+  op k : -> SessionKey .
+  op ml : -> MLK-SecretK .
+  op e : -> ECDHK-SecretK .
+  op n : -> Nat .
+  op pkm : -> MLK-PublicK .
+  op pke : -> ECDHK-PublicK .
+  -- case 1: the accepted subkey is B's genuine subkey
+  eq pkm = mlk-keygen(MLK-PriK(b)) .
+  eq pke = ecdhk-keygen(ECDHK-PriK(b)) .
+  red (G6(s,a,b,pkm,pke) and hybSe(s,a,b,m,k,ml,e,n)) implies keySe6(s,a,b,m,k,ml,e,n,pkm,pke) .
+close
+open INV .
+  op s : -> Sys .
+  ops a b : -> Prin .
+  op m : -> RawMsg .
+  op k : -> SessionKey .
+  op ml : -> MLK-SecretK .
+  op e : -> ECDHK-SecretK .
+  op n : -> Nat .
+  op pkm : -> MLK-PublicK .
+  op pke : -> ECDHK-PublicK .
+  -- case 2: the ML-KEM part is not B's
+  eq (mlk-getSecret(pkm) = MLK-PriK(b)) = false .
+  red (G6(s,a,b,pkm,pke) and hybSe(s,a,b,m,k,ml,e,n)) implies keySe6(s,a,b,m,k,ml,e,n,pkm,pke) .
+close
+open INV .
+  op s : -> Sys .
+  ops a b : -> Prin .
+  op m : -> RawMsg .
+  op k : -> SessionKey .
+  op ml : -> MLK-SecretK .
+  op e : -> ECDHK-SecretK .
+  op n : -> Nat .
+  op pkm : -> MLK-PublicK .
+  op pke : -> ECDHK-PublicK .
+  -- case 3: the ML-KEM part is B's, the ECDH part is not
+  eq pkm = mlk-keygen(MLK-PriK(b)) .
+  eq (ecdhk-getSecret(pke) = ECDHK-PriK(b)) = false .
+  red (G6(s,a,b,pkm,pke) and hybSe(s,a,b,m,k,ml,e,n)) implies keySe6(s,a,b,m,k,ml,e,n,pkm,pke) .
+close

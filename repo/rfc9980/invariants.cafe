@@ -1,0 +1,285 @@
+-- v3: invariants for the extended threat model.
+-- Every intruder capability is always enabled; a property excludes a
+-- capability only through a premise on leakscr(S), where every break,
+-- compromise and leak is recorded.  This gives one model for a whole
+-- family of attacker models (T0-T6, see README.md).
+mod INV {
+  pr(PQOPENPGP)
+  vars S S2 : Sys
+  vars M M2 : RawMsg
+  vars K K2 : SessionKey
+  vars A B A2 B2 : Prin
+  vars DL DL2 : DataL
+  vars D D1 D2 KC : Data
+  vars N N2 : Nat
+  vars KD KD2 : KeyData
+  vars ML ML2 : MLK-SecretK
+  vars E E2 : ECDHK-SecretK
+  var SS : MLK-ShareS
+  var SSE : ECDHK-ShareS
+  var KE : KeyEncKey
+  var LT : MLK-PriKeyTime
+  vars SK SK2 : MLDSA-PrivateK
+  vars ESK ESK2 : EdDSA-PrivateK
+  var EC : ECDHK-Cipher
+  var MC : MLK-Cipher
+
+  -- ===================== generic lemmas =====================
+  op inv1 : Sys SessionKey -> Bool
+  eq inv1(S,K) = (K \in knl(S)) implies (K \in usecret(S)) .
+  op inv9 : Sys KeyData KeyData DataL DataL -> Bool
+  eq inv9(S,KD,KD2,DL,DL2) =
+    (senc(KD, DL) \in knl(S) and senc(KD2, DL2) \in DL) implies senc(KD2, DL2) \in knl(S) .
+  op inv10 : Data DataL DataL -> Bool
+  eq inv10(D,DL,DL2) = (D \in DL and DL \in DL2) implies D \in DL2 .
+
+  -- content lemmas: anything but a session key found inside a known
+  -- ciphertext is already known
+  op cK : Sys KeyData DataL SessionKey -> Bool
+  eq cK(S,KD,DL,K) = (senc(KD,DL) \in knl(S) and K \in DL) implies (K \in knl(S) or K \in usecret(S)) .
+  op cML : Sys KeyData DataL MLK-SecretK -> Bool
+  eq cML(S,KD,DL,ML) = (senc(KD,DL) \in knl(S) and ML \in DL) implies ML \in knl(S) .
+  op cE : Sys KeyData DataL ECDHK-SecretK -> Bool
+  eq cE(S,KD,DL,E) = (senc(KD,DL) \in knl(S) and E \in DL) implies E \in knl(S) .
+  op cSS : Sys KeyData DataL MLK-ShareS -> Bool
+  eq cSS(S,KD,DL,SS) = (senc(KD,DL) \in knl(S) and SS \in DL) implies SS \in knl(S) .
+  op cSSE : Sys KeyData DataL ECDHK-ShareS -> Bool
+  eq cSSE(S,KD,DL,SSE) = (senc(KD,DL) \in knl(S) and SSE \in DL) implies SSE \in knl(S) .
+  op cKEK : Sys KeyData DataL KeyEncKey -> Bool
+  eq cKEK(S,KD,DL,KE) = (senc(KD,DL) \in knl(S) and KE \in DL) implies KE \in knl(S) .
+  op cLT : Sys KeyData DataL MLK-PriKeyTime -> Bool
+  eq cLT(S,KD,DL,LT) = (senc(KD,DL) \in knl(S) and LT \in DL) implies LT \in knl(S) .
+  op cMD : Sys KeyData DataL MLDSA-PrivateK -> Bool
+  eq cMD(S,KD,DL,SK) = (senc(KD,DL) \in knl(S) and SK \in DL) implies SK \in knl(S) .
+  op cED : Sys KeyData DataL EdDSA-PrivateK -> Bool
+  eq cED(S,KD,DL,ESK) = (senc(KD,DL) \in knl(S) and ESK \in DL) implies ESK \in knl(S) .
+
+  -- ===================== key-knowledge lemmas =====================
+  -- an honest long-term key is known only after a recorded break/compromise
+  op lt : Sys MLK-PriKeyTime -> Bool
+  eq lt(S,LT) = LT \in knl(S) implies (MLK-PriK(LT) \in knl(S) and MLK-PriK(LT) \in leakscr(S)) .
+  op lp : Sys Prin -> Bool
+  eq lp(S,B) = (not(B = intru) and MLK-PriK(B) \in knl(S)) implies MLK-PriK(B) \in leakscr(S) .
+  op lpE : Sys Prin -> Bool
+  eq lpE(S,B) = (not(B = intru) and ECDHK-PriK(B) \in knl(S)) implies ECDHK-PriK(B) \in leakscr(S) .
+  op mkM : Sys Prin -> Bool
+  eq mkM(S,A) = (not(A = intru) and MLDSA-PriK(A) \in knl(S)) implies MLDSA-PriK(A) \in leakscr(S) .
+  op mkE : Sys Prin -> Bool
+  eq mkE(S,A) = (not(A = intru) and EdDSA-PriK(A) \in knl(S)) implies EdDSA-PriK(A) \in leakscr(S) .
+
+  -- ===================== honest messages =====================
+  op hmsg : Sys Prin Prin RawMsg SessionKey MLK-SecretK ECDHK-SecretK Nat -> Bool
+  eq hmsg(S,A,B,M,K,ML,E,N) =
+    (not(A = intru) and msg(A,A,B, C1(MLK-PubK(B),ECDHK-PubK(B),ML,E,K) || C2(A,B,M,K), N) \in nw(S)) .
+  op us : Sys Prin Prin RawMsg SessionKey MLK-SecretK ECDHK-SecretK Nat -> Bool
+  eq us(S,A,B,M,K,ML,E,N) = hmsg(S,A,B,M,K,ML,E,N) implies
+    (K \in usecret(S) and ML \in usecret(S) and E \in usecret(S)) .
+  -- the honest randomness is known only if it was leaked or broken
+  op eml : Sys Prin Prin RawMsg SessionKey MLK-SecretK ECDHK-SecretK Nat -> Bool
+  eq eml(S,A,B,M,K,ML,E,N) = (hmsg(S,A,B,M,K,ML,E,N) and ML \in knl(S)) implies ML \in leakscr(S) .
+  op ee : Sys Prin Prin RawMsg SessionKey MLK-SecretK ECDHK-SecretK Nat -> Bool
+  eq ee(S,A,B,M,K,ML,E,N) = (hmsg(S,A,B,M,K,ML,E,N) and E \in knl(S)) implies E \in leakscr(S) .
+  -- the honest session key occurs only under its own KEK
+  op loc : Sys Prin Prin RawMsg SessionKey MLK-SecretK ECDHK-SecretK Nat KeyData DataL -> Bool
+  eq loc(S,A,B,M,K,ML,E,N,KD,DL) =
+    (hmsg(S,A,B,M,K,ML,E,N) and senc(KD,DL) \in knl(S) and K \in DL)
+    implies (K \in knl(S) or (KD = KEK(MLK-PubK(B),ECDHK-PubK(B),ML,E) and DL = K)) .
+
+  -- ===================== ML-KEM side =====================
+  op sss : Sys Prin MLK-SecretK -> Bool
+  eq sss(S,B,ML) =
+    (not(B = intru) and not ML \in knl(S) and not MLK-PriK(B) \in leakscr(S) and
+     not (MLK-PriK(B) & ML) \in leakscr(S))
+    implies not (MLK-PriK(B) & ML) \in knl(S) .
+  op kek : Sys Prin MLK-SecretK ECDHK-SecretK -> Bool
+  eq kek(S,B,ML,E) =
+    (not(B = intru) and not ML \in knl(S) and not MLK-PriK(B) \in leakscr(S) and
+     not (MLK-PriK(B) & ML) \in leakscr(S))
+    implies not KEK(MLK-PubK(B),ECDHK-PubK(B),ML,E) \in knl(S) .
+  op sssH : Sys Prin Prin RawMsg SessionKey MLK-SecretK ECDHK-SecretK Nat -> Bool
+  eq sssH(S,A,B,M,K,ML,E,N) =
+    (hmsg(S,A,B,M,K,ML,E,N) and not(B = intru) and not ML \in leakscr(S) and
+     not MLK-PriK(B) \in leakscr(S) and not (MLK-PriK(B) & ML) \in leakscr(S))
+    implies not (MLK-PriK(B) & ML) \in knl(S) .
+  op kekH : Sys Prin Prin RawMsg SessionKey MLK-SecretK ECDHK-SecretK Nat -> Bool
+  eq kekH(S,A,B,M,K,ML,E,N) =
+    (hmsg(S,A,B,M,K,ML,E,N) and not(B = intru) and not ML \in leakscr(S) and
+     not MLK-PriK(B) \in leakscr(S) and not (MLK-PriK(B) & ML) \in leakscr(S))
+    implies not KEK(MLK-PubK(B),ECDHK-PubK(B),ML,E) \in knl(S) .
+  -- locS: loc + kekH in one lemma (an honest session key that occurs in a
+  -- ciphertext whose key is known is itself known, while the ML-KEM side is intact).
+  -- Proved at the same state from loc and kekH (proofs/locS.cafe).
+  op locS : Sys Prin Prin RawMsg SessionKey MLK-SecretK ECDHK-SecretK Nat KeyData DataL -> Bool
+  eq locS(S,A,B,M,K,ML,E,N,KD,DL) =
+    (hmsg(S,A,B,M,K,ML,E,N) and not(B = intru) and not ML \in leakscr(S) and
+     not MLK-PriK(B) \in leakscr(S) and not (MLK-PriK(B) & ML) \in leakscr(S) and
+     senc(KD,DL) \in knl(S) and K \in DL and KD \in knl(S))
+    implies K \in knl(S) .
+  -- locSE: loc + kekEH (ECDH side intact)
+  op locSE : Sys Prin Prin RawMsg SessionKey MLK-SecretK ECDHK-SecretK Nat KeyData DataL -> Bool
+  eq locSE(S,A,B,M,K,ML,E,N,KD,DL) =
+    (hmsg(S,A,B,M,K,ML,E,N) and not(B = intru) and not E \in leakscr(S) and
+     not ECDHK-PriK(B) \in leakscr(S) and not (ECDHK-PriK(B) & E) \in leakscr(S) and
+     senc(KD,DL) \in knl(S) and K \in DL and KD \in knl(S))
+    implies K \in knl(S) .
+  -- P1 (T1 quantum DY + HNDL): secrecy from the ML-KEM component alone;
+  --    ECDH and EdDSA may be broken at any time.
+  op keySe2 : Sys Prin Prin RawMsg SessionKey MLK-SecretK ECDHK-SecretK Nat -> Bool
+  eq keySe2(S,A,B,M,K,ML,E,N) =
+    (hmsg(S,A,B,M,K,ML,E,N) and not(B = intru) and
+     not K \in leakscr(S) and not ML \in leakscr(S) and
+     not MLK-PriK(B) \in leakscr(S) and not (MLK-PriK(B) & ML) \in leakscr(S))
+    implies not K \in knl(S) .
+
+  -- ===================== ECDH side =====================
+  op sssE : Sys Prin ECDHK-SecretK -> Bool
+  eq sssE(S,B,E) =
+    (not(B = intru) and not E \in knl(S) and not ECDHK-PriK(B) \in leakscr(S) and
+     not (ECDHK-PriK(B) & E) \in leakscr(S))
+    implies not (ECDHK-PriK(B) & E) \in knl(S) .
+  op kekE : Sys Prin MLK-SecretK ECDHK-SecretK -> Bool
+  eq kekE(S,B,ML,E) =
+    (not(B = intru) and not E \in knl(S) and not ECDHK-PriK(B) \in leakscr(S) and
+     not (ECDHK-PriK(B) & E) \in leakscr(S))
+    implies not KEK(MLK-PubK(B),ECDHK-PubK(B),ML,E) \in knl(S) .
+  op sssEH : Sys Prin Prin RawMsg SessionKey MLK-SecretK ECDHK-SecretK Nat -> Bool
+  eq sssEH(S,A,B,M,K,ML,E,N) =
+    (hmsg(S,A,B,M,K,ML,E,N) and not(B = intru) and not E \in leakscr(S) and
+     not ECDHK-PriK(B) \in leakscr(S) and not (ECDHK-PriK(B) & E) \in leakscr(S))
+    implies not (ECDHK-PriK(B) & E) \in knl(S) .
+  op kekEH : Sys Prin Prin RawMsg SessionKey MLK-SecretK ECDHK-SecretK Nat -> Bool
+  eq kekEH(S,A,B,M,K,ML,E,N) =
+    (hmsg(S,A,B,M,K,ML,E,N) and not(B = intru) and not E \in leakscr(S) and
+     not ECDHK-PriK(B) \in leakscr(S) and not (ECDHK-PriK(B) & E) \in leakscr(S))
+    implies not KEK(MLK-PubK(B),ECDHK-PubK(B),ML,E) \in knl(S) .
+  -- P2 (T2 ML-KEM cryptanalytic failure, classical intruder on ECDH):
+  --    secrecy from the ECDH component alone; ML-KEM may be fully broken.
+  op keySeE : Sys Prin Prin RawMsg SessionKey MLK-SecretK ECDHK-SecretK Nat -> Bool
+  eq keySeE(S,A,B,M,K,ML,E,N) =
+    (hmsg(S,A,B,M,K,ML,E,N) and not(B = intru) and
+     not K \in leakscr(S) and not E \in leakscr(S) and
+     not ECDHK-PriK(B) \in leakscr(S) and not (ECDHK-PriK(B) & E) \in leakscr(S))
+    implies not K \in knl(S) .
+
+  -- P3 (hybrid robustness): the session key stays secret as long as AT LEAST
+  --    ONE of the two KEM components is intact.
+  op mlkOK : Sys Prin MLK-SecretK -> Bool
+  eq mlkOK(S,B,ML) = not ML \in leakscr(S) and not MLK-PriK(B) \in leakscr(S) and
+                     not (MLK-PriK(B) & ML) \in leakscr(S) .
+  op ecdhOK : Sys Prin ECDHK-SecretK -> Bool
+  eq ecdhOK(S,B,E) = not E \in leakscr(S) and not ECDHK-PriK(B) \in leakscr(S) and
+                     not (ECDHK-PriK(B) & E) \in leakscr(S) .
+  op hybSe : Sys Prin Prin RawMsg SessionKey MLK-SecretK ECDHK-SecretK Nat -> Bool
+  eq hybSe(S,A,B,M,K,ML,E,N) =
+    (hmsg(S,A,B,M,K,ML,E,N) and not(B = intru) and not K \in leakscr(S) and
+     (mlkOK(S,B,ML) or ecdhOK(S,B,E)))
+    implies not K \in knl(S) .
+
+  -- ===================== authentication =====================
+  -- ML-DSA component
+  op authK : Sys Prin Prin RawMsg -> Bool
+  eq authK(S,A,B,M) = (not(A = intru) and not MLDSA-PriK(A) \in leakscr(S) and msig(A,B,M) \in knl(S))
+    implies ev(A,B,M) \in sent(S) .
+  op authC : Sys Prin Prin RawMsg KeyData DataL -> Bool
+  eq authC(S,A,B,M,KD,DL) =
+    (not(A = intru) and not MLDSA-PriK(A) \in leakscr(S) and senc(KD,DL) \in knl(S) and msig(A,B,M) \in DL)
+    implies ev(A,B,M) \in sent(S) .
+  -- P4 (T1 quantum DY): authentication from ML-DSA alone (EdDSA may be broken)
+  op auth2 : Sys Prin Prin Prin RawMsg SessionKey ECDHK-Cipher MLK-Cipher Data Data Nat -> Bool
+  eq auth2(S,A2,A,B,M,K,EC,MC,KC,D1,N) =
+    (not(A = intru) and not MLDSA-PriK(A) \in leakscr(S) and
+     msg(A2,A,B, EC || MC || KC || senc(K, D1 || msig(A,B,M) || M), N) \in nw(S))
+    implies ev(A,B,M) \in sent(S) .
+  -- EdDSA component
+  op authKE : Sys Prin Prin RawMsg -> Bool
+  eq authKE(S,A,B,M) = (not(A = intru) and not EdDSA-PriK(A) \in leakscr(S) and esig(A,B,M) \in knl(S))
+    implies ev(A,B,M) \in sent(S) .
+  op authCE : Sys Prin Prin RawMsg KeyData DataL -> Bool
+  eq authCE(S,A,B,M,KD,DL) =
+    (not(A = intru) and not EdDSA-PriK(A) \in leakscr(S) and senc(KD,DL) \in knl(S) and esig(A,B,M) \in DL)
+    implies ev(A,B,M) \in sent(S) .
+  -- P5 (T2 ML-DSA failure, classical intruder on EdDSA): authentication from EdDSA alone
+  op authE : Sys Prin Prin Prin RawMsg SessionKey ECDHK-Cipher MLK-Cipher Data Data Nat -> Bool
+  eq authE(S,A2,A,B,M,K,EC,MC,KC,D2,N) =
+    (not(A = intru) and not EdDSA-PriK(A) \in leakscr(S) and
+     msg(A2,A,B, EC || MC || KC || senc(K, esig(A,B,M) || D2 || M), N) \in nw(S))
+    implies ev(A,B,M) \in sent(S) .
+  -- P6 (hybrid robustness of the composite signature, AND-verification):
+  --    authentication holds as long as AT LEAST ONE signature component is intact.
+  op authHyb : Sys Prin Prin Prin RawMsg SessionKey ECDHK-Cipher MLK-Cipher Data Nat -> Bool
+  eq authHyb(S,A2,A,B,M,K,EC,MC,KC,N) =
+    (not(A = intru) and
+     (not MLDSA-PriK(A) \in leakscr(S) or not EdDSA-PriK(A) \in leakscr(S)) and
+     msg(A2,A,B, EC || MC || KC || senc(K, esig(A,B,M) || msig(A,B,M) || M), N) \in nw(S))
+    implies ev(A,B,M) \in sent(S) .
+  -- ===================== key binding (certificates) =====================
+  vars PKM : MLK-PublicK
+  vars PKE : ECDHK-PublicK
+  op genuine : Prin MLK-PublicK ECDHK-PublicK -> Bool
+  eq genuine(B,PKM,PKE) = (PKM = MLK-PubK(B) and PKE = ECDHK-PubK(B)) .
+  -- P7a (v4 subkey, RFC 9980 allows ID 35 on v4 keys): binding by EdDSA only,
+  --     no premise on EdDSA -> expected to FAIL under the quantum intruder
+  op bind4 : Sys Prin MLK-PublicK ECDHK-PublicK -> Bool
+  eq bind4(S,B,PKM,PKE) = (not(B = intru) and bindE(B,PKM,PKE) \in knl(S)) implies genuine(B,PKM,PKE) .
+  op bindKE : Sys Prin MLK-PublicK ECDHK-PublicK -> Bool
+  eq bindKE(S,B,PKM,PKE) = (not(B = intru) and not EdDSA-PriK(B) \in leakscr(S) and bindE(B,PKM,PKE) \in knl(S))
+    implies genuine(B,PKM,PKE) .
+  op bindCE : Sys Prin MLK-PublicK ECDHK-PublicK KeyData DataL -> Bool
+  eq bindCE(S,B,PKM,PKE,KD,DL) = (not(B = intru) and not EdDSA-PriK(B) \in leakscr(S) and
+     senc(KD,DL) \in knl(S) and bindE(B,PKM,PKE) \in DL) implies genuine(B,PKM,PKE) .
+  op bindKM : Sys Prin MLK-PublicK ECDHK-PublicK -> Bool
+  eq bindKM(S,B,PKM,PKE) = (not(B = intru) and not MLDSA-PriK(B) \in leakscr(S) and bindM(B,PKM,PKE) \in knl(S))
+    implies genuine(B,PKM,PKE) .
+  op bindCM : Sys Prin MLK-PublicK ECDHK-PublicK KeyData DataL -> Bool
+  eq bindCM(S,B,PKM,PKE,KD,DL) = (not(B = intru) and not MLDSA-PriK(B) \in leakscr(S) and
+     senc(KD,DL) \in knl(S) and bindM(B,PKM,PKE) \in DL) implies genuine(B,PKM,PKE) .
+  -- P7b (countermeasure: v6 composite binding): the subkey a sender accepts for
+  --     B is B's genuine subkey as long as one binding component is intact
+  op bind6 : Sys Prin MLK-PublicK ECDHK-PublicK -> Bool
+  eq bind6(S,B,PKM,PKE) = (not(B = intru) and
+     (not MLDSA-PriK(B) \in leakscr(S) or not EdDSA-PriK(B) \in leakscr(S)) and
+     bindE(B,PKM,PKE) \in knl(S) and bindM(B,PKM,PKE) \in knl(S)) implies genuine(B,PKM,PKE) .
+  -- ===================== certificate-based sending (end-to-end T6) =====================
+  -- G6: a subkey accepted from a v6 (composite) certificate of honest B is B's
+  --     genuine subkey, as long as one of B's binding keys is intact
+  op G6 : Sys Prin Prin MLK-PublicK ECDHK-PublicK -> Bool
+  eq G6(S,A,B,PKM,PKE) = (accComposite(A,B,PKM,PKE) \in sent(S) and not(B = intru) and
+     (not MLDSA-PriK(B) \in leakscr(S) or not EdDSA-PriK(B) \in leakscr(S)))
+    implies genuine(B,PKM,PKE) .
+  -- G4: the same for a v4 certificate, which needs B's EdDSA key to be intact
+  op G4 : Sys Prin Prin MLK-PublicK ECDHK-PublicK -> Bool
+  eq G4(S,A,B,PKM,PKE) = (accClassic(A,B,PKM,PKE) \in sent(S) and not(B = intru) and
+     not EdDSA-PriK(B) \in leakscr(S)) implies genuine(B,PKM,PKE) .
+  -- G4q: v4 certificate under a quantum intruder (no premise on EdDSA): expected FALSE
+  op G4q : Sys Prin Prin MLK-PublicK ECDHK-PublicK -> Bool
+  eq G4q(S,A,B,PKM,PKE) = (accClassic(A,B,PKM,PKE) \in sent(S) and not(B = intru)) implies genuine(B,PKM,PKE) .
+
+  -- message produced by an honest sender to the subkey (PKM,PKE) it accepted for B
+  op hmsgC : Sys Prin Prin RawMsg SessionKey MLK-SecretK ECDHK-SecretK Nat MLK-PublicK ECDHK-PublicK -> Bool
+  eq hmsgC(S,A,B,M,K,ML,E,N,PKM,PKE) =
+    (not(A = intru) and msg(A,A,B, C1(PKM,PKE,ML,E,K) || C2(A,B,M,K), N) \in nw(S)) .
+  -- MAIN (end-to-end, v6 certificates): the session key of a message that A
+  -- encrypted to the subkey it accepted from B's v6 certificate stays secret if
+  -- one binding signature key of B and one KEM component are intact.
+  op keySe6 : Sys Prin Prin RawMsg SessionKey MLK-SecretK ECDHK-SecretK Nat MLK-PublicK ECDHK-PublicK -> Bool
+  eq keySe6(S,A,B,M,K,ML,E,N,PKM,PKE) =
+    (accComposite(A,B,PKM,PKE) \in sent(S) and hmsgC(S,A,B,M,K,ML,E,N,PKM,PKE) and not(B = intru) and
+     (not MLDSA-PriK(B) \in leakscr(S) or not EdDSA-PriK(B) \in leakscr(S)) and
+     not K \in leakscr(S) and (mlkOK(S,B,ML) or ecdhOK(S,B,E)))
+    implies not K \in knl(S) .
+  -- the same for v4 certificates: needs B's EdDSA key intact (classical binding)
+  op keySe4 : Sys Prin Prin RawMsg SessionKey MLK-SecretK ECDHK-SecretK Nat MLK-PublicK ECDHK-PublicK -> Bool
+  eq keySe4(S,A,B,M,K,ML,E,N,PKM,PKE) =
+    (accClassic(A,B,PKM,PKE) \in sent(S) and hmsgC(S,A,B,M,K,ML,E,N,PKM,PKE) and not(B = intru) and
+     not EdDSA-PriK(B) \in leakscr(S) and
+     not K \in leakscr(S) and (mlkOK(S,B,ML) or ecdhOK(S,B,E)))
+    implies not K \in knl(S) .
+  -- E3 (mutation of the verifier): a receiver that checks only the EdDSA
+  -- component (single-component / separable verification). ML-DSA is intact,
+  -- EdDSA may be broken (T1). Expected FALSE.
+  op authSingle : Sys Prin Prin Prin RawMsg SessionKey ECDHK-Cipher MLK-Cipher Data Data Nat -> Bool
+  eq authSingle(S,A2,A,B,M,K,EC,MC,KC,D2,N) =
+    (not(A = intru) and not MLDSA-PriK(A) \in leakscr(S) and
+     msg(A2,A,B, EC || MC || KC || senc(K, esig(A,B,M) || D2 || M), N) \in nw(S))
+    implies ev(A,B,M) \in sent(S) .
+}

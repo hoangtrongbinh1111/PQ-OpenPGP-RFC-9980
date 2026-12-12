@@ -1,0 +1,10 @@
+-- authKL: corollary of authK and inv10 at an arbitrary state s (no induction needed).
+-- If msig(a,b,m) occurs in a list dl that the intruder knows, it is known (inv10),
+-- so authK applies. Used by authC so that IPSG needs one lemma instance per case.
+open INV .
+  op s : -> Sys .
+  ops a b : -> Prin .
+  op m : -> RawMsg .
+  op dl : -> DataL .
+  red (authK(s,a,b,m) and inv10(msig(a,b,m),dl,knl(s))) implies authKL(s,a,b,m,dl) .
+close

@@ -1,0 +1,7 @@
+ipsgopen INV .
+  inv ul(S:Sys,B:Prin) .
+  generate qX(S:Sys,B:Prin)
+  induction on S:Sys .
+close
+set-output /home/fitmta/binhht/PQOpenPGP/repo/rfc9980q/proofs/qX.cafe .
+:save-proof .
